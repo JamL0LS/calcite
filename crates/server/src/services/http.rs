@@ -6,7 +6,11 @@ use std::time::Duration;
 
 use serde_json::Value;
 use ureq::Agent;
+use ureq::config::Config;
+use ureq::http::Uri;
 use ureq::tls::{RootCerts, TlsConfig};
+use ureq::unversioned::resolver::{DefaultResolver, ResolvedSocketAddrs, Resolver};
+use ureq::unversioned::transport::{DefaultConnector, NextTimeout};
 
 use super::ordered_json::{Ordered, duplicate_key};
 use crate::log;
@@ -115,15 +119,31 @@ pub fn agent(connect_timeout: Duration, read_timeout: Duration) -> Agent {
         .root_certs(RootCerts::PlatformVerifier)
         .unversioned_rustls_crypto_provider(provider)
         .build();
-    Agent::config_builder()
+    let config = Agent::config_builder()
         .http_status_as_error(false)
         .proxy(None)
         .timeout_connect(Some(connect_timeout))
         .timeout_recv_response(Some(read_timeout))
         .timeout_recv_body(Some(read_timeout))
         .tls_config(tls)
-        .build()
-        .into()
+        .build();
+    Agent::with_parts(config, DefaultConnector::new(), JavaAddressChoice::default())
+}
+
+#[derive(Debug, Default)]
+struct JavaAddressChoice {
+    resolver: DefaultResolver,
+}
+
+impl Resolver for JavaAddressChoice {
+    fn resolve(&self, uri: &Uri, config: &Config, timeout: NextTimeout) -> Result<ResolvedSocketAddrs, ureq::Error> {
+        let resolved = self.resolver.resolve(uri, config, timeout)?;
+        let mut chosen = self.empty();
+        if let Some(&address) = resolved.iter().find(|address| address.is_ipv4()).or_else(|| resolved.first()) {
+            chosen.push(address);
+        }
+        Ok(chosen)
+    }
 }
 
 #[derive(Clone)]

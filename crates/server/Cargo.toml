@@ -66,7 +66,9 @@ gui = ["dep:eframe", "dep:winit"]
 rustix.workspace = true
 
 [target.'cfg(windows)'.dependencies]
-sysinfo.workspace = true
+windows.workspace = true
+windows-registry.workspace = true
+gethostname.workspace = true
 file-id.workspace = true
 
 [build-dependencies]

@@ -1,9 +1,12 @@
 use std::collections::HashMap;
+use std::io::Read;
 use std::sync::LazyLock;
+
+use flate2::read::ZlibDecoder;
 
 use crate::number::parse_hex_int;
 
-const NAMES: &str = include_str!(concat!(env!("OUT_DIR"), "/character_names.txt"));
+const COMPRESSED: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/character_names.zlib"));
 const MAX_CODE_POINT: u32 = 0x10_FFFF;
 const SPACE: char = ' ';
 const NAME_PREFIX: &str = "name ";
@@ -17,8 +20,11 @@ struct Names {
 }
 
 static TABLE: LazyLock<Names> = LazyLock::new(|| {
+    let mut text = String::new();
+    ZlibDecoder::new(COMPRESSED).read_to_string(&mut text).expect("the build script wrote valid zlib text");
+    let text: &'static str = text.leak();
     let mut names = Names::default();
-    for line in NAMES.lines() {
+    for line in text.lines() {
         if let Some((code_point, name)) = line.strip_prefix(NAME_PREFIX).and_then(|rest| rest.split_once(SPACE))
             && let Ok(code_point) = u32::from_str_radix(code_point, 16)
         {

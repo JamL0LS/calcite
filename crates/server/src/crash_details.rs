@@ -40,12 +40,7 @@ fn describe(info: &PanicHookInfo) -> String {
     let mut frames = 0;
     backtrace::trace(|frame| {
         let address = frame.ip() as usize;
-        let mut name = None;
-        backtrace::resolve_frame(frame, |symbol| {
-            if name.is_none() {
-                name = symbol.name().map(|found| found.to_string());
-            }
-        });
+        let name = symbol_name(frame);
         let place = match range {
             Some((start, end)) if (start..end).contains(&address) => format!("{BINARY}+{:#x}", address - start),
             _ => format!("{address:#x}"),
@@ -55,6 +50,22 @@ fn describe(info: &PanicHookInfo) -> String {
         frames < MAX_FRAMES
     });
     out
+}
+
+#[cfg(not(windows))]
+fn symbol_name(frame: &backtrace::Frame) -> Option<String> {
+    let mut name = None;
+    backtrace::resolve_frame(frame, |symbol| {
+        if name.is_none() {
+            name = symbol.name().map(|found| found.to_string());
+        }
+    });
+    name
+}
+
+#[cfg(windows)]
+fn symbol_name(_frame: &backtrace::Frame) -> Option<String> {
+    None
 }
 
 #[cfg(not(target_os = "linux"))]

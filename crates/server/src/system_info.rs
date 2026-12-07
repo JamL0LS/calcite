@@ -70,34 +70,53 @@ mod platform {
 
 #[cfg(windows)]
 mod platform {
-    use sysinfo::{ProcessRefreshKind, ProcessesToUpdate, System};
+    use windows::System::Diagnostics::ProcessDiagnosticInfo;
+    #[cfg(feature = "gui")]
+    use windows::System::Diagnostics::SystemDiagnosticInfo;
+    use windows_registry::LOCAL_MACHINE;
 
     const KILOBYTE: u64 = 1024;
     const WINDOWS: &str = "Windows";
+    const CURRENT_VERSION: &str = r"SOFTWARE\Microsoft\Windows NT\CurrentVersion";
+    const PRODUCT_NAME: &str = "ProductName";
+    const BUILD_NUMBER: &str = "CurrentBuildNumber";
+    const FIRST_WINDOWS_ELEVEN_BUILD: u32 = 22_000;
+    const WINDOWS_TEN: &str = "Windows 10 ";
+    const WINDOWS_ELEVEN: &str = "Windows 11 ";
+
+    fn current_version(name: &str) -> Option<String> {
+        LOCAL_MACHINE.open(CURRENT_VERSION).and_then(|key| key.get_string(name)).ok()
+    }
 
     pub fn distribution() -> String {
-        System::long_os_version().unwrap_or_else(|_| WINDOWS.to_owned())
+        let Some(product) = current_version(PRODUCT_NAME) else { return WINDOWS.to_owned() };
+        let eleven = kernel().parse::<u32>().is_ok_and(|build| build >= FIRST_WINDOWS_ELEVEN_BUILD);
+        if eleven { product.replace(WINDOWS_TEN, WINDOWS_ELEVEN) } else { product }
     }
 
     pub fn kernel() -> String {
-        System::kernel_version().unwrap_or_default()
+        current_version(BUILD_NUMBER).unwrap_or_default()
     }
 
     pub fn resident_kilobytes() -> u64 {
-        let (Ok(pid), Ok(mut system)) = (sysinfo::get_current_pid(), System::new()) else { return 0 };
-        system.refresh_processes_specifics(ProcessesToUpdate::Some(&[pid]), true, ProcessRefreshKind::nothing().with_memory());
-        system.process(pid).map_or(0, |process| process.memory() / KILOBYTE)
+        ProcessDiagnosticInfo::GetForCurrentProcess()
+            .and_then(|process| process.MemoryUsage())
+            .and_then(|usage| usage.GetReport())
+            .and_then(|report| report.WorkingSetSizeInBytes())
+            .map_or(0, |bytes| bytes / KILOBYTE)
     }
 
     #[cfg(feature = "gui")]
     pub fn total_kilobytes() -> u64 {
-        let Ok(mut system) = System::new() else { return 0 };
-        system.refresh_memory_specifics(sysinfo::MemoryRefreshKind::nothing().with_ram());
-        system.total_memory() / KILOBYTE
+        SystemDiagnosticInfo::GetForCurrentSystem()
+            .and_then(|system| system.MemoryUsage())
+            .and_then(|usage| usage.GetReport())
+            .and_then(|report| report.TotalPhysicalSizeInBytes())
+            .map_or(0, |bytes| bytes / KILOBYTE)
     }
 
     pub fn host_name() -> String {
-        System::host_name().unwrap_or_default()
+        gethostname::gethostname().to_string_lossy().into_owned()
     }
 }
 
