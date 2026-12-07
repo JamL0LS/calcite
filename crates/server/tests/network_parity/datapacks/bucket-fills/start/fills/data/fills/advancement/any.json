@@ -1,0 +1,7 @@
+{
+  "criteria": {
+    "filled": {
+      "trigger": "minecraft:filled_bucket"
+    }
+  }
+}

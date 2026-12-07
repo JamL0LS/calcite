@@ -1,0 +1,5 @@
+{
+  "type": "minecraft:set_name",
+  "name": { "translate": "item.minecraft.nether_star" },
+  "target": "item_name"
+}

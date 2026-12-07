@@ -1,0 +1,1 @@
+{"type": "minecraft:entity_properties", "entity": "this", "predicate": {"entity_tags": {"any_of": ["marked", "other"], "all_of": ["marked"], "none_of": ["banned"]}}}

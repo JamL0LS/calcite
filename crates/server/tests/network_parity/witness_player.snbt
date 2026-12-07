@@ -1,0 +1,20 @@
+{
+    Pos: [2.5d, -57.5d, 6.5d],
+    Rotation: [0.0f, 45.0f],
+    Dimension: "minecraft:overworld",
+    OnGround: 0b,
+    playerGameType: 1,
+    abilities: {
+        invulnerable: 1b,
+        flying: 1b,
+        mayfly: 1b,
+        instabuild: 1b,
+        mayBuild: 1b,
+        flySpeed: 0.05f,
+        walkSpeed: 0.1f
+    },
+    SelectedItemSlot: 0,
+    Inventory: [
+        {Slot: 0b, id: "minecraft:glass", count: 1}
+    ]
+}

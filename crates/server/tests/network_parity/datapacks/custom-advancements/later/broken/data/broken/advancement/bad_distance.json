@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:levitation",
+      "conditions": {
+        "distance": {
+          "absolute": {
+            "min": 3,
+            "max": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{"type": "minecraft:entity_properties", "entity": "this", "predicate": {"stepping_on": {"block": {"blocks": "minecraft:grass_block"}}, "movement_affected_by": {"block": {"blocks": ["minecraft:grass_block", "minecraft:stone"]}}}}

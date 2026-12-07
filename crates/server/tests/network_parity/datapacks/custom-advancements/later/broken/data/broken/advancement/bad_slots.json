@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "slots": {
+          "occupied": {
+            "min": 2,
+            "max": 1
+          }
+        }
+      }
+    }
+  }
+}

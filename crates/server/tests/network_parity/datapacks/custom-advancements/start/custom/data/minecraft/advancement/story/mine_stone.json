@@ -1,0 +1,22 @@
+{
+  "parent": "minecraft:story/root",
+  "criteria": {
+    "gravel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:gravel"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": "minecraft:gravel",
+    "title": "Overridden Stone Age",
+    "description": {
+      "translate": "advancements.story.mine_stone.description"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "pack": {
+    "description": "Functions for parity tests",
+    "min_format": 121,
+    "max_format": 121
+  }
+}

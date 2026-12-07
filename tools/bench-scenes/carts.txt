@@ -1,0 +1,4 @@
+# 4,096 minecarts resting on rails.
+area 0 0 127 127
+grid 64 64 2 setblock {x} -60 {z} rail
+grid 64 64 2 summon minecart {x}.5 -60 {z}.5

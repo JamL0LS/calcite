@@ -1,0 +1,1417 @@
+# Every block state's path type (WalkNodeEvaluator.getPathTypeFromState).
+states
+
+# Flat ground: walkers of many sizes, reach ranges, node limits and several targets.
+world -64 384 63
+fill -24 -1 -24 24 -1 24 minecraft:grass_block
+mob zombie walk 0.6 1.95 ground
+mob pig walk 0.9 0.9 ground
+mob spider walk 1.4 0.9 ground
+mob chicken walk 0.4 0.7 ground
+mob horse walk 1.3964844 1.6 step=1.0 ground
+mob golem walk 1.4 2.7 ground
+mob tiny walk 0.3 0.3 ground
+at zombie 0.5 0 0.5
+path zombie 16 0 256 1 6,0,3
+path zombie 16 1 256 1 -7,0,11
+path zombie 16 0 256 1 20,0,20
+path zombie 35 0 560 1 20,0,-18
+path zombie 16 3 256 1 0,0,9
+at pig 0.5 0 0.5
+path pig 16 0 256 1 6,0,3
+path pig 16 1 256 1 -7,0,11
+path pig 16 0 256 1 20,0,20
+path pig 35 0 560 1 20,0,-18
+path pig 16 3 256 1 0,0,9
+at spider 0.5 0 0.5
+path spider 16 0 256 1 6,0,3
+path spider 16 1 256 1 -7,0,11
+path spider 16 0 256 1 20,0,20
+path spider 35 0 560 1 20,0,-18
+path spider 16 3 256 1 0,0,9
+at chicken 0.5 0 0.5
+path chicken 16 0 256 1 6,0,3
+path chicken 16 1 256 1 -7,0,11
+path chicken 16 0 256 1 20,0,20
+path chicken 35 0 560 1 20,0,-18
+path chicken 16 3 256 1 0,0,9
+at horse 0.5 0 0.5
+path horse 16 0 256 1 6,0,3
+path horse 16 1 256 1 -7,0,11
+path horse 16 0 256 1 20,0,20
+path horse 35 0 560 1 20,0,-18
+path horse 16 3 256 1 0,0,9
+at golem 0.5 0 0.5
+path golem 16 0 256 1 6,0,3
+path golem 16 1 256 1 -7,0,11
+path golem 16 0 256 1 20,0,20
+path golem 35 0 560 1 20,0,-18
+path golem 16 3 256 1 0,0,9
+at tiny 0.5 0 0.5
+path tiny 16 0 256 1 6,0,3
+path tiny 16 1 256 1 -7,0,11
+path tiny 16 0 256 1 20,0,20
+path tiny 35 0 560 1 20,0,-18
+path tiny 16 3 256 1 0,0,9
+at zombie 3.3 0 -2.7
+path zombie 16 0 256 1 -5,0,5 5,0,-5 7,0,7 -3,0,-9
+path zombie 16 2 256 1 4,0,4 -4,0,4 4,0,-4 -4,0,-4
+path zombie 16 2 256 1 4,0,4 -4,0,4 4,0,-4 -4,0,-4 3,0,3 -3,0,-3 2,0,-5
+path zombie 16 0 40 1 12,0,12
+path zombie 16 0 256 0.25 12,0,12
+path zombie 16 0 256 2.5 12,0,12
+path zombie 8 0 256 1 14,0,1
+path zombie 16 0 256 1 3,5,-2
+path zombie 16 0 256 1 3,0,-2
+at pig 10.95 0 10.05
+path pig 16 0 256 1 -10,0,-10
+at spider -7.2 0 3.8
+path spider 16 0 256 1 8,0,-6
+
+# A mob falling or hanging in the air starts from the ground below it.
+mob falling walk 0.6 1.95
+at falling 2.5 6.25 2.5
+path falling 16 0 256 1 9,0,9
+at falling 2.5 -0.5 2.5
+path falling 16 0 256 1 9,0,9
+
+# Steps, slabs, stairs, snow and soul sand change the floor height a mob can jump.
+world -64 384 63
+fill -20 -1 -20 20 -1 20 minecraft:stone
+fill 2 0 -6 2 0 6 minecraft:stone_slab[type=bottom]
+fill 4 0 -6 4 0 6 minecraft:stone
+fill 5 0 -6 5 1 6 minecraft:oak_planks
+fill 6 0 -6 6 0 6 minecraft:oak_stairs[facing=east]
+fill 8 0 -6 8 0 6 minecraft:snow[layers=5]
+fill 9 0 -6 9 0 6 minecraft:soul_sand
+fill 10 0 -6 10 0 6 minecraft:farmland
+fill 11 0 -6 11 1 6 minecraft:stone_slab[type=bottom]
+fill 12 0 -6 12 0 6 minecraft:white_carpet
+fill 13 0 -3 13 2 3 minecraft:cobblestone
+fill 14 0 -6 16 0 6 minecraft:mud
+fill 17 0 -6 17 0 6 minecraft:dirt_path
+mob zombie walk 0.6 1.95 ground
+at zombie -2.5 0 0.5
+path zombie 24 0 384 1 18,1,0
+path zombie 24 0 384 1 13,3,0
+types zombie 1 0 -1 18 2 1
+neighbors zombie 1,0,0
+neighbors zombie 2,1,0
+neighbors zombie 4,1,0
+neighbors zombie 5,2,0
+neighbors zombie 6,1,0
+neighbors zombie 8,1,0
+neighbors zombie 11,2,0
+neighbors zombie 12,0,0
+neighbors zombie 13,3,0
+mob pig walk 0.9 0.9 ground
+at pig -2.5 0 0.5
+path pig 24 0 384 1 18,1,0
+path pig 24 0 384 1 13,3,0
+types pig 1 0 -1 18 2 1
+neighbors pig 1,0,0
+neighbors pig 2,1,0
+neighbors pig 4,1,0
+neighbors pig 5,2,0
+neighbors pig 6,1,0
+neighbors pig 8,1,0
+neighbors pig 11,2,0
+neighbors pig 12,0,0
+neighbors pig 13,3,0
+mob horse walk 1.3964844 1.6 step=1.0 ground
+at horse -2.5 0 0.5
+path horse 24 0 384 1 18,1,0
+path horse 24 0 384 1 13,3,0
+types horse 1 0 -1 18 2 1
+neighbors horse 1,0,0
+neighbors horse 2,1,0
+neighbors horse 4,1,0
+neighbors horse 5,2,0
+neighbors horse 6,1,0
+neighbors horse 8,1,0
+neighbors horse 11,2,0
+neighbors horse 12,0,0
+neighbors horse 13,3,0
+mob goat walk 0.9 1.3 step=1.0 ground
+at goat -2.5 0 0.5
+path goat 24 0 384 1 18,1,0
+path goat 24 0 384 1 13,3,0
+types goat 1 0 -1 18 2 1
+neighbors goat 1,0,0
+neighbors goat 2,1,0
+neighbors goat 4,1,0
+neighbors goat 5,2,0
+neighbors goat 6,1,0
+neighbors goat 8,1,0
+neighbors goat 11,2,0
+neighbors goat 12,0,0
+neighbors goat 13,3,0
+mob low walk 0.6 0.4 step=0.0 ground
+at low -2.5 0 0.5
+path low 24 0 384 1 18,1,0
+path low 24 0 384 1 13,3,0
+types low 1 0 -1 18 2 1
+neighbors low 1,0,0
+neighbors low 2,1,0
+neighbors low 4,1,0
+neighbors low 5,2,0
+neighbors low 6,1,0
+neighbors low 8,1,0
+neighbors low 11,2,0
+neighbors low 12,0,0
+neighbors low 13,3,0
+mob spider walk 1.4 0.9 ground
+at spider -2.5 0 0.5
+path spider 24 0 384 1 18,1,0
+path spider 24 0 384 1 13,3,0
+types spider 1 0 -1 18 2 1
+neighbors spider 1,0,0
+neighbors spider 2,1,0
+neighbors spider 4,1,0
+neighbors spider 5,2,0
+neighbors spider 6,1,0
+neighbors spider 8,1,0
+neighbors spider 11,2,0
+neighbors spider 12,0,0
+neighbors spider 13,3,0
+
+# Cliffs: how far a mob dares to drop.
+world -64 384 63
+fill -12 9 -12 12 9 12 minecraft:stone
+fill 13 4 -12 20 4 12 minecraft:stone
+fill 21 -2 -12 30 -2 12 minecraft:stone
+mob careful walk 0.6 1.95 ground fall=3
+at careful 0.5 10 0.5
+path careful 40 0 640 1 25,-1,0
+path careful 40 0 640 1 16,5,3
+mob brave walk 0.6 1.95 ground fall=6
+at brave 0.5 10 0.5
+path brave 40 0 640 1 25,-1,0
+path brave 40 0 640 1 16,5,3
+mob reckless walk 0.6 1.95 ground fall=12
+at reckless 0.5 10 0.5
+path reckless 40 0 640 1 25,-1,0
+path reckless 40 0 640 1 16,5,3
+
+# Walls with gaps of one and two blocks: big mobs need the wide one.
+world -64 384 63
+fill -20 -1 -20 20 -1 20 minecraft:stone
+fill 3 0 -15 3 2 15 minecraft:stone_bricks
+fill 3 0 -2 3 1 -2 minecraft:air
+fill 3 0 7 3 1 8 minecraft:air
+fill -5 0 -10 -5 3 10 minecraft:stone_bricks
+fill -5 0 0 -5 0 0 minecraft:air
+mob zombie walk 0.6 1.95 ground
+at zombie 0.5 0 0.5
+path zombie 20 0 320 1 10,0,0
+path zombie 20 0 320 1 -10,0,3
+path zombie 20 0 320 1 10,0,10 10,0,-10
+mob pig walk 0.9 0.9 ground
+at pig 0.5 0 0.5
+path pig 20 0 320 1 10,0,0
+path pig 20 0 320 1 -10,0,3
+path pig 20 0 320 1 10,0,10 10,0,-10
+mob spider walk 1.4 0.9 ground
+at spider 0.5 0 0.5
+path spider 20 0 320 1 10,0,0
+path spider 20 0 320 1 -10,0,3
+path spider 20 0 320 1 10,0,10 10,0,-10
+mob golem walk 1.4 2.7 ground
+at golem 0.5 0 0.5
+path golem 20 0 320 1 10,0,0
+path golem 20 0 320 1 -10,0,3
+path golem 20 0 320 1 10,0,10 10,0,-10
+mob chicken walk 0.4 0.7 ground
+at chicken 0.5 0 0.5
+path chicken 20 0 320 1 10,0,0
+path chicken 20 0 320 1 -10,0,3
+path chicken 20 0 320 1 10,0,10 10,0,-10
+
+# Fences, walls and gates: blocked, crossed by fence walkers, and squeezed between by tiny mobs.
+world -64 384 63
+fill -20 -1 -20 20 -1 20 minecraft:grass_block
+fill 2 0 -10 2 0 10 minecraft:oak_fence[north=true,south=true]
+set 2 0 -3 minecraft:oak_fence_gate[facing=east,open=false]
+set 2 0 3 minecraft:oak_fence_gate[facing=east,open=true]
+fill -3 0 -10 -3 0 10 minecraft:cobblestone_wall[north=low,south=low,up=true]
+set -3 0 0 minecraft:air
+set 6 0 1 minecraft:oak_fence[east=true]
+set 7 0 1 minecraft:oak_fence[west=true]
+set 6 0 2 minecraft:oak_fence
+set 7 0 0 minecraft:oak_fence
+fill 9 0 -2 11 0 -2 minecraft:spruce_fence[east=true,west=true]
+mob zombie walk 0.6 1.95 ground
+at zombie 0.5 0 0.5
+path zombie 20 0 320 1 8,0,0
+path zombie 20 0 320 1 -8,0,1
+path zombie 20 0 320 1 7,0,2
+path zombie 20 0 320 1 10,0,-4
+mob rabbit walk 0.4 0.5 ground
+at rabbit 0.5 0 0.5
+path rabbit 20 0 320 1 8,0,0
+path rabbit 20 0 320 1 -8,0,1
+path rabbit 20 0 320 1 7,0,2
+path rabbit 20 0 320 1 10,0,-4
+mob silverfish walk 0.4 0.3 ground
+at silverfish 0.5 0 0.5
+path silverfish 20 0 320 1 8,0,0
+path silverfish 20 0 320 1 -8,0,1
+path silverfish 20 0 320 1 7,0,2
+path silverfish 20 0 320 1 10,0,-4
+mob hopper walk 0.6 1.95 ground fences
+at hopper 0.5 0 0.5
+path hopper 20 0 320 1 8,0,0
+path hopper 20 0 320 1 -8,0,1
+path hopper 20 0 320 1 7,0,2
+path hopper 20 0 320 1 10,0,-4
+mob pig walk 0.9 0.9 ground
+at pig 0.5 0 0.5
+path pig 20 0 320 1 8,0,0
+path pig 20 0 320 1 -8,0,1
+path pig 20 0 320 1 7,0,2
+path pig 20 0 320 1 10,0,-4
+mob spider walk 1.4 0.9 ground
+at spider 0.5 0 0.5
+path spider 20 0 320 1 8,0,0
+path spider 20 0 320 1 -8,0,1
+path spider 20 0 320 1 7,0,2
+path spider 20 0 320 1 10,0,-4
+types zombie 1 0 -4 8 1 4
+neighbors zombie 1,0,-3
+neighbors rabbit 1,0,-3
+neighbors hopper 1,0,-3
+neighbors zombie 1,0,3
+neighbors rabbit 1,0,3
+neighbors hopper 1,0,3
+neighbors zombie 3,0,3
+neighbors rabbit 3,0,3
+neighbors hopper 3,0,3
+neighbors zombie -2,0,0
+neighbors rabbit -2,0,0
+neighbors hopper -2,0,0
+neighbors zombie 6,0,0
+neighbors rabbit 6,0,0
+neighbors hopper 6,0,0
+neighbors zombie 7,0,2
+neighbors rabbit 7,0,2
+neighbors hopper 7,0,2
+neighbors zombie 10,1,-2
+neighbors rabbit 10,1,-2
+neighbors hopper 10,1,-2
+types rabbit 5 0 -1 12 1 3
+at zombie 2.5 0 3.5
+path zombie 20 0 320 1 -1,0,3
+at zombie 6.5 0 1.5
+path zombie 20 0 320 1 -1,0,3
+
+# Doors: wooden doors open for door openers, iron doors never, open doors stop mobs that can't pass doors.
+world -64 384 63
+fill -20 -1 -20 20 -1 20 minecraft:stone
+fill 3 0 -12 3 3 12 minecraft:bricks
+set 3 0 -4 minecraft:oak_door[facing=east,half=lower,open=false]
+set 3 1 -4 minecraft:oak_door[facing=east,half=upper,open=false]
+set 3 0 0 minecraft:iron_door[facing=east,half=lower,open=false]
+set 3 1 0 minecraft:iron_door[facing=east,half=upper,open=false]
+set 3 0 5 minecraft:spruce_door[facing=east,half=lower,open=true]
+set 3 1 5 minecraft:spruce_door[facing=east,half=upper,open=true]
+set 3 0 9 minecraft:copper_door[facing=west,half=lower,open=false]
+set 3 1 9 minecraft:copper_door[facing=west,half=upper,open=false]
+mob zombie walk 0.6 1.95 ground
+at zombie -2.5 0 -4.5
+path zombie 20 0 320 1 8,0,-4
+path zombie 20 0 320 1 8,0,0
+path zombie 20 0 320 1 8,0,9
+types zombie 2 0 -5 4 1 10
+neighbors zombie 2,0,-4
+neighbors zombie 3,0,-4
+neighbors zombie 2,0,0
+neighbors zombie 2,0,5
+neighbors zombie 3,0,5
+neighbors zombie 2,0,9
+mob villager walk 0.6 1.95 ground open_doors
+at villager -2.5 0 -4.5
+path villager 20 0 320 1 8,0,-4
+path villager 20 0 320 1 8,0,0
+path villager 20 0 320 1 8,0,9
+types villager 2 0 -5 4 1 10
+neighbors villager 2,0,-4
+neighbors villager 3,0,-4
+neighbors villager 2,0,0
+neighbors villager 2,0,5
+neighbors villager 3,0,5
+neighbors villager 2,0,9
+mob vindicator walk 0.6 1.95 ground open_doors no_pass_doors
+at vindicator -2.5 0 -4.5
+path vindicator 20 0 320 1 8,0,-4
+path vindicator 20 0 320 1 8,0,0
+path vindicator 20 0 320 1 8,0,9
+types vindicator 2 0 -5 4 1 10
+neighbors vindicator 2,0,-4
+neighbors vindicator 3,0,-4
+neighbors vindicator 2,0,0
+neighbors vindicator 2,0,5
+neighbors vindicator 3,0,5
+neighbors vindicator 2,0,9
+mob shut_in walk 0.6 1.95 ground no_pass_doors
+at shut_in -2.5 0 -4.5
+path shut_in 20 0 320 1 8,0,-4
+path shut_in 20 0 320 1 8,0,0
+path shut_in 20 0 320 1 8,0,9
+types shut_in 2 0 -5 4 1 10
+neighbors shut_in 2,0,-4
+neighbors shut_in 3,0,-4
+neighbors shut_in 2,0,0
+neighbors shut_in 2,0,5
+neighbors shut_in 3,0,5
+neighbors shut_in 2,0,9
+at villager 3.5 0 -3.5
+path villager 20 0 320 1 -3,0,-4
+
+# Water: walkers wade or sink, floaters swim on top, swimmers and amphibians cross it.
+world -64 384 63
+fill -20 -6 -20 20 -6 20 minecraft:sand
+fill -20 -5 -20 20 -1 20 minecraft:stone
+fill -8 -5 -8 8 -1 8 minecraft:water
+fill -2 -5 -2 2 -1 2 minecraft:seagrass
+set 0 -1 5 minecraft:kelp_plant
+set 5 -1 0 minecraft:oak_slab[type=bottom,waterlogged=true]
+set -4 0 -4 minecraft:lily_pad
+mob zombie walk 0.6 1.95 ground
+at zombie -12.5 0 0.5
+path zombie 32 0 512 1 12,0,0
+path zombie 32 1 512 1 0,-4,0
+malus zombie
+mob drowned_like walk 0.6 1.95 ground malus.water=0
+at drowned_like -12.5 0 0.5
+path drowned_like 32 0 512 1 12,0,0
+path drowned_like 32 1 512 1 0,-4,0
+malus drowned_like
+mob chicken walk 0.4 0.7 ground float
+at chicken -12.5 0 0.5
+path chicken 32 0 512 1 12,0,0
+path chicken 32 1 512 1 0,-4,0
+malus chicken
+mob horse walk 1.3964844 1.6 ground float step=1.0
+at horse -12.5 0 0.5
+path horse 32 0 512 1 12,0,0
+path horse 32 1 512 1 0,-4,0
+malus horse
+mob turtle amphibious 1.2 0.4 ground
+at turtle -12.5 0 0.5
+path turtle 32 0 512 1 12,0,0
+path turtle 32 1 512 1 0,-4,0
+malus turtle
+mob axolotl amphibious_shallow 0.75 0.42 ground
+at axolotl -12.5 0 0.5
+path axolotl 32 0 512 1 12,0,0
+path axolotl 32 1 512 1 0,-4,0
+malus axolotl
+mob frog amphibious 0.5 0.5 ground step=1.0
+at frog -12.5 0 0.5
+path frog 32 0 512 1 12,0,0
+path frog 32 1 512 1 0,-4,0
+malus frog
+types turtle -9 -2 -1 9 0 1
+neighbors zombie -9,0,0
+neighbors zombie -8,-1,0
+neighbors zombie -7,-3,0
+neighbors zombie 0,-1,0
+neighbors zombie 5,0,0
+neighbors zombie -4,0,-4
+neighbors chicken -9,0,0
+neighbors chicken -8,-1,0
+neighbors chicken -7,-3,0
+neighbors chicken 0,-1,0
+neighbors chicken 5,0,0
+neighbors chicken -4,0,-4
+neighbors turtle -9,0,0
+neighbors turtle -8,-1,0
+neighbors turtle -7,-3,0
+neighbors turtle 0,-1,0
+neighbors turtle 5,0,0
+neighbors turtle -4,0,-4
+neighbors axolotl -9,0,0
+neighbors axolotl -8,-1,0
+neighbors axolotl -7,-3,0
+neighbors axolotl 0,-1,0
+neighbors axolotl 5,0,0
+neighbors axolotl -4,0,-4
+neighbors frog -9,0,0
+neighbors frog -8,-1,0
+neighbors frog -7,-3,0
+neighbors frog 0,-1,0
+neighbors frog 5,0,0
+neighbors frog -4,0,-4
+types axolotl -9 -2 -1 9 0 1
+mob floater walk 0.4 0.7 float floatable water
+at floater 0.5 -3.5 6.5
+path floater 16 0 256 1 12,0,6
+mob sinker walk 0.6 1.95 water
+at sinker 0.5 -3.5 6.5
+path sinker 16 0 256 1 12,0,6
+mob diver amphibious 0.75 0.42 water
+at diver 3.5 -4.0 3.5
+path diver 16 0 256 1 -6,-4,-6
+path diver 16 0 256 1 12,0,0
+malus diver
+mob deep amphibious_shallow 0.75 0.42 water
+at deep 3.5 -4.0 3.5
+path deep 16 0 256 1 -6,-4,-6
+
+# An ocean below sea level, where shallow swimmers pay for depth.
+world -64 384 63
+fill -20 40 -20 20 40 20 minecraft:sand
+fill -20 41 -20 20 62 20 minecraft:water
+mob axolotl amphibious_shallow 0.75 0.42 water
+at axolotl 0.5 45 0.5
+path axolotl 24 0 384 1 10,58,10
+path axolotl 24 0 384 1 -10,42,10
+mob turtle amphibious 1.2 0.4 water
+at turtle 0.5 45 0.5
+path turtle 24 0 384 1 10,58,10
+
+# Swimming mobs in a deep pool, with and without breaching.
+world -64 384 63
+fill -16 30 -16 16 30 16 minecraft:stone
+fill -12 31 -12 12 40 12 minecraft:water
+fill -2 31 -2 2 38 2 minecraft:stone
+fill 5 31 -10 5 40 10 minecraft:glass
+set 5 35 0 minecraft:water
+set 5 40 -6 minecraft:water
+fill 7 36 7 9 36 9 minecraft:oak_slab[type=top,waterlogged=true]
+mob cod swim 0.5 0.3 water
+at cod -8.5 33 -8.5
+path cod 24 0 384 1 9,34,9
+path cod 24 0 384 1 9,39,-6
+path cod 24 1 384 1 -8,41,8
+types cod -1 39 -1 6 41 1
+neighbors cod 0,35,0
+neighbors cod 4,35,0
+neighbors cod 5,35,0
+neighbors cod 8,40,8
+neighbors cod 8,41,8
+neighbors cod 7,37,7
+mob squid swim 0.8 0.8 water
+at squid -8.5 33 -8.5
+path squid 24 0 384 1 9,34,9
+path squid 24 0 384 1 9,39,-6
+path squid 24 1 384 1 -8,41,8
+types squid -1 39 -1 6 41 1
+neighbors squid 0,35,0
+neighbors squid 4,35,0
+neighbors squid 5,35,0
+neighbors squid 8,40,8
+neighbors squid 8,41,8
+neighbors squid 7,37,7
+mob dolphin swim_breach 0.9 0.6 water
+at dolphin -8.5 33 -8.5
+path dolphin 24 0 384 1 9,34,9
+path dolphin 24 0 384 1 9,39,-6
+path dolphin 24 1 384 1 -8,41,8
+types dolphin -1 39 -1 6 41 1
+neighbors dolphin 0,35,0
+neighbors dolphin 4,35,0
+neighbors dolphin 5,35,0
+neighbors dolphin 8,40,8
+neighbors dolphin 8,41,8
+neighbors dolphin 7,37,7
+mob guardian swim 0.85 0.85 water
+at guardian -8.5 33 -8.5
+path guardian 24 0 384 1 9,34,9
+path guardian 24 0 384 1 9,39,-6
+path guardian 24 1 384 1 -8,41,8
+types guardian -1 39 -1 6 41 1
+neighbors guardian 0,35,0
+neighbors guardian 4,35,0
+neighbors guardian 5,35,0
+neighbors guardian 8,40,8
+neighbors guardian 8,41,8
+neighbors guardian 7,37,7
+
+# Lava, magma, fire and campfires burn; their neighbours cost extra.
+world -64 384 63
+fill -20 -1 -20 20 -1 20 minecraft:netherrack
+fill 2 -1 -3 4 -1 3 minecraft:lava
+set 6 -1 -6 minecraft:magma_block
+set 6 0 6 minecraft:fire
+set -4 0 4 minecraft:campfire[lit=true]
+set -4 0 -4 minecraft:campfire[lit=false]
+set -6 0 0 minecraft:soul_campfire[lit=true]
+set 8 -1 2 minecraft:lava_cauldron
+set 8 -1 -2 minecraft:water_cauldron[level=3]
+fill 10 -1 -2 12 -1 2 minecraft:lava
+mob zombie walk 0.9 1.7 ground
+at zombie -10.5 0 0.5
+path zombie 32 0 512 1 16,0,0
+path zombie 32 0 512 1 6,0,6
+types zombie -7 -1 -7 13 0 7
+mob fireproof walk 0.9 1.7 ground malus.lava=8 malus.fire=0 malus.fire_in_neighbor=0
+at fireproof -10.5 0 0.5
+path fireproof 32 0 512 1 16,0,0
+path fireproof 32 0 512 1 6,0,6
+types fireproof -7 -1 -7 13 0 7
+mob strider walk 0.9 1.7 ground lava_walker malus.lava=0
+at strider -10.5 0 0.5
+path strider 32 0 512 1 16,0,0
+path strider 32 0 512 1 6,0,6
+types strider -7 -1 -7 13 0 7
+at strider 11.5 -1 0.5
+path strider 16 0 256 1 -2,0,0
+path strider 16 0 256 1 3,0,0
+
+# Damaging and cautious blocks: cactus, berry bushes, wither roses, dripstone, honey, powder snow, cocoa.
+world -64 384 63
+fill -20 -1 -20 20 -1 20 minecraft:sand
+fill 3 0 -6 3 1 -6 minecraft:cactus
+set 3 0 -2 minecraft:sweet_berry_bush[age=3]
+set 3 0 2 minecraft:wither_rose
+set 3 0 6 minecraft:pointed_dripstone[thickness=tip,vertical_direction=up]
+fill 6 -1 -8 7 -1 8 minecraft:honey_block
+fill 9 -1 -8 9 -1 8 minecraft:powder_snow
+fill -6 0 -8 -6 3 -8 minecraft:jungle_log
+set -5 1 -8 minecraft:cocoa[facing=west,age=2]
+set -4 0 0 minecraft:big_dripleaf[facing=north]
+set -4 0 2 minecraft:small_dripleaf[facing=north,half=lower]
+mob zombie walk 0.6 1.95 ground
+at zombie -10.5 0 0.5
+path zombie 32 0 512 1 14,0,0
+path zombie 32 0 512 1 3,0,8
+path zombie 32 0 512 1 8,0,-8
+types zombie -7 -1 -9 10 1 7
+mob spider walk 1.4 0.9 ground
+at spider -10.5 0 0.5
+path spider 32 0 512 1 14,0,0
+path spider 32 0 512 1 3,0,8
+path spider 32 0 512 1 8,0,-8
+types spider -7 -1 -9 10 1 7
+mob cautious walk 0.6 1.95 ground malus.damage_cautious=-1
+at cautious -10.5 0 0.5
+path cautious 32 0 512 1 14,0,0
+path cautious 32 0 512 1 3,0,8
+path cautious 32 0 512 1 8,0,-8
+types cautious -7 -1 -9 10 1 7
+mob brave walk 0.6 1.95 ground malus.damaging=0 malus.sticky_honey=0 malus.powder_snow=0
+at brave -10.5 0 0.5
+path brave 32 0 512 1 14,0,0
+path brave 32 0 512 1 3,0,8
+path brave 32 0 512 1 8,0,-8
+types brave -7 -1 -9 10 1 7
+
+# Rails: a mob standing on a rail can follow the track; others treat rails as walls.
+world -64 384 63
+fill -20 -1 -20 20 -1 20 minecraft:stone
+fill 2 0 -10 2 0 10 minecraft:rail[shape=north_south]
+fill 3 0 0 10 0 0 minecraft:powered_rail[shape=east_west]
+set 2 0 0 minecraft:rail[shape=north_east]
+mob walker walk 0.6 1.95 ground
+at walker -3.5 0 -5.5
+path walker 24 0 384 1 6,0,6
+path walker 24 0 384 1 2,0,9
+path walker 24 0 384 1 9,0,0
+types walker 0 0 -2 5 0 2
+mob rider walk 0.6 1.95 ground
+at rider 2.5 0 -5.5
+path rider 24 0 384 1 6,0,6
+path rider 24 0 384 1 2,0,9
+path rider 24 0 384 1 9,0,0
+types rider 0 0 -2 5 0 2
+
+# Leaves and trapdoors.
+world -64 384 63
+fill -20 -1 -20 20 -1 20 minecraft:grass_block
+fill 2 0 -4 4 2 4 minecraft:oak_leaves[persistent=true]
+fill 6 0 -6 8 0 6 minecraft:oak_trapdoor[half=bottom,open=false]
+fill 10 0 -6 10 0 6 minecraft:iron_trapdoor[half=top,open=false]
+fill 12 0 -6 12 0 6 minecraft:oak_trapdoor[facing=east,half=bottom,open=true]
+fill 14 -1 -6 14 -1 6 minecraft:spruce_trapdoor[half=top,open=false]
+fill -6 3 -6 -2 3 6 minecraft:oak_leaves[persistent=true]
+mob zombie walk 0.6 1.95 ground
+at zombie -10.5 0 0.5
+path zombie 32 0 512 1 17,0,0
+path zombie 32 0 512 1 7,1,0
+path zombie 32 0 512 1 -4,4,0
+types zombie 1 -1 -1 15 3 1
+mob ocelot walk 0.6 0.7 ground malus.leaves=0
+at ocelot -10.5 0 0.5
+path ocelot 32 0 512 1 17,0,0
+path ocelot 32 0 512 1 7,1,0
+path ocelot 32 0 512 1 -4,4,0
+types ocelot 1 -1 -1 15 3 1
+mob pig walk 0.9 0.9 ground
+at pig -10.5 0 0.5
+path pig 32 0 512 1 17,0,0
+path pig 32 0 512 1 7,1,0
+path pig 32 0 512 1 -4,4,0
+types pig 1 -1 -1 15 3 1
+mob goat walk 0.9 1.3 ground step=1.0
+at goat -10.5 0 0.5
+path goat 32 0 512 1 17,0,0
+path goat 32 0 512 1 7,1,0
+path goat 32 0 512 1 -4,4,0
+types goat 1 -1 -1 15 3 1
+
+# Flying mobs over walls, fences, fire and water, small ones starting inside a block.
+world -64 384 63
+fill -20 -1 -20 20 -1 20 minecraft:grass_block
+fill 4 0 -10 4 8 10 minecraft:stone
+fill 4 3 -1 4 4 0 minecraft:air
+fill -6 0 -6 -6 0 6 minecraft:oak_fence[north=true,south=true]
+fill 8 -1 -3 10 -1 3 minecraft:water
+set 12 0 0 minecraft:fire
+set -2 0 -8 minecraft:cactus
+fill -4 5 -4 -2 7 -2 minecraft:oak_leaves[persistent=true]
+mob bee fly 0.7 0.6
+at bee -10.5 2 0.5
+path bee 32 0 512 1 14,2,0
+path bee 32 1 512 1 -6,1,0
+path bee 32 0 512 1 9,0,0
+path bee 32 0 512 1 -3,8,-3
+types bee -7 -1 -2 13 2 2
+neighbors bee -7,1,0
+neighbors bee -6,1,0
+neighbors bee 3,3,0
+neighbors bee 9,0,0
+neighbors bee 11,1,0
+neighbors bee -3,4,-3
+mob parrot fly 0.5 0.9
+at parrot -10.5 2 0.5
+path parrot 32 0 512 1 14,2,0
+path parrot 32 1 512 1 -6,1,0
+path parrot 32 0 512 1 9,0,0
+path parrot 32 0 512 1 -3,8,-3
+types parrot -7 -1 -2 13 2 2
+neighbors parrot -7,1,0
+neighbors parrot -6,1,0
+neighbors parrot 3,3,0
+neighbors parrot 9,0,0
+neighbors parrot 11,1,0
+neighbors parrot -3,4,-3
+mob ghast_like fly 4.0 4.0
+at ghast_like -10.5 2 0.5
+path ghast_like 32 0 512 1 14,2,0
+path ghast_like 32 1 512 1 -6,1,0
+path ghast_like 32 0 512 1 9,0,0
+path ghast_like 32 0 512 1 -3,8,-3
+types ghast_like -7 -1 -2 13 2 2
+neighbors ghast_like -7,1,0
+neighbors ghast_like -6,1,0
+neighbors ghast_like 3,3,0
+neighbors ghast_like 9,0,0
+neighbors ghast_like 11,1,0
+neighbors ghast_like -3,4,-3
+mob allay fly 0.35 0.6 malus.walkable=-1
+at allay -10.5 2 0.5
+path allay 32 0 512 1 14,2,0
+path allay 32 1 512 1 -6,1,0
+path allay 32 0 512 1 9,0,0
+path allay 32 0 512 1 -3,8,-3
+types allay -7 -1 -2 13 2 2
+neighbors allay -7,1,0
+neighbors allay -6,1,0
+neighbors allay 3,3,0
+neighbors allay 9,0,0
+neighbors allay 11,1,0
+neighbors allay -3,4,-3
+mob blaze fly 0.6 1.8 malus.water=-1 malus.lava=8 malus.fire=0
+at blaze -10.5 2 0.5
+path blaze 32 0 512 1 14,2,0
+path blaze 32 1 512 1 -6,1,0
+path blaze 32 0 512 1 9,0,0
+path blaze 32 0 512 1 -3,8,-3
+types blaze -7 -1 -2 13 2 2
+neighbors blaze -7,1,0
+neighbors blaze -6,1,0
+neighbors blaze 3,3,0
+neighbors blaze 9,0,0
+neighbors blaze 11,1,0
+neighbors blaze -3,4,-3
+at parrot -6.5 1 0.5
+path parrot 16 0 256 1 0,1,0
+mob stuck_bee fly 0.7 0.6 seed=42
+fill 0 1 15 2 3 17 minecraft:stone
+at stuck_bee 1.5 2.0 16.5
+path stuck_bee 16 0 256 1 1,2,10
+mob stuck_small fly 0.3 0.3 seed=7
+at stuck_small 1.5 2.0 16.5
+path stuck_small 16 0 256 1 1,2,10
+path stuck_small 16 0 256 1 1,2,10
+mob stuck_big fly 1.2 1.2 seed=3
+at stuck_big 1.5 2.0 16.5
+path stuck_big 16 0 256 1 1,2,10
+mob swimmer_bird fly 0.5 0.9 float water
+fill 8 0 -3 10 2 3 minecraft:water
+at swimmer_bird 9.5 0.5 0.5
+path swimmer_bird 16 0 256 1 0,2,0
+
+# The level's path type cache: a block changed without a client update keeps its old type.
+world -64 384 63
+fill -20 -1 -20 20 -1 20 minecraft:stone
+mob zombie walk 0.6 1.95 ground
+at zombie 0.5 0 0.5
+path zombie 16 0 256 1 8,0,0
+fill 4 0 -6 4 1 6 minecraft:stone
+path zombie 16 0 256 1 8,0,0
+update 4 0 0 minecraft:stone
+update 4 1 0 minecraft:stone
+path zombie 16 0 256 1 8,0,0
+fill 4 0 -6 4 1 6 minecraft:air
+update 4 0 -1 minecraft:air
+path zombie 16 0 256 1 8,0,0
+set 2 -1 0 minecraft:lava
+set 2 -1 1 minecraft:magma_block
+path zombie 16 0 256 1 8,0,0
+update 2 -1 0 minecraft:lava
+path zombie 16 0 256 1 8,0,0
+
+
+# Ground navigation: following a path as the mob moves, cutting corners, stuck and timeout checks.
+world -64 384 63
+fill -24 -1 -24 24 -1 24 minecraft:grass_block
+fill 4 0 -3 4 1 5 minecraft:stone
+set 8 -1 2 minecraft:cauldron
+set 9 -1 2 minecraft:water_cauldron[level=2]
+navmob zombie ground 0.6 1.95 ground follow=35 speed=0.23
+at zombie 0.5 0 0.5
+moveto zombie 10.5 0 3.5 0 1.0
+tick zombie 2
+at zombie 1.2 0 0.9
+tick zombie 1
+at zombie 1.9 0 1.3
+tick zombie 1
+at zombie 2.6 0 1.8
+tick zombie 1
+at zombie 3.1 0 2.7
+tick zombie 1
+at zombie 3.4 0 4.2
+tick zombie 1
+at zombie 3.6 0 5.4
+tick zombie 1
+at zombie 4.4 0 5.9
+tick zombie 1
+at zombie 5.6 0 5.5
+tick zombie 1
+at zombie 6.7 0 4.8
+tick zombie 1
+at zombie 7.5 0 3.9
+tick zombie 1
+shouldrecompute zombie 9 0 3
+shouldrecompute zombie -9 0 -9
+stable zombie 3 0 3
+stable zombie 4 2 0
+stable zombie 4 0 0
+navpath zombie
+time 0
+moveto zombie 10.5 0 -8.5 0 1.3
+tick zombie 1
+time 400
+tick zombie 1
+navpath zombie
+
+# A mob that doesn't move gets stuck after 100 ticks; recomputing waits 20 ticks between paths.
+navmob idle ground 0.6 1.95 ground speed=0.3
+at idle -5.5 0 -5.5
+time 1000
+moveto idle 6.5 0 -5.5 0 1.0
+tick idle 104
+time 1010
+moveto idle 6.5 0 -5.5 0 1.0
+recompute idle
+time 1015
+recompute idle
+tick idle 1
+time 1040
+tick idle 1
+navpath idle
+flags idle ground=0
+moveto idle 0.5 0 9.5 0 1.0
+flags idle ground=0 passenger=1
+moveto idle 0.5 0 9.5 0 1.0
+tick idle 2
+
+# Targets in the air or inside blocks move to the surface; below_surface keeps them.
+fill -10 0 10 -8 3 12 minecraft:stone
+navmob surface ground 0.6 1.95 ground
+at surface -4.5 0 10.5
+moveto surface -9.5 1 11.5 0 1.0
+moveto surface -1.5 7 14.5 0 1.0
+navmob deep ground 0.6 1.95 ground below_surface
+at deep -4.5 0 10.5
+moveto deep -9.5 1 11.5 1 1.0
+moveto deep -1.5 7 14.5 1 1.0
+
+# Paths through cauldrons are lifted onto the rim.
+navmob cook ground 0.6 1.95 ground
+at cook 5.5 0 2.5
+moveto cook 8.5 0 2.5 0 1.0
+movetoany cook 1 1.0 9,0,2 12,0,2
+movetoentity cook 12 0 6 1.2
+
+# Sun avoiders stop their path where it leaves the shade.
+world -64 384 63
+fill -24 -1 -24 24 -1 24 minecraft:grass_block
+fill -6 4 -6 6 4 6 minecraft:oak_planks
+navmob shy ground 0.6 1.95 ground avoid_sun
+at shy 0.5 0 0.5
+moveto shy 12.5 0 0.5 0 1.0
+navmob bold ground 0.6 1.95 ground avoid_sun
+at bold 10.5 0 10.5
+moveto bold 0.5 0 0.5 0 1.0
+
+# Wall climbers keep walking toward a target they have no path to.
+world -64 384 63
+fill -24 -1 -24 24 -1 24 minecraft:stone
+fill 3 0 -8 3 4 8 minecraft:stone
+navmob spider climber 1.4 0.9 ground follow=16 speed=0.3
+at spider 0.5 0 0.5
+movetoentity spider 3 5 0 1.0
+tick spider 3
+at spider 2.1 2.0 0.5
+flags spider ground=0
+tick spider 2
+movetoentity spider 40 0 40 1.0
+tick spider 2
+at spider 2.5 5.0 0.5
+tick spider 1
+
+# Flying navigation, with the ray to the next node clear, then blocked by a glass pane in the way.
+world -64 384 63
+fill -24 -1 -24 24 -1 24 minecraft:grass_block
+fill 4 0 -6 4 6 6 minecraft:stone
+navmob bee_miss flying 0.7 0.6 speed=0.6
+at bee_miss 0.5 2.0 0.5
+moveto bee_miss 9.5 3 0.5 0 1.0
+tick bee_miss 1
+at bee_miss 1.4 2.6 0.5
+tick bee_miss 1
+at bee_miss 2.3 3.6 0.5
+tick bee_miss 1
+at bee_miss 3.2 5.2 0.5
+tick bee_miss 1
+at bee_miss 3.9 6.8 0.5
+tick bee_miss 1
+at bee_miss 4.6 7.1 0.5
+tick bee_miss 1
+at bee_miss 5.8 6.0 0.5
+tick bee_miss 1
+stable bee_miss 4 6 0
+stable bee_miss 0 0 0
+flags bee_miss passenger=1
+at bee_miss 6.5 6.2 0.5
+tick bee_miss 2
+fill 2 0 -2 2 9 2 minecraft:glass
+navmob bee_block flying 0.7 0.6 speed=0.6
+at bee_block 0.5 2.0 0.5
+moveto bee_block 9.5 3 0.5 0 1.0
+tick bee_block 1
+at bee_block 1.4 2.6 0.5
+tick bee_block 1
+at bee_block 2.3 3.6 0.5
+tick bee_block 1
+at bee_block 3.2 5.2 0.5
+tick bee_block 1
+at bee_block 3.9 6.8 0.5
+tick bee_block 1
+at bee_block 4.6 7.1 0.5
+tick bee_block 1
+at bee_block 5.8 6.0 0.5
+tick bee_block 1
+stable bee_block 4 6 0
+stable bee_block 0 0 0
+flags bee_block passenger=1
+at bee_block 6.5 6.2 0.5
+tick bee_block 2
+movetoentity bee_block -3 2 4 1.0
+
+# Water-bound and amphibious navigation in a pool.
+world -64 384 63
+fill -16 -9 -16 16 -9 16 minecraft:sand
+fill -12 -8 -12 12 -1 12 minecraft:water
+fill -2 -8 -2 2 -3 2 minecraft:stone
+navmob cod_miss water 0.5 0.3 water liquid speed=0.7
+at cod_miss -8.5 -6 -8.5
+moveto cod_miss 8.5 -4 8.5 0 1.0
+tick cod_miss 1
+at cod_miss -7.6 -5.9 -7.4
+tick cod_miss 1
+at cod_miss -6.8 -5.6 -6.2
+tick cod_miss 1
+at cod_miss -5.4 -5.2 -5.6
+tick cod_miss 1
+flags cod_miss liquid=0
+tick cod_miss 1
+stable cod_miss 0 -4 0
+stable cod_miss 5 -4 5
+navmob dolphin_miss dolphin 0.9 0.6 water speed=1.2
+at dolphin_miss -8.5 -6 8.5
+moveto dolphin_miss 8.5 0 -8.5 1 1.0
+tick dolphin_miss 2
+movetoentity dolphin_miss 6 -5 6 1.0
+navmob turtle_miss amphibious 1.2 0.4 ground speed=0.25
+at turtle_miss 14.5 0 0.5
+moveto turtle_miss -6.5 -7 -6.5 0 1.0
+tick turtle_miss 1
+at turtle_miss 13.4 -0.6 0.7
+flags turtle_miss ground=0 water=1 liquid=1
+tick turtle_miss 2
+stable turtle_miss 13 0 0
+stable turtle_miss 0 3 0
+movetoentity turtle_miss -9 -8 9 1.0
+fill -7 -8 -7 -6 -1 -6 minecraft:stone
+navmob cod_block water 0.5 0.3 water liquid speed=0.7
+at cod_block -8.5 -6 -8.5
+moveto cod_block 8.5 -4 8.5 0 1.0
+tick cod_block 1
+at cod_block -7.6 -5.9 -7.4
+tick cod_block 1
+at cod_block -6.8 -5.6 -6.2
+tick cod_block 1
+at cod_block -5.4 -5.2 -5.6
+tick cod_block 1
+flags cod_block liquid=0
+tick cod_block 1
+stable cod_block 0 -4 0
+stable cod_block 5 -4 5
+navmob dolphin_block dolphin 0.9 0.6 water speed=1.2
+at dolphin_block -8.5 -6 8.5
+moveto dolphin_block 8.5 0 -8.5 1 1.0
+tick dolphin_block 2
+movetoentity dolphin_block 6 -5 6 1.0
+navmob turtle_block amphibious 1.2 0.4 ground speed=0.25
+at turtle_block 14.5 0 0.5
+moveto turtle_block -6.5 -7 -6.5 0 1.0
+tick turtle_block 1
+at turtle_block 13.4 -0.6 0.7
+flags turtle_block ground=0 water=1 liquid=1
+tick turtle_block 2
+stable turtle_block 13 0 0
+stable turtle_block 0 3 0
+movetoentity turtle_block -9 -8 9 1.0
+
+# Rough terrain: pillars, pits, water, fences and slabs scattered at random.
+world -64 384 63
+fill -40 -2 -40 40 -2 40 minecraft:stone
+fill -40 -1 -40 40 -1 40 minecraft:grass_block
+fill 20 0 -22 20 2 -22 minecraft:stone
+fill -26 0 -24 -26 0 -24 minecraft:oak_leaves[persistent=true]
+fill -34 -1 8 -31 -1 11 minecraft:magma_block
+fill -17 0 -25 -15 0 -25 minecraft:stone_slab[type=bottom]
+fill 28 -1 26 28 -1 29 minecraft:water
+fill -28 0 -25 -26 0 -24 minecraft:oak_planks
+fill 35 -1 -28 37 -1 -25 minecraft:magma_block
+fill 9 -1 -2 10 -1 1 minecraft:water
+fill 31 0 -34 31 0 -33 minecraft:oak_planks
+fill -18 -1 24 -15 -1 25 minecraft:magma_block
+fill -30 0 -27 -29 0 -27 minecraft:sweet_berry_bush[age=2]
+fill 35 0 -9 35 1 -9 minecraft:stone_slab[type=bottom]
+fill 31 -1 -18 33 -1 -15 minecraft:magma_block
+fill -31 0 17 -29 0 17 minecraft:cactus
+fill -2 0 -17 -2 1 -17 minecraft:cactus
+fill 36 0 13 37 1 15 minecraft:oak_leaves[persistent=true]
+fill 23 0 24 24 2 24 minecraft:stone
+fill 20 0 30 21 1 30 minecraft:cobblestone_wall
+fill -13 -1 17 -13 -1 17 minecraft:air
+fill 26 -1 12 28 -1 13 minecraft:magma_block
+fill 8 0 -23 10 1 -23 minecraft:stone_slab[type=bottom]
+fill 5 0 21 5 1 21 minecraft:oak_fence
+fill -30 0 0 -30 2 0 minecraft:stone
+fill 4 0 3 4 2 4 minecraft:cobblestone_wall
+fill -27 -1 18 -27 -1 21 minecraft:water
+fill -12 0 22 -12 1 22 minecraft:oak_planks
+fill 29 0 17 31 0 18 minecraft:stone_slab[type=bottom]
+fill -29 0 9 -29 1 11 minecraft:oak_planks
+fill 24 0 6 24 0 8 minecraft:stone_slab[type=bottom]
+fill -15 0 -18 -15 2 -17 minecraft:oak_planks
+fill -15 -1 -36 -15 -1 -36 minecraft:magma_block
+fill -18 0 -9 -17 1 -7 minecraft:stone
+fill 5 -1 -10 8 -1 -8 minecraft:magma_block
+fill 32 -1 2 34 -1 3 minecraft:air
+fill 32 0 -25 33 1 -24 minecraft:cactus
+fill 36 0 -1 36 2 0 minecraft:oak_planks
+fill -1 0 -9 1 2 -8 minecraft:cactus
+fill -30 0 8 -30 1 8 minecraft:cobblestone_wall
+fill 12 0 3 12 1 4 minecraft:stone
+fill 2 -1 18 5 -1 19 minecraft:magma_block
+fill 15 0 25 16 2 26 minecraft:stone_slab[type=bottom]
+fill 8 0 -10 10 2 -9 minecraft:stone_slab[type=bottom]
+fill 24 0 -33 26 0 -33 minecraft:cobblestone_wall
+fill 10 0 24 10 2 25 minecraft:oak_fence
+fill 8 0 1 10 2 3 minecraft:cactus
+fill 6 0 36 8 0 38 minecraft:cactus
+fill -1 0 -27 1 2 -27 minecraft:oak_planks
+fill 7 0 29 8 1 30 minecraft:oak_leaves[persistent=true]
+fill -26 0 31 -24 2 31 minecraft:sweet_berry_bush[age=2]
+fill -5 0 -4 -5 0 -3 minecraft:oak_leaves[persistent=true]
+fill -32 -1 -31 -31 -1 -29 minecraft:water
+fill 30 -1 9 30 -1 11 minecraft:air
+fill -3 0 26 -3 1 28 minecraft:sweet_berry_bush[age=2]
+fill -26 -1 -34 -24 -1 -33 minecraft:magma_block
+fill -16 0 25 -14 2 25 minecraft:cobblestone_wall
+fill 32 0 -28 34 0 -26 minecraft:stone_slab[type=bottom]
+fill -15 0 28 -13 1 29 minecraft:oak_planks
+fill -20 0 35 -18 2 37 minecraft:sweet_berry_bush[age=2]
+fill 21 0 -31 21 1 -29 minecraft:oak_leaves[persistent=true]
+fill 16 0 -31 18 0 -30 minecraft:sweet_berry_bush[age=2]
+fill -7 0 -11 -5 2 -10 minecraft:oak_leaves[persistent=true]
+fill 27 0 -30 28 0 -29 minecraft:stone
+fill 18 0 7 19 2 9 minecraft:stone_slab[type=bottom]
+fill -6 0 -33 -4 1 -32 minecraft:oak_leaves[persistent=true]
+fill -14 -1 -27 -14 -1 -26 minecraft:magma_block
+fill -11 0 34 -9 0 36 minecraft:stone_slab[type=bottom]
+fill -4 0 -30 -3 1 -28 minecraft:sweet_berry_bush[age=2]
+fill 11 -1 0 14 -1 2 minecraft:air
+fill -7 0 0 -6 2 1 minecraft:stone
+fill -21 0 33 -21 0 35 minecraft:sweet_berry_bush[age=2]
+fill 11 0 32 12 1 33 minecraft:stone_slab[type=bottom]
+fill -2 0 -14 -2 0 -12 minecraft:cobblestone_wall
+fill 16 -1 -6 19 -1 -4 minecraft:water
+fill -14 0 9 -13 2 10 minecraft:sweet_berry_bush[age=2]
+fill 25 0 25 26 2 27 minecraft:oak_planks
+fill 11 -1 -23 14 -1 -22 minecraft:magma_block
+fill -23 0 24 -23 2 26 minecraft:cobblestone_wall
+fill -20 -1 -4 -20 -1 -2 minecraft:water
+fill 14 0 1 15 1 3 minecraft:oak_planks
+fill -12 -1 24 -9 -1 26 minecraft:magma_block
+fill 20 0 31 22 1 31 minecraft:oak_fence
+fill -27 0 -11 -25 1 -11 minecraft:stone_slab[type=bottom]
+fill 12 -1 -2 14 -1 -2 minecraft:water
+fill -16 0 4 -16 0 4 minecraft:sweet_berry_bush[age=2]
+fill -3 0 18 -2 1 20 minecraft:oak_leaves[persistent=true]
+fill 19 -1 -15 22 -1 -15 minecraft:air
+fill 4 0 -5 4 2 -4 minecraft:stone_slab[type=bottom]
+fill 20 0 17 21 2 18 minecraft:oak_planks
+fill 19 0 14 21 2 15 minecraft:cactus
+fill 4 0 -5 4 0 -4 minecraft:cactus
+fill -16 -1 -32 -14 -1 -31 minecraft:water
+fill 19 0 20 21 1 20 minecraft:stone
+fill -28 -1 -27 -25 -1 -24 minecraft:water
+fill 12 0 -6 14 1 -4 minecraft:cactus
+fill 30 -1 21 30 -1 23 minecraft:magma_block
+fill -33 0 28 -33 0 29 minecraft:stone_slab[type=bottom]
+fill 18 0 -14 18 1 -14 minecraft:oak_planks
+fill 26 0 33 28 0 34 minecraft:oak_leaves[persistent=true]
+fill 19 0 24 20 0 24 minecraft:cactus
+fill 20 0 -7 20 0 -6 minecraft:cobblestone_wall
+fill -17 0 35 -17 1 35 minecraft:cactus
+fill -11 0 35 -11 0 36 minecraft:oak_planks
+fill 16 0 -36 17 0 -34 minecraft:oak_planks
+fill -8 0 34 -8 1 35 minecraft:stone
+fill -6 -1 -35 -3 -1 -32 minecraft:air
+fill 17 -1 6 18 -1 9 minecraft:magma_block
+fill 3 0 24 3 0 25 minecraft:sweet_berry_bush[age=2]
+fill 36 0 -21 38 0 -20 minecraft:cobblestone_wall
+fill 17 0 -10 18 1 -10 minecraft:stone
+fill 16 0 -14 18 0 -12 minecraft:stone_slab[type=bottom]
+fill 11 -1 -15 11 -1 -12 minecraft:water
+fill -32 0 -20 -30 2 -20 minecraft:cactus
+fill 8 0 29 9 2 31 minecraft:stone
+fill -34 -1 -31 -31 -1 -31 minecraft:air
+fill 0 -1 -13 3 -1 -13 minecraft:water
+fill 1 0 -5 2 0 -4 minecraft:cobblestone_wall
+fill -16 -1 17 -14 -1 17 minecraft:magma_block
+fill 1 -1 5 2 -1 6 minecraft:magma_block
+fill -32 -1 3 -29 -1 3 minecraft:magma_block
+fill 18 -1 -16 20 -1 -14 minecraft:air
+fill -24 0 -26 -22 1 -24 minecraft:sweet_berry_bush[age=2]
+fill 6 0 31 6 2 32 minecraft:sweet_berry_bush[age=2]
+fill 20 0 31 21 0 33 minecraft:stone_slab[type=bottom]
+fill 30 -1 6 31 -1 6 minecraft:magma_block
+fill 14 0 -25 16 2 -25 minecraft:oak_leaves[persistent=true]
+fill -27 0 6 -26 1 6 minecraft:sweet_berry_bush[age=2]
+fill -28 0 21 -28 1 21 minecraft:sweet_berry_bush[age=2]
+fill -9 -1 -23 -6 -1 -22 minecraft:magma_block
+fill -31 0 -2 -29 2 -1 minecraft:oak_planks
+fill 3 -1 -32 5 -1 -30 minecraft:magma_block
+fill -9 0 -25 -9 0 -24 minecraft:oak_planks
+fill -34 0 -28 -34 1 -26 minecraft:oak_fence
+fill 8 0 19 8 1 20 minecraft:sweet_berry_bush[age=2]
+fill -25 0 -9 -24 2 -8 minecraft:oak_fence
+fill 9 0 13 11 0 13 minecraft:oak_leaves[persistent=true]
+fill -20 0 -19 -19 2 -17 minecraft:cobblestone_wall
+fill -20 0 -24 -19 2 -24 minecraft:stone
+fill -32 0 7 -30 1 9 minecraft:oak_planks
+fill -26 -1 28 -24 -1 28 minecraft:air
+fill 17 -1 4 18 -1 5 minecraft:water
+fill 18 -1 -15 21 -1 -12 minecraft:magma_block
+fill -19 0 12 -17 1 14 minecraft:oak_planks
+fill 13 0 3 14 1 3 minecraft:sweet_berry_bush[age=2]
+fill 9 -1 -20 11 -1 -18 minecraft:magma_block
+fill -5 0 1 -5 2 3 minecraft:stone_slab[type=bottom]
+fill 22 0 -29 23 1 -29 minecraft:cactus
+fill 8 0 -35 8 0 -33 minecraft:oak_planks
+fill 3 0 -12 5 1 -10 minecraft:cobblestone_wall
+fill 0 0 4 1 1 5 minecraft:oak_planks
+fill 21 0 30 23 2 32 minecraft:stone
+fill 6 -1 -4 8 -1 -4 minecraft:water
+fill 15 0 10 16 1 11 minecraft:oak_leaves[persistent=true]
+fill 16 0 0 18 2 0 minecraft:cactus
+fill 22 0 36 22 2 38 minecraft:oak_leaves[persistent=true]
+fill -13 -1 -29 -10 -1 -28 minecraft:air
+fill -6 0 12 -5 1 14 minecraft:cactus
+fill -4 0 -8 -2 1 -7 minecraft:oak_leaves[persistent=true]
+fill -21 0 -15 -20 0 -14 minecraft:oak_planks
+fill 21 0 -3 22 0 -3 minecraft:cactus
+fill 30 0 22 32 2 22 minecraft:cobblestone_wall
+fill -29 -1 2 -26 -1 3 minecraft:water
+fill 16 -1 -27 17 -1 -25 minecraft:water
+fill 11 0 1 13 2 2 minecraft:stone_slab[type=bottom]
+fill 24 -1 -30 27 -1 -27 minecraft:water
+fill -24 0 -16 -24 0 -16 minecraft:sweet_berry_bush[age=2]
+fill -18 0 -20 -17 1 -20 minecraft:oak_fence
+fill 35 0 -34 35 0 -33 minecraft:oak_fence
+fill 12 0 -4 14 1 -2 minecraft:sweet_berry_bush[age=2]
+fill 1 0 10 1 0 11 minecraft:cobblestone_wall
+fill -30 0 -10 -28 2 -9 minecraft:cactus
+fill 31 -1 11 34 -1 13 minecraft:magma_block
+fill -4 0 -15 -3 2 -15 minecraft:stone_slab[type=bottom]
+fill -31 0 7 -30 2 8 minecraft:oak_planks
+fill 22 -1 -21 22 -1 -19 minecraft:air
+fill 17 0 30 19 1 30 minecraft:oak_fence
+fill 14 0 -2 14 1 -2 minecraft:cobblestone_wall
+fill 16 -1 -33 17 -1 -33 minecraft:magma_block
+fill -28 0 30 -27 2 31 minecraft:oak_leaves[persistent=true]
+fill -31 0 -29 -29 0 -27 minecraft:stone
+fill 32 0 -8 32 1 -7 minecraft:sweet_berry_bush[age=2]
+fill 28 -1 35 30 -1 37 minecraft:water
+fill -28 0 -27 -27 1 -25 minecraft:sweet_berry_bush[age=2]
+fill 7 0 18 9 0 19 minecraft:cobblestone_wall
+fill 17 0 33 19 0 33 minecraft:oak_leaves[persistent=true]
+fill -11 0 -2 -9 1 0 minecraft:stone
+fill -33 0 23 -32 1 25 minecraft:stone
+fill -35 0 -30 -33 1 -29 minecraft:sweet_berry_bush[age=2]
+fill -15 0 -25 -15 2 -25 minecraft:cobblestone_wall
+fill -7 0 -24 -7 0 -22 minecraft:cactus
+fill 15 0 13 15 0 15 minecraft:oak_planks
+fill -18 0 -24 -18 2 -24 minecraft:oak_leaves[persistent=true]
+fill -25 0 -22 -25 0 -21 minecraft:cobblestone_wall
+fill 14 0 -11 16 2 -10 minecraft:oak_leaves[persistent=true]
+fill -29 -1 -29 -26 -1 -26 minecraft:air
+fill -8 0 20 -6 1 22 minecraft:sweet_berry_bush[age=2]
+fill 10 -1 28 12 -1 30 minecraft:magma_block
+fill 26 0 -22 27 1 -21 minecraft:oak_planks
+fill 23 0 5 23 0 5 minecraft:oak_fence
+fill -1 0 16 0 2 18 minecraft:cactus
+fill -2 0 -2 0 2 0 minecraft:oak_fence
+fill -31 0 25 -30 2 25 minecraft:oak_leaves[persistent=true]
+fill 33 -1 -29 33 -1 -28 minecraft:water
+fill -25 -1 -24 -22 -1 -22 minecraft:air
+fill 6 0 -24 8 2 -24 minecraft:cactus
+fill 33 -1 -19 35 -1 -17 minecraft:magma_block
+fill -1 -1 29 2 -1 29 minecraft:magma_block
+fill 31 0 23 32 0 23 minecraft:stone
+fill -22 0 2 -21 2 4 minecraft:stone_slab[type=bottom]
+fill 18 0 -16 19 0 -14 minecraft:cactus
+fill -27 0 -11 -26 0 -10 minecraft:oak_leaves[persistent=true]
+fill -22 -1 26 -19 -1 29 minecraft:magma_block
+fill -27 -1 17 -27 -1 19 minecraft:water
+fill -17 0 27 -16 2 29 minecraft:cactus
+fill 5 -1 -6 8 -1 -6 minecraft:water
+fill 15 0 -21 17 0 -21 minecraft:oak_fence
+fill 13 -1 2 16 -1 3 minecraft:water
+fill -12 0 -12 -12 0 -10 minecraft:stone_slab[type=bottom]
+fill -35 0 2 -33 0 2 minecraft:cactus
+fill -29 0 36 -28 1 37 minecraft:sweet_berry_bush[age=2]
+fill 21 0 -6 21 2 -5 minecraft:stone_slab[type=bottom]
+fill 27 -1 -19 29 -1 -18 minecraft:magma_block
+fill -19 0 27 -18 1 27 minecraft:cobblestone_wall
+fill -7 0 -10 -6 2 -9 minecraft:oak_fence
+fill 25 -1 0 28 -1 0 minecraft:water
+fill 10 -1 14 13 -1 17 minecraft:magma_block
+fill -8 0 -12 -7 0 -12 minecraft:oak_leaves[persistent=true]
+fill -19 0 19 -17 1 20 minecraft:cactus
+fill 19 -1 -5 22 -1 -5 minecraft:air
+fill -28 0 4 -26 2 6 minecraft:cactus
+fill -30 0 -31 -28 0 -31 minecraft:oak_fence
+fill 25 -1 -3 27 -1 -2 minecraft:water
+fill -24 0 -27 -23 2 -27 minecraft:oak_fence
+fill 10 0 2 11 1 4 minecraft:stone_slab[type=bottom]
+fill -24 0 18 -24 1 18 minecraft:cobblestone_wall
+fill 21 0 30 22 2 32 minecraft:stone_slab[type=bottom]
+fill -34 0 -10 -34 2 -10 minecraft:oak_planks
+fill -20 0 8 -20 0 8 minecraft:oak_leaves[persistent=true]
+fill -31 -1 -17 -30 -1 -17 minecraft:magma_block
+fill 3 -1 7 6 -1 9 minecraft:magma_block
+fill -28 0 -4 -26 2 -3 minecraft:cactus
+fill 13 0 -20 13 0 -20 minecraft:oak_fence
+fill 32 0 -32 32 0 -31 minecraft:sweet_berry_bush[age=2]
+fill 23 0 30 25 1 32 minecraft:oak_leaves[persistent=true]
+fill 14 -1 -30 16 -1 -28 minecraft:air
+fill -14 0 -26 -12 1 -24 minecraft:oak_planks
+fill 21 0 -25 23 1 -24 minecraft:cactus
+fill 32 0 -5 34 0 -4 minecraft:oak_fence
+fill 21 0 -1 21 1 0 minecraft:cactus
+fill 11 0 -24 12 1 -23 minecraft:cactus
+fill -24 0 20 -22 1 22 minecraft:oak_fence
+fill 9 0 27 9 2 29 minecraft:stone_slab[type=bottom]
+fill -30 0 12 -29 0 13 minecraft:oak_leaves[persistent=true]
+fill -1 -1 23 2 -1 23 minecraft:water
+fill -32 0 27 -30 1 27 minecraft:oak_fence
+fill -9 0 -3 -7 1 -3 minecraft:oak_leaves[persistent=true]
+fill -32 0 33 -30 2 34 minecraft:cactus
+fill 11 -1 30 14 -1 32 minecraft:air
+fill -6 -1 -13 -6 -1 -11 minecraft:air
+mob zombie walk 0.6 1.95 ground
+at zombie 0.5 0 0.5
+path zombie 40 1 640 1 -12,0,3
+path zombie 40 1 640 1 6,0,7
+path zombie 40 1 640 1 2,0,30
+path zombie 40 2 640 1 -13,0,4
+path zombie 40 1 640 1 2,0,16
+path zombie 40 1 640 1 -19,0,19
+path zombie 40 1 640 1 30,0,30 -30,0,30 30,0,-30 -30,0,-30
+mob spider walk 1.4 0.9 ground
+at spider 0.5 0 0.5
+path spider 40 1 640 1 30,0,7
+path spider 40 2 640 1 3,0,-20
+path spider 40 2 640 1 -24,0,-22
+path spider 40 0 640 1 29,0,19
+path spider 40 0 640 1 -9,0,-10
+path spider 40 2 640 1 3,0,3
+path spider 40 1 640 1 30,0,30 -30,0,30 30,0,-30 -30,0,-30
+mob horse walk 1.3964844 1.6 ground step=1.0 float
+at horse 0.5 0 0.5
+path horse 40 0 640 1 -24,0,-12
+path horse 40 2 640 1 1,0,4
+path horse 40 2 640 1 -9,0,22
+path horse 40 1 640 1 -3,0,-15
+path horse 40 0 640 1 -22,0,-4
+path horse 40 1 640 1 20,0,22
+path horse 40 1 640 1 30,0,30 -30,0,30 30,0,-30 -30,0,-30
+mob frog amphibious 0.5 0.5 ground step=1.0
+at frog 0.5 0 0.5
+path frog 40 2 640 1 -4,0,23
+path frog 40 2 640 1 -14,0,30
+path frog 40 2 640 1 22,0,8
+path frog 40 1 640 1 23,0,3
+path frog 40 0 640 1 -3,0,-19
+path frog 40 0 640 1 21,0,27
+path frog 40 1 640 1 30,0,30 -30,0,30 30,0,-30 -30,0,-30
+mob bee fly 0.7 0.6 
+at bee 0.5 0 0.5
+path bee 40 1 640 1 -5,0,19
+path bee 40 0 640 1 24,0,28
+path bee 40 2 640 1 5,0,21
+path bee 40 2 640 1 16,0,30
+path bee 40 1 640 1 -26,0,26
+path bee 40 1 640 1 30,0,27
+path bee 40 1 640 1 30,0,30 -30,0,30 30,0,-30 -30,0,-30
+# The same searches one after another on the level's cache, and in parallel on recorders replayed in order: paths and the cache must come out equal (checked by our side only, timed, not compared).
+parallel zombie 6 40 0 640 1 33,0,30
+parallel spider 6 40 0 640 1 -30,0,-29
+parallel bee 6 40 0 640 1 28,4,-31
+parallel frog 6 40 0 640 1 -25,0,27
+# The mob classes' own evaluators: a frog pond with lily pads and dripleaves, a creaking tied to its home, and a warden's flat steps.
+world -64 384 63
+fill -20 -1 -20 20 -1 20 minecraft:grass_block
+fill -8 -4 -8 8 -1 8 minecraft:water
+fill -9 -5 -9 9 -5 9 minecraft:mud
+set -3 0 2 minecraft:lily_pad
+set 2 0 -3 minecraft:lily_pad
+set 4 0 4 minecraft:lily_pad
+set 0 -1 5 minecraft:big_dripleaf
+set 5 -1 0 minecraft:big_dripleaf[facing=east]
+fill 10 0 -6 10 1 6 minecraft:stone
+mob pond_frog frog 0.5 0.5 ground step=1.0
+at pond_frog 12.5 0 0.5
+path pond_frog 40 0 640 1 -5,-2,-5
+path pond_frog 40 0 640 1 -3,1,2
+path pond_frog 40 1 640 1 -14,0,0
+types pond_frog -9 -2 -9 18 3 1
+neighbors pond_frog 3,-1,3
+neighbors pond_frog 2,0,-3
+malus pond_frog
+mob swim_frog frog 0.5 0.5 water step=1.0
+at swim_frog 0.7 -2.6 -6.3
+path swim_frog 40 0 640 1 15,0,0
+path swim_frog 40 0 640 1 4,1,4
+neighbors swim_frog 0,-3,-7
+mob toad amphibious_shallow 0.5 0.5 water step=1.0
+at toad 0.7 -2.6 -6.3
+path toad 40 0 640 1 4,1,4
+world -64 384 63
+fill -40 -1 -40 40 -1 40 minecraft:stone
+fill 6 0 -3 6 2 3 minecraft:cobblestone
+mob creaking creaking 0.9 2.7 ground home=0,0,0
+at creaking 28.5 0 0.5
+path creaking 40 0 640 1 38,0,0
+path creaking 40 0 640 1 20,0,20
+path creaking 40 0 640 1 -10,0,0
+types creaking 26 0 -3 10 1 6
+mob homeless creaking 0.9 2.7 ground
+at homeless 28.5 0 0.5
+path homeless 40 0 640 1 38,0,0
+mob walker walk 0.9 2.7 ground
+at walker 28.5 0 0.5
+path walker 40 0 640 1 38,0,0
+fill -12 0 -12 -8 0 -8 minecraft:stone
+fill -12 1 -12 -10 1 -10 minecraft:stone
+mob warden warden 0.9 2.9 ground step=1.0
+at warden -20.5 0 -20.5
+path warden 40 0 640 1 -11,2,-11
+path warden 40 0 640 1 10,0,-3
+path warden 40 1 640 1 15,0,15 -15,0,15
+mob guard walk 0.9 2.9 ground step=1.0
+at guard -20.5 0 -20.5
+path guard 40 0 640 1 -11,2,-11
+# The mob classes' own navigations: stable destinations and corner cutting.
+world -64 384 63
+fill -8 -1 -8 8 -1 8 minecraft:stone
+fill 2 -1 2 4 -1 4 minecraft:lava
+fill -4 -1 -4 -2 -1 -2 minecraft:water
+set -3 0 3 minecraft:oak_slab[waterlogged=true]
+set 0 3 0 minecraft:oak_leaves
+navmob strider strider 0.9 1.7 ground
+stable strider 3 -1 3
+stable strider 3 0 3
+stable strider 0 0 0
+stable strider 0 1 0
+navmob turtle_nav turtle 1.2 0.4 ground
+stable turtle_nav -3 -1 -3
+stable turtle_nav -3 0 3
+stable turtle_nav 0 0 0
+stable turtle_nav 0 5 0
+travel turtle_nav 1
+stable turtle_nav -3 -1 -3
+stable turtle_nav -3 0 3
+stable turtle_nav 0 0 0
+travel turtle_nav 0
+stable turtle_nav 0 0 0
+navmob bee_nav bee 0.7 0.6
+stable bee_nav 0 0 0
+stable bee_nav 0 4 0
+stable bee_nav 0 5 0
+stable bee_nav 3 0 3
+navmob frog_nav frog 0.5 0.5 ground
+cancut frog_nav
+stable frog_nav 0 0 0
+navmob pond amphibious 0.5 0.5 ground
+cancut pond
+navmob creaking_nav creaking 0.9 2.7 ground
+stable creaking_nav 0 0 0
+navmob warden_nav warden 0.9 2.9 ground
+stable warden_nav 0 0 0
+
+# A speed-0 baby zombie standing in scaffolding beside its target.
+world -64 384 63
+fill -8 -1 -8 8 -1 8 minecraft:grass_block
+set 0 0 0 minecraft:scaffolding[distance=0,bottom=false]
+navmob baby ground 0.3 0.975 ground speed=0
+at baby 0.5 0 0.5
+movetoentity baby 0 0 -1 1.0
+tick baby 3
+navpath baby
+navmob still ground 0.3 0.975 ground speed=0
+at still 0.5 0 0.5
+moveto still 0.5 0 -0.4 0 1.0
+tick still 3
+navpath still
+
+# A spider beside a wall, chasing a pig standing on top of it.
+world -64 384 63
+fill -24 -1 -24 24 -1 24 minecraft:grass_block
+fill 1 0 -1 1 6 1 minecraft:stone
+navmob climb climber 1.4 0.9 ground speed=0.3
+at climb 0.3 0 0.5
+movetoentity climb 1 7 0 1.0
+navpath climb
+tick climb 1
+navpath climb

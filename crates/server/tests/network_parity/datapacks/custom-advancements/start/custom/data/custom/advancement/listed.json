@@ -1,0 +1,91 @@
+{
+  "parent": "custom:root",
+  "criteria": {
+    "tagged": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipes": "#custom:lit"
+      }
+    },
+    "inline": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipes": [
+          {
+            "type": "minecraft:crafting_shapeless",
+            "ingredients": [
+              "minecraft:dirt"
+            ],
+            "result": "minecraft:stick"
+          },
+          "minecraft:lever"
+        ]
+      }
+    },
+    "only_inline": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipes": {
+          "type": "minecraft:crafting_shapeless",
+          "ingredients": [
+            "minecraft:dirt"
+          ],
+          "result": "minecraft:stick"
+        }
+      }
+    },
+    "looted": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_tables": "#custom:rewards"
+      }
+    },
+    "looted_inline": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_tables": [
+          {
+            "pools": []
+          },
+          "custom:reward"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tagged"
+    ],
+    [
+      "inline"
+    ],
+    [
+      "only_inline",
+      "looted",
+      "looted_inline"
+    ]
+  ],
+  "display": {
+    "icon": "minecraft:book",
+    "title": "Listed",
+    "description": "Tags and inline elements"
+  },
+  "rewards": {
+    "loot": [
+      "custom:reward",
+      {
+        "pools": [
+          {
+            "rolls": 1,
+            "entries": [
+              {
+                "type": "minecraft:item",
+                "name": "minecraft:emerald_block"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "criteria": {
+    "dropped": {
+      "trigger": "minecraft:allay_drop_item_on_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:any_of",
+          "terms": [
+            {
+              "type": "minecraft:killed_by_player"
+            },
+            {
+              "type": "minecraft:match_tool",
+              "predicate": {}
+            }
+          ]
+        }
+      }
+    }
+  }
+}

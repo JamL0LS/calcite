@@ -1,0 +1,17 @@
+[package]
+name = "calcite-recipes"
+description = "Vanilla's recipes decoded from the selected datapacks at load time like RecipeManager: every serializer, the recipe displays, property sets and the update_recipes body"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+calcite-codec.workspace = true
+calcite-data.workspace = true
+calcite-items.workspace = true
+calcite-java.workspace = true
+calcite-loot.workspace = true
+calcite-protocol.workspace = true
+
+[lints]
+workspace = true

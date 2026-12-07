@@ -1,0 +1,27 @@
+{
+  "criteria": {
+    "kept": {
+      "trigger": "minecraft:bee_nest_destroyed",
+      "conditions": {
+        "item": {
+          "predicates": {
+            "minecraft:enchantments": [
+              {
+                "enchantments": "minecraft:silk_touch"
+              }
+            ]
+          }
+        },
+        "num_bees_inside": {
+          "min": 1
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": "minecraft:beehive",
+    "title": "Kept",
+    "description": "Destroys a hive with its bee inside",
+    "background": "minecraft:gui/advancements/backgrounds/stone"
+  }
+}

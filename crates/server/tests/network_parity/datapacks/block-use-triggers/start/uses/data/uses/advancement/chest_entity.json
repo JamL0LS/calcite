@@ -1,0 +1,10 @@
+{
+  "criteria": {
+    "placed": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": { "type": "minecraft:match_block", "blocks": "minecraft:chest", "nbt": "{id:\"minecraft:chest\"}" }
+      }
+    }
+  }
+}

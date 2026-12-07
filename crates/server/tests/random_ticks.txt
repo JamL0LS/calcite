@@ -1,0 +1,1520 @@
+# Scenarios for RandomTickParity.java and world/random_ticks/parity.rs.
+# Each scenario is a 5x5 chunk world around chunk 0,0; the 3x3 chunks in the middle get random ticks.
+# scenario <name> <dimension> <biome> <sea level>, then fill/set (raw, no updates), start (heightmaps, light, ticks),
+# seed <level random seed> <position seed>, rain <level>, rule <game rule> <value>,
+# tick <ticks> <random tick speed>, random <x> <y> <z> [count], bonemeal <x> <y> <z>, water <x> <y> <z> [clicked face], precipitation <x> <z>,
+# sounds (record sounds too), charge <catalyst x y z> <cursor x y z> <charge>, catalyst <x> <y> <z> <ticks>,
+# attributes <clock ticks> <rain> <thunder> <x> <y> <z> (every environment attribute from the dimension, biome, timeline and weather layers),
+# timeline_attributes <clock ticks> (the shell's attributes get the timeline layers at that time), item <chest x y z> <slot> <item> <count>, upgrade <chunk x> <chunk z> <sides> [<section>:<coordinate>,... | block=<name>@x,y,z,delay,priority | fluid=...] (UpgradeData.upgrade), end.
+
+scenario freeze overworld minecraft:snowy_plains 63
+fill -32 -64 -32 47 59 47 minecraft:stone
+fill -8 60 -8 8 60 8 minecraft:water
+fill -3 60 -3 3 60 3 minecraft:stone
+set 6 61 6 minecraft:glowstone
+fill 20 60 20 24 60 24 minecraft:water
+set 22 60 22 minecraft:water[level=3]
+start
+seed 1 7
+precipitation -8 -8
+precipitation -8 0
+precipitation 0 -8
+precipitation 6 5
+precipitation 7 7
+precipitation 5 5
+precipitation 0 0
+rain 1
+precipitation 0 0
+precipitation 12 12
+precipitation 22 22
+tick 20 30
+end
+
+scenario snow overworld minecraft:snowy_plains 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+set 0 63 0 minecraft:snow[layers=2]
+set 1 63 0 minecraft:snow[layers=7]
+set 2 63 0 minecraft:snow[layers=8]
+set 3 63 1 minecraft:dirt_path
+start
+seed 2 9
+rain 1
+rule max_snow_accumulation_height 8
+precipitation 0 0
+precipitation 0 0
+precipitation 0 0
+precipitation 1 0
+precipitation 1 0
+precipitation 2 0
+precipitation 3 1
+precipitation 4 0
+rule max_snow_accumulation_height 3
+precipitation 0 0
+precipitation 4 0
+precipitation 4 0
+precipitation 4 0
+precipitation 4 0
+rule max_snow_accumulation_height 0
+precipitation 5 0
+rule max_snow_accumulation_height 4
+tick 15 60
+end
+
+scenario rain_cauldrons overworld minecraft:plains 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -16 63 -16 31 63 7 minecraft:cauldron
+fill -16 63 8 31 63 15 minecraft:water_cauldron[level=1]
+fill -16 63 16 31 63 23 minecraft:water_cauldron[level=2]
+fill -16 63 24 31 63 31 minecraft:powder_snow_cauldron[level=1]
+start
+seed 3 0
+tick 2 200
+rain 1
+tick 20 200
+end
+
+scenario snow_cauldrons overworld minecraft:snowy_plains 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -16 63 -16 31 63 7 minecraft:cauldron
+fill -16 63 8 31 63 15 minecraft:powder_snow_cauldron[level=2]
+fill -16 63 16 31 63 31 minecraft:water_cauldron[level=1]
+start
+seed 4 3
+rain 1
+tick 12 200
+end
+
+scenario crops overworld minecraft:plains 63
+fill -32 -64 -32 47 61 47 minecraft:dirt
+fill -16 62 -16 31 62 31 minecraft:farmland[moisture=7]
+fill -12 62 -16 -12 62 31 minecraft:water
+fill -3 62 -16 -3 62 31 minecraft:water
+fill 6 62 -16 6 62 31 minecraft:water
+fill 15 62 -16 15 62 31 minecraft:water
+fill 24 62 -16 24 62 31 minecraft:water
+fill 31 62 -16 31 62 31 minecraft:water
+fill -16 63 -16 31 63 -1 minecraft:wheat
+fill -16 63 0 31 63 15 minecraft:carrots[age=3]
+fill -16 63 16 31 63 23 minecraft:beetroots
+fill -16 63 24 31 63 31 minecraft:potatoes[age=6]
+fill -12 63 -16 -12 63 31 minecraft:air
+fill -3 63 -16 -3 63 31 minecraft:air
+fill 6 63 -16 6 63 31 minecraft:air
+fill 15 63 -16 15 63 31 minecraft:air
+fill 24 63 -16 24 63 31 minecraft:air
+fill 31 63 -16 31 63 31 minecraft:air
+fill 8 63 8 9 63 9 minecraft:torchflower_crop
+start
+seed 5 11
+random 0 63 -5
+random 8 63 8
+random 9 63 9
+random 20 63 20
+tick 30 100
+end
+
+scenario plants overworld minecraft:plains 63
+fill -32 -64 -32 47 59 47 minecraft:stone
+fill -16 60 -16 -1 60 -1 minecraft:dirt
+fill -16 60 -12 -1 60 -12 minecraft:water
+fill -16 60 -4 -1 60 -4 minecraft:water
+set -16 60 -10 minecraft:farmland[moisture=7]
+set -14 60 -10 minecraft:farmland[moisture=7]
+set -12 60 -10 minecraft:farmland[moisture=7]
+set -10 60 -10 minecraft:farmland[moisture=7]
+set -8 60 -10 minecraft:farmland[moisture=7]
+set -6 60 -10 minecraft:farmland[moisture=7]
+set -16 60 -6 minecraft:farmland[moisture=7]
+set -13 60 -6 minecraft:farmland[moisture=7]
+set -10 60 -6 minecraft:farmland[moisture=7]
+set -7 60 -6 minecraft:farmland[moisture=7]
+set -16 61 -10 minecraft:pumpkin_stem[age=7]
+set -14 61 -10 minecraft:pumpkin_stem[age=7]
+set -12 61 -10 minecraft:pumpkin_stem[age=6]
+set -10 61 -10 minecraft:pumpkin_stem[age=7]
+set -8 61 -10 minecraft:pumpkin_stem[age=5]
+set -6 61 -10 minecraft:pumpkin_stem[age=7]
+set -16 61 -6 minecraft:melon_stem[age=7]
+set -13 61 -6 minecraft:melon_stem[age=7]
+set -10 61 -6 minecraft:melon_stem[age=4]
+set -7 61 -6 minecraft:melon_stem[age=7]
+fill 0 60 -15 15 60 -15 minecraft:water
+fill 0 60 -14 15 60 -14 minecraft:sand
+set 1 61 -14 minecraft:sugar_cane[age=15]
+set 3 61 -14 minecraft:sugar_cane[age=14]
+set 5 61 -14 minecraft:sugar_cane[age=10]
+set 7 61 -14 minecraft:sugar_cane[age=15]
+set 7 62 -14 minecraft:sugar_cane[age=15]
+set 9 61 -14 minecraft:sugar_cane[age=12]
+set 10 61 -14 minecraft:sugar_cane[age=15]
+fill 0 60 -8 15 60 -8 minecraft:sand
+set 0 61 -8 minecraft:cactus[age=15]
+set 2 61 -8 minecraft:cactus[age=8]
+set 4 61 -8 minecraft:cactus[age=14]
+set 6 61 -8 minecraft:cactus[age=15]
+set 6 62 -8 minecraft:cactus[age=8]
+set 8 61 -8 minecraft:cactus[age=15]
+set 8 62 -8 minecraft:cactus[age=15]
+set 10 61 -8 minecraft:cactus[age=7]
+set 12 61 -8 minecraft:cactus[age=15]
+fill 0 60 -3 15 60 -3 minecraft:dirt
+set 2 61 -3 minecraft:bamboo_sapling
+set 4 61 -3 minecraft:bamboo_sapling
+set 6 61 -3 minecraft:bamboo[age=0,leaves=none,stage=0]
+set 6 62 -3 minecraft:bamboo[age=0,leaves=small,stage=0]
+set 8 61 -3 minecraft:bamboo[age=1,leaves=none,stage=0]
+set 8 62 -3 minecraft:bamboo[age=1,leaves=none,stage=0]
+set 8 63 -3 minecraft:bamboo[age=1,leaves=small,stage=0]
+set 8 64 -3 minecraft:bamboo[age=1,leaves=large,stage=0]
+fill -15 60 1 -9 71 7 minecraft:stone
+fill -14 60 2 -10 71 6 minecraft:water
+set -14 60 2 minecraft:kelp[age=0]
+set -12 60 4 minecraft:kelp[age=20]
+set -10 60 6 minecraft:kelp[age=24]
+set -12 61 2 minecraft:kelp[age=3]
+set -12 60 2 minecraft:kelp_plant
+fill -8 70 1 -2 71 7 minecraft:stone
+set -7 69 2 minecraft:cave_vines[age=0,berries=false]
+set -5 69 4 minecraft:cave_vines[age=10,berries=true]
+set -3 68 6 minecraft:cave_vines[age=24,berries=false]
+set -3 69 6 minecraft:cave_vines_plant[berries=true]
+fill -14 70 10 -10 71 14 minecraft:netherrack
+set -13 69 11 minecraft:weeping_vines[age=0]
+set -11 69 13 minecraft:weeping_vines[age=22]
+set -13 60 11 minecraft:twisting_vines[age=1]
+set -11 60 13 minecraft:twisting_vines_plant
+set -11 61 13 minecraft:twisting_vines[age=24]
+fill 4 60 2 4 70 12 minecraft:stone
+set 5 69 4 minecraft:vine[west=true]
+set 5 68 7 minecraft:vine[west=true]
+set 5 69 10 minecraft:vine[west=true,up=false]
+set 3 66 6 minecraft:vine[east=true]
+fill 10 61 10 10 63 10 minecraft:jungle_log
+set 11 62 10 minecraft:cocoa[age=0,facing=west]
+set 9 61 10 minecraft:cocoa[age=1,facing=east]
+set 10 62 11 minecraft:cocoa[age=0,facing=north]
+fill 12 60 2 12 60 6 minecraft:soul_sand
+set 12 61 2 minecraft:nether_wart[age=0]
+set 12 61 4 minecraft:nether_wart[age=2]
+set 12 61 6 minecraft:nether_wart[age=1]
+set 14 61 2 minecraft:sweet_berry_bush[age=0]
+set 14 61 4 minecraft:sweet_berry_bush[age=1]
+set 14 61 6 minecraft:sweet_berry_bush[age=2]
+start
+seed 6 21
+random 1 61 -14
+random 0 61 -8
+random 2 61 -3
+random -14 60 2
+random 5 69 4
+tick 40 120
+end
+
+sky overworld 0 0.0 0.0
+sky overworld 133 0.0 0.0
+sky overworld 6000 0.0 0.0
+sky overworld 11867 0.0 0.0
+sky overworld 12000 0.0 0.0
+sky overworld 12768 0.0 0.0
+sky overworld 13670 0.0 0.0
+sky overworld 18000 0.0 0.0
+sky overworld 22330 0.0 0.0
+sky overworld 23000 0.0 0.0
+sky overworld 23999 0.0 0.0
+sky overworld 1 0.0 0.0
+sky overworld 777 0.0 0.0
+sky overworld 3000 0.0 0.0
+sky overworld 5999 0.0 0.0
+sky overworld 6001 0.0 0.0
+sky overworld 9000 0.0 0.0
+sky overworld 12345 0.0 0.0
+sky overworld 17777 0.0 0.0
+sky overworld 20000 0.0 0.0
+sky overworld 23500 0.0 0.0
+sky overworld 24133 0.0 0.0
+sky overworld 1000000 0.0 0.0
+sky overworld -500 0.0 0.0
+sky overworld 6000 0.5 0.0
+sky overworld 6000 1.0 0.0
+sky overworld 6000 1.0 1.0
+sky overworld 6000 0.7 0.4
+sky overworld 18000 1.0 1.0
+sky overworld 12500 0.3 0.0
+sky the_nether 6000 1.0 1.0
+sky the_end 6000 1.0 0.0
+
+scenario spread overworld minecraft:plains 63
+fill -32 -64 -32 47 59 47 minecraft:dirt
+fill -16 60 -16 31 60 31 minecraft:dirt
+set 0 60 0 minecraft:grass_block
+set 4 60 4 minecraft:grass_block
+set 8 60 8 minecraft:mycelium
+set 12 60 12 minecraft:grass_block[snowy=true]
+set 12 61 12 minecraft:snow[layers=1]
+set 13 61 12 minecraft:snow[layers=3]
+set 2 60 10 minecraft:grass_block
+set 2 61 10 minecraft:stone
+set 6 60 10 minecraft:grass_block
+set 6 61 10 minecraft:water
+set 8 60 2 minecraft:grass_block
+set 8 61 2 minecraft:oak_slab[type=bottom]
+set 9 60 2 minecraft:grass_block
+set 9 61 2 minecraft:oak_slab[type=top]
+set 10 60 2 minecraft:grass_block
+set 10 61 2 minecraft:glass
+fill 20 64 20 26 64 26 minecraft:stone
+set 23 60 23 minecraft:grass_block
+fill -10 60 20 -6 60 24 minecraft:grass_block
+start
+seed 7 33
+random 0 60 0
+random 2 60 10
+darken 11
+random 4 60 4
+tick 3 200
+darken 0
+tick 25 200
+end
+
+scenario farmland overworld minecraft:plains 63
+fill -32 -64 -32 47 59 47 minecraft:dirt
+fill -16 60 -16 31 60 31 minecraft:farmland[moisture=7]
+fill -16 60 -16 31 60 -12 minecraft:farmland[moisture=2]
+set 0 60 20 minecraft:water
+set 10 61 10 minecraft:wheat
+set 12 61 12 minecraft:melon_stem
+set 14 61 14 minecraft:pumpkin
+start
+seed 8 5
+place 5 61 5 minecraft:stone
+place 6 61 6 minecraft:oak_slab[type=bottom]
+tick 30 400
+rain 1
+tick 10 400
+end
+
+scenario melting overworld minecraft:plains 63
+fill -32 -64 -32 47 59 47 minecraft:stone
+fill -10 60 -10 10 60 10 minecraft:ice
+fill -10 60 12 10 60 20 minecraft:snow[layers=2]
+set 0 60 16 minecraft:glowstone
+set 0 61 0 minecraft:glowstone
+set 6 61 6 minecraft:torch
+set -6 60 -6 minecraft:sea_lantern
+fill 20 60 20 24 61 24 minecraft:packed_ice
+set 22 61 22 minecraft:glowstone
+start
+seed 9 17
+tick 30 400
+end
+
+scenario nether_ice the_nether minecraft:nether_wastes 32
+fill -32 0 -32 47 59 47 minecraft:netherrack
+fill -4 60 -4 4 60 4 minecraft:ice
+set 0 61 0 minecraft:glowstone
+start
+seed 10 2
+tick 30 400
+end
+
+scenario dripstone overworld minecraft:dripstone_caves 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -32 72 -32 47 72 47 minecraft:dripstone_block
+fill -32 73 -32 47 73 47 minecraft:water
+fill -32 73 -1 47 73 -1 minecraft:stone
+fill -32 73 0 47 73 14 minecraft:lava
+fill -32 73 15 47 73 15 minecraft:stone
+fill -32 73 16 47 73 47 minecraft:mud
+fill -32 74 -32 47 74 47 minecraft:stone
+set -14 71 -12 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set -14 63 -12 minecraft:cauldron
+set -10 71 -12 minecraft:pointed_dripstone[vertical_direction=down,thickness=frustum,waterlogged=false]
+set -10 70 -12 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set -10 63 -12 minecraft:water_cauldron[level=1]
+set -6 71 -12 minecraft:pointed_dripstone[vertical_direction=down,thickness=base,waterlogged=false]
+set -6 70 -12 minecraft:pointed_dripstone[vertical_direction=down,thickness=frustum,waterlogged=false]
+set -6 69 -12 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set -6 63 -12 minecraft:water_cauldron[level=3]
+set -2 71 -12 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set -2 63 -12 minecraft:powder_snow_cauldron[level=1]
+set -2 66 -12 minecraft:oak_fence
+set 2 71 -12 minecraft:pointed_dripstone[vertical_direction=down,thickness=frustum,waterlogged=false]
+set 2 70 -12 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set 2 63 -12 minecraft:lava_cauldron
+set 6 71 -12 minecraft:pointed_dripstone[vertical_direction=down,thickness=base,waterlogged=false]
+set 6 70 -12 minecraft:pointed_dripstone[vertical_direction=down,thickness=frustum,waterlogged=false]
+set 6 69 -12 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=true]
+set 10 71 -12 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set 10 63 -12 minecraft:cauldron
+set 14 71 -12 minecraft:pointed_dripstone[vertical_direction=down,thickness=frustum,waterlogged=false]
+set 14 70 -12 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set 14 63 -12 minecraft:water_cauldron[level=1]
+set 14 66 -12 minecraft:oak_fence
+set 18 71 -12 minecraft:pointed_dripstone[vertical_direction=down,thickness=base,waterlogged=false]
+set 18 70 -12 minecraft:pointed_dripstone[vertical_direction=down,thickness=frustum,waterlogged=false]
+set 18 69 -12 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set 18 63 -12 minecraft:water_cauldron[level=3]
+set 22 71 -12 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set 22 63 -12 minecraft:powder_snow_cauldron[level=1]
+set 26 71 -12 minecraft:pointed_dripstone[vertical_direction=down,thickness=frustum,waterlogged=false]
+set 26 70 -12 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set 26 63 -12 minecraft:lava_cauldron
+set -14 71 -6 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set -14 63 -6 minecraft:cauldron
+set -10 71 -6 minecraft:pointed_dripstone[vertical_direction=down,thickness=frustum,waterlogged=false]
+set -10 70 -6 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set -10 63 -6 minecraft:water_cauldron[level=1]
+set -6 71 -6 minecraft:pointed_dripstone[vertical_direction=down,thickness=base,waterlogged=false]
+set -6 70 -6 minecraft:pointed_dripstone[vertical_direction=down,thickness=frustum,waterlogged=false]
+set -6 69 -6 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set -6 63 -6 minecraft:water_cauldron[level=3]
+set -2 71 -6 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set -2 63 -6 minecraft:powder_snow_cauldron[level=1]
+set -2 66 -6 minecraft:oak_fence
+set 2 71 -6 minecraft:pointed_dripstone[vertical_direction=down,thickness=frustum,waterlogged=false]
+set 2 70 -6 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set 2 63 -6 minecraft:lava_cauldron
+set 6 71 -6 minecraft:pointed_dripstone[vertical_direction=down,thickness=base,waterlogged=false]
+set 6 70 -6 minecraft:pointed_dripstone[vertical_direction=down,thickness=frustum,waterlogged=false]
+set 6 69 -6 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=true]
+set 10 71 -6 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set 10 63 -6 minecraft:cauldron
+set 14 71 -6 minecraft:pointed_dripstone[vertical_direction=down,thickness=frustum,waterlogged=false]
+set 14 70 -6 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set 14 63 -6 minecraft:water_cauldron[level=1]
+set 14 66 -6 minecraft:oak_fence
+set 18 71 -6 minecraft:pointed_dripstone[vertical_direction=down,thickness=base,waterlogged=false]
+set 18 70 -6 minecraft:pointed_dripstone[vertical_direction=down,thickness=frustum,waterlogged=false]
+set 18 69 -6 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set 18 63 -6 minecraft:water_cauldron[level=3]
+set 22 71 -6 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set 22 63 -6 minecraft:powder_snow_cauldron[level=1]
+set 26 71 -6 minecraft:pointed_dripstone[vertical_direction=down,thickness=frustum,waterlogged=false]
+set 26 70 -6 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set 26 63 -6 minecraft:lava_cauldron
+set -14 71 4 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set -14 63 4 minecraft:cauldron
+set -10 71 4 minecraft:pointed_dripstone[vertical_direction=down,thickness=frustum,waterlogged=false]
+set -10 70 4 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set -10 63 4 minecraft:water_cauldron[level=1]
+set -6 71 4 minecraft:pointed_dripstone[vertical_direction=down,thickness=base,waterlogged=false]
+set -6 70 4 minecraft:pointed_dripstone[vertical_direction=down,thickness=frustum,waterlogged=false]
+set -6 69 4 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set -6 63 4 minecraft:water_cauldron[level=3]
+set -2 71 4 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set -2 63 4 minecraft:powder_snow_cauldron[level=1]
+set -2 66 4 minecraft:oak_fence
+set 2 71 4 minecraft:pointed_dripstone[vertical_direction=down,thickness=frustum,waterlogged=false]
+set 2 70 4 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set 2 63 4 minecraft:lava_cauldron
+set 6 71 4 minecraft:pointed_dripstone[vertical_direction=down,thickness=base,waterlogged=false]
+set 6 70 4 minecraft:pointed_dripstone[vertical_direction=down,thickness=frustum,waterlogged=false]
+set 6 69 4 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=true]
+set 10 71 4 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set 10 63 4 minecraft:cauldron
+set 14 71 4 minecraft:pointed_dripstone[vertical_direction=down,thickness=frustum,waterlogged=false]
+set 14 70 4 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set 14 63 4 minecraft:water_cauldron[level=1]
+set 14 66 4 minecraft:oak_fence
+set 18 71 4 minecraft:pointed_dripstone[vertical_direction=down,thickness=base,waterlogged=false]
+set 18 70 4 minecraft:pointed_dripstone[vertical_direction=down,thickness=frustum,waterlogged=false]
+set 18 69 4 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set 18 63 4 minecraft:water_cauldron[level=3]
+set 22 71 4 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set 22 63 4 minecraft:powder_snow_cauldron[level=1]
+set 26 71 4 minecraft:pointed_dripstone[vertical_direction=down,thickness=frustum,waterlogged=false]
+set 26 70 4 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set 26 63 4 minecraft:lava_cauldron
+set -14 71 10 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set -14 63 10 minecraft:cauldron
+set -10 71 10 minecraft:pointed_dripstone[vertical_direction=down,thickness=frustum,waterlogged=false]
+set -10 70 10 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set -10 63 10 minecraft:water_cauldron[level=1]
+set -6 71 10 minecraft:pointed_dripstone[vertical_direction=down,thickness=base,waterlogged=false]
+set -6 70 10 minecraft:pointed_dripstone[vertical_direction=down,thickness=frustum,waterlogged=false]
+set -6 69 10 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set -6 63 10 minecraft:water_cauldron[level=3]
+set -2 71 10 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set -2 63 10 minecraft:powder_snow_cauldron[level=1]
+set -2 66 10 minecraft:oak_fence
+set 2 71 10 minecraft:pointed_dripstone[vertical_direction=down,thickness=frustum,waterlogged=false]
+set 2 70 10 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set 2 63 10 minecraft:lava_cauldron
+set 6 71 10 minecraft:pointed_dripstone[vertical_direction=down,thickness=base,waterlogged=false]
+set 6 70 10 minecraft:pointed_dripstone[vertical_direction=down,thickness=frustum,waterlogged=false]
+set 6 69 10 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=true]
+set 10 71 10 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set 10 63 10 minecraft:cauldron
+set 14 71 10 minecraft:pointed_dripstone[vertical_direction=down,thickness=frustum,waterlogged=false]
+set 14 70 10 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set 14 63 10 minecraft:water_cauldron[level=1]
+set 14 66 10 minecraft:oak_fence
+set 18 71 10 minecraft:pointed_dripstone[vertical_direction=down,thickness=base,waterlogged=false]
+set 18 70 10 minecraft:pointed_dripstone[vertical_direction=down,thickness=frustum,waterlogged=false]
+set 18 69 10 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set 18 63 10 minecraft:water_cauldron[level=3]
+set 22 71 10 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set 22 63 10 minecraft:powder_snow_cauldron[level=1]
+set 26 71 10 minecraft:pointed_dripstone[vertical_direction=down,thickness=frustum,waterlogged=false]
+set 26 70 10 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set 26 63 10 minecraft:lava_cauldron
+set -14 71 20 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set -14 63 20 minecraft:cauldron
+set -10 71 20 minecraft:pointed_dripstone[vertical_direction=down,thickness=frustum,waterlogged=false]
+set -10 70 20 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set -10 63 20 minecraft:water_cauldron[level=1]
+set -6 71 20 minecraft:pointed_dripstone[vertical_direction=down,thickness=base,waterlogged=false]
+set -6 70 20 minecraft:pointed_dripstone[vertical_direction=down,thickness=frustum,waterlogged=false]
+set -6 69 20 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set -6 63 20 minecraft:water_cauldron[level=3]
+set -2 71 20 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set -2 63 20 minecraft:powder_snow_cauldron[level=1]
+set -2 66 20 minecraft:oak_fence
+set 2 71 20 minecraft:pointed_dripstone[vertical_direction=down,thickness=frustum,waterlogged=false]
+set 2 70 20 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set 2 63 20 minecraft:lava_cauldron
+set 6 71 20 minecraft:pointed_dripstone[vertical_direction=down,thickness=base,waterlogged=false]
+set 6 70 20 minecraft:pointed_dripstone[vertical_direction=down,thickness=frustum,waterlogged=false]
+set 6 69 20 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=true]
+set 10 71 20 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set 10 63 20 minecraft:cauldron
+set 14 71 20 minecraft:pointed_dripstone[vertical_direction=down,thickness=frustum,waterlogged=false]
+set 14 70 20 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set 14 63 20 minecraft:water_cauldron[level=1]
+set 14 66 20 minecraft:oak_fence
+set 18 71 20 minecraft:pointed_dripstone[vertical_direction=down,thickness=base,waterlogged=false]
+set 18 70 20 minecraft:pointed_dripstone[vertical_direction=down,thickness=frustum,waterlogged=false]
+set 18 69 20 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set 18 63 20 minecraft:water_cauldron[level=3]
+set 22 71 20 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set 22 63 20 minecraft:powder_snow_cauldron[level=1]
+set 26 71 20 minecraft:pointed_dripstone[vertical_direction=down,thickness=frustum,waterlogged=false]
+set 26 70 20 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set 26 63 20 minecraft:lava_cauldron
+set -14 71 26 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set -14 63 26 minecraft:cauldron
+set -10 71 26 minecraft:pointed_dripstone[vertical_direction=down,thickness=frustum,waterlogged=false]
+set -10 70 26 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set -10 63 26 minecraft:water_cauldron[level=1]
+set -6 71 26 minecraft:pointed_dripstone[vertical_direction=down,thickness=base,waterlogged=false]
+set -6 70 26 minecraft:pointed_dripstone[vertical_direction=down,thickness=frustum,waterlogged=false]
+set -6 69 26 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set -6 63 26 minecraft:water_cauldron[level=3]
+set -2 71 26 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set -2 63 26 minecraft:powder_snow_cauldron[level=1]
+set -2 66 26 minecraft:oak_fence
+set 2 71 26 minecraft:pointed_dripstone[vertical_direction=down,thickness=frustum,waterlogged=false]
+set 2 70 26 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set 2 63 26 minecraft:lava_cauldron
+set 6 71 26 minecraft:pointed_dripstone[vertical_direction=down,thickness=base,waterlogged=false]
+set 6 70 26 minecraft:pointed_dripstone[vertical_direction=down,thickness=frustum,waterlogged=false]
+set 6 69 26 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=true]
+set 10 71 26 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set 10 63 26 minecraft:cauldron
+set 14 71 26 minecraft:pointed_dripstone[vertical_direction=down,thickness=frustum,waterlogged=false]
+set 14 70 26 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set 14 63 26 minecraft:water_cauldron[level=1]
+set 14 66 26 minecraft:oak_fence
+set 18 71 26 minecraft:pointed_dripstone[vertical_direction=down,thickness=base,waterlogged=false]
+set 18 70 26 minecraft:pointed_dripstone[vertical_direction=down,thickness=frustum,waterlogged=false]
+set 18 69 26 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set 18 63 26 minecraft:water_cauldron[level=3]
+set 22 71 26 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set 22 63 26 minecraft:powder_snow_cauldron[level=1]
+set 26 71 26 minecraft:pointed_dripstone[vertical_direction=down,thickness=frustum,waterlogged=false]
+set 26 70 26 minecraft:pointed_dripstone[vertical_direction=down,thickness=tip,waterlogged=false]
+set 26 63 26 minecraft:lava_cauldron
+start
+seed 21 7
+tick 150 300
+end
+
+scenario copper_chests overworld minecraft:plains 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+start
+seed 12 7
+place 0 63 0 minecraft:copper_chest[facing=north]
+place 2 63 0 minecraft:exposed_copper_chest[facing=north]
+place 6 63 0 minecraft:copper_chest[facing=north,type=right]
+place 7 63 0 minecraft:copper_chest[facing=north,type=left]
+place 10 63 0 minecraft:waxed_copper_chest[facing=north]
+place 12 63 0 minecraft:weathered_copper_chest[facing=north]
+item 0 63 0 0 minecraft:apple 3
+item 6 63 0 1 minecraft:stick 5
+item 12 63 0 2 minecraft:bread 7
+tick 80 3000
+end
+
+scenario copper overworld minecraft:plains 63
+fill -32 -64 -32 47 59 47 minecraft:stone
+fill -16 60 -16 31 60 31 minecraft:copper_block
+fill -16 60 -16 -1 60 -1 minecraft:exposed_copper
+fill 0 60 -16 15 60 -1 minecraft:weathered_cut_copper
+fill 16 60 -16 31 60 -1 minecraft:cut_copper_stairs[facing=east]
+set 5 60 5 minecraft:oxidized_copper
+set 20 60 20 minecraft:waxed_copper_block
+set 0 61 0 minecraft:copper_door[half=lower]
+set 0 62 0 minecraft:copper_door[half=upper]
+set 3 61 3 minecraft:copper_bulb
+set 6 61 6 minecraft:copper_lantern
+set 9 61 9 minecraft:lightning_rod
+set 12 61 12 minecraft:copper_grate
+start
+seed 11 99
+tick 40 1000
+end
+
+scenario leaves overworld minecraft:plains 63
+fill -32 -64 -32 47 59 47 minecraft:stone
+fill 0 60 0 0 66 0 minecraft:oak_log
+fill -3 64 -3 3 67 3 minecraft:oak_leaves[distance=1]
+fill 0 64 0 0 66 0 minecraft:oak_log
+set 0 67 0 minecraft:oak_leaves[distance=1]
+fill 10 64 10 12 64 12 minecraft:birch_leaves[distance=7,persistent=true]
+start
+seed 12 1
+place 0 64 0 minecraft:stone
+place 0 66 0 minecraft:air
+tick 6 0
+place 3 67 3 minecraft:oak_log
+tick 4 0
+place 0 65 0 minecraft:air
+tick 10 0
+end
+
+scenario coral overworld minecraft:warm_ocean 63
+fill -32 -64 -32 47 59 47 minecraft:stone
+set 0 60 0 minecraft:brain_coral_block
+set 2 60 2 minecraft:tube_coral_block
+set 3 60 2 minecraft:water
+set 4 60 4 minecraft:fire_coral[waterlogged=false]
+set 6 60 6 minecraft:horn_coral_fan[waterlogged=true]
+set 7 60 8 minecraft:stone
+set 8 60 8 minecraft:bubble_coral_wall_fan[facing=east,waterlogged=false]
+set 12 60 12 minecraft:dead_brain_coral[waterlogged=true]
+start
+seed 13 0
+place 0 61 0 minecraft:stone
+place 1 60 2 minecraft:stone
+place 3 60 2 minecraft:air
+place 4 61 4 minecraft:stone
+place 6 61 6 minecraft:stone
+place 9 60 8 minecraft:stone
+place 10 60 10 minecraft:brain_coral
+place 12 61 12 minecraft:stone
+tick 120 0
+end
+
+scenario saplings overworld minecraft:plains 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -32 63 -32 47 63 47 minecraft:dirt
+set -10 64 -10 minecraft:oak_sapling
+set 2 64 -10 minecraft:birch_sapling
+set 14 64 -10 minecraft:acacia_sapling
+set 26 64 -10 minecraft:cherry_sapling
+set -10 64 4 minecraft:spruce_sapling
+set 2 64 4 minecraft:jungle_sapling
+set 14 64 4 minecraft:poplar_sapling
+set 26 64 4 minecraft:oak_sapling
+set 27 64 5 minecraft:poppy
+set -10 64 18 minecraft:birch_sapling[stage=1]
+set -10 67 18 minecraft:stone
+set 2 64 18 minecraft:dark_oak_sapling[stage=1]
+set 14 64 18 minecraft:cherry_sapling[stage=1]
+set 15 64 18 minecraft:pink_petals
+start
+seed 21 3
+random -10 64 -10 30
+random 2 64 -10 30
+random 14 64 -10 30
+random 26 64 -10 30
+random -10 64 4 30
+random 2 64 4 30
+random 14 64 4 30
+random 26 64 4 30
+random -10 64 18 12
+random 2 64 18 12
+random 14 64 18 30
+end
+
+scenario mega_saplings overworld minecraft:plains 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -32 63 -32 47 63 47 minecraft:grass_block
+fill -10 64 -10 -9 64 -9 minecraft:spruce_sapling
+fill 10 64 -10 11 64 -9 minecraft:jungle_sapling
+fill -10 64 12 -9 64 13 minecraft:dark_oak_sapling
+fill 12 64 12 13 64 13 minecraft:pale_oak_sapling
+start
+seed 22 4
+random -10 64 -10 40
+random 11 64 -9 40
+random -9 64 13 40
+random 12 64 12 40
+end
+
+scenario mangroves overworld minecraft:mangrove_swamp 63
+fill -32 -64 -32 47 61 47 minecraft:stone
+fill -32 62 -32 47 62 47 minecraft:mud
+fill -32 63 -32 47 63 47 minecraft:water
+set 0 63 0 minecraft:mangrove_propagule[waterlogged=true]
+set 16 64 16 minecraft:mangrove_propagule
+set 16 63 16 minecraft:mud
+start
+seed 23 5
+random 0 63 0 30
+random 16 64 16 30
+end
+
+scenario sapling_ticks overworld minecraft:plains 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -32 63 -32 47 63 47 minecraft:dirt
+set 0 64 0 minecraft:oak_sapling
+set 16 64 16 minecraft:birch_sapling
+fill -8 64 16 -7 64 17 minecraft:spruce_sapling
+set 8 70 8 minecraft:mangrove_leaves[distance=1]
+set 8 69 8 minecraft:mangrove_propagule[hanging=true]
+start
+seed 24 6
+tick 40 2048
+end
+
+scenario leaf_decay overworld minecraft:plains 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill 0 64 0 4 66 4 minecraft:oak_leaves[distance=7]
+fill 8 64 8 10 64 10 minecraft:dark_oak_leaves[distance=7]
+set 12 64 12 minecraft:birch_leaves[distance=7,persistent=true]
+set 14 64 14 minecraft:mangrove_leaves[distance=7,waterlogged=true]
+set 20 64 20 minecraft:oak_log
+fill 19 65 19 21 65 21 minecraft:oak_leaves[distance=1]
+fill -12 64 -12 -10 64 -10 minecraft:cherry_leaves[distance=7]
+start
+seed 25 7
+place 20 64 20 minecraft:air
+tick 30 1024
+end
+
+scenario fire overworld minecraft:plains 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -8 63 -8 8 63 8 minecraft:oak_planks
+fill -8 64 -8 -6 67 8 minecraft:oak_log
+fill 2 64 2 6 66 6 minecraft:white_wool
+fill -4 64 4 -2 66 6 minecraft:oak_leaves[persistent=true]
+fill 4 64 -6 6 64 -4 minecraft:oak_leaves[persistent=true,waterlogged=true]
+set 12 63 12 minecraft:netherrack
+set 16 63 16 minecraft:soul_sand
+start
+seed 31 2
+difficulty 2
+place 0 64 0 minecraft:fire
+place 12 64 12 minecraft:fire
+place 16 64 16 minecraft:soul_fire
+place 20 64 20 minecraft:fire
+tick 160 0
+place 16 63 16 minecraft:netherrack
+tick 40 0
+end
+
+scenario fire_rain overworld minecraft:plains 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -8 63 -8 8 63 8 minecraft:spruce_planks
+fill -2 64 -2 2 64 2 minecraft:hay_block
+set 12 63 12 minecraft:netherrack
+start
+seed 32 3
+difficulty 3
+rain 1
+place 0 65 0 minecraft:fire
+place 5 64 5 minecraft:fire
+place 12 64 12 minecraft:fire
+tick 120 0
+end
+
+scenario fire_jungle overworld minecraft:jungle 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -8 63 -8 8 63 8 minecraft:jungle_planks
+fill -3 64 -3 3 66 3 minecraft:bookshelf
+start
+biome_attributes
+seed 33 4
+difficulty 1
+place 4 64 0 minecraft:fire
+tick 160 0
+end
+
+scenario fire_tnt overworld minecraft:plains 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -3 63 -3 3 63 3 minecraft:tnt
+fill -3 64 -3 3 64 3 minecraft:tnt
+start
+seed 34 5
+difficulty 2
+place 0 65 0 minecraft:fire
+place 2 65 -2 minecraft:fire
+tick 120 0
+end
+
+scenario lava overworld minecraft:plains 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -6 62 -6 6 66 6 minecraft:oak_planks
+fill -4 62 -4 4 66 4 minecraft:air
+fill -4 62 -4 4 62 4 minecraft:lava
+fill 10 62 10 12 62 12 minecraft:lava
+set 11 63 11 minecraft:glass
+start
+seed 34 5
+difficulty 2
+tick 60 1024
+end
+
+scenario fungi overworld minecraft:plains 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -24 70 -24 39 70 39 minecraft:stone
+set 0 63 0 minecraft:brown_mushroom
+set 2 63 1 minecraft:brown_mushroom
+set 6 63 6 minecraft:red_mushroom
+set 8 63 -4 minecraft:mycelium
+set 8 64 -4 minecraft:red_mushroom
+set 10 62 10 minecraft:crimson_nylium
+set 10 63 10 minecraft:stone
+set 12 62 12 minecraft:warped_nylium
+set 14 62 14 minecraft:crimson_nylium
+set 14 63 14 minecraft:glass
+start
+seed 35 6
+tick 80 2048
+end
+
+scenario bees overworld minecraft:plains 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -32 63 -32 47 63 47 minecraft:dirt
+set -12 64 -12 minecraft:oak_sapling[stage=1]
+set -11 64 -10 minecraft:poppy
+set -12 64 0 minecraft:oak_sapling[stage=1]
+set -11 64 2 minecraft:poppy
+set -12 64 12 minecraft:oak_sapling[stage=1]
+set -11 64 14 minecraft:poppy
+set -12 64 24 minecraft:oak_sapling[stage=1]
+set -11 64 26 minecraft:poppy
+set 0 64 -12 minecraft:oak_sapling[stage=1]
+set 1 64 -10 minecraft:poppy
+set 0 64 0 minecraft:oak_sapling[stage=1]
+set 1 64 2 minecraft:poppy
+set 0 64 12 minecraft:oak_sapling[stage=1]
+set 1 64 14 minecraft:poppy
+set 0 64 24 minecraft:oak_sapling[stage=1]
+set 1 64 26 minecraft:poppy
+set 12 64 -12 minecraft:oak_sapling[stage=1]
+set 13 64 -10 minecraft:poppy
+set 12 64 0 minecraft:oak_sapling[stage=1]
+set 13 64 2 minecraft:poppy
+set 12 64 12 minecraft:oak_sapling[stage=1]
+set 13 64 14 minecraft:poppy
+set 12 64 24 minecraft:oak_sapling[stage=1]
+set 13 64 26 minecraft:poppy
+set 24 64 -12 minecraft:oak_sapling[stage=1]
+set 25 64 -10 minecraft:poppy
+set 24 64 0 minecraft:oak_sapling[stage=1]
+set 25 64 2 minecraft:poppy
+set 24 64 12 minecraft:oak_sapling[stage=1]
+set 25 64 14 minecraft:poppy
+set 24 64 24 minecraft:oak_sapling[stage=1]
+set 25 64 26 minecraft:poppy
+start
+seed 51 1
+random -12 64 -12 12
+random -12 64 0 12
+random -12 64 12 12
+random -12 64 24 12
+random 0 64 -12 12
+random 0 64 0 12
+random 0 64 12 12
+random 0 64 24 12
+random 12 64 -12 12
+random 12 64 0 12
+random 12 64 12 12
+random 12 64 24 12
+random 24 64 -12 12
+random 24 64 0 12
+random 24 64 12 12
+random 24 64 24 12
+end
+
+scenario turtle_eggs overworld minecraft:beach 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -8 63 -8 8 63 8 minecraft:sand
+set 0 64 0 minecraft:turtle_egg[eggs=3,hatch=0]
+set 2 64 0 minecraft:turtle_egg[eggs=1,hatch=2]
+set 4 64 0 minecraft:turtle_egg[eggs=4,hatch=1]
+set 6 64 0 minecraft:turtle_egg[eggs=2,hatch=0]
+set 20 64 20 minecraft:turtle_egg[eggs=1,hatch=2]
+start
+seed 61 3
+sounds
+timeline_attributes 21500
+random 0 64 0 3
+random 2 64 0 1
+random 4 64 0 2
+random 20 64 20 2
+timeline_attributes 1000
+random 6 64 0 1500
+end
+
+scenario frogspawn overworld minecraft:swamp 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -4 63 -4 4 63 4 minecraft:water
+start
+seed 29 5
+sounds
+place 0 64 0 minecraft:frogspawn
+place 2 64 2 minecraft:frogspawn
+place 20 64 20 minecraft:frogspawn
+tick 12000 0
+end
+
+scenario frosted_ice overworld minecraft:plains 63
+fill -32 -64 -32 47 60 47 minecraft:stone
+fill 0 61 0 2 61 2 minecraft:frosted_ice
+fill 10 61 10 12 61 12 minecraft:frosted_ice
+fill 9 62 9 13 62 13 minecraft:stone
+start
+seed 21 3
+place 1 61 1 minecraft:frosted_ice[age=1]
+place 11 61 11 minecraft:frosted_ice[age=2]
+place 5 61 5 minecraft:frosted_ice
+place 5 61 6 minecraft:frosted_ice
+place 7 61 7 minecraft:frosted_ice[age=3]
+tick 300 0
+end
+
+scenario bonemeal overworld minecraft:plains 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -32 63 -32 47 63 47 minecraft:grass_block
+fill -16 63 -16 -8 63 -8 minecraft:farmland[moisture=7]
+set -16 64 -16 minecraft:wheat
+set -14 64 -16 minecraft:beetroots
+set -12 64 -16 minecraft:torchflower_crop
+set -10 64 -16 minecraft:carrots[age=7]
+set -16 64 -12 minecraft:melon_stem[age=6]
+set -14 64 -12 minecraft:pumpkin_stem
+set 0 64 0 minecraft:oak_sapling
+set 6 64 0 minecraft:birch_sapling[stage=1]
+set 12 64 0 minecraft:azalea
+set 18 64 0 minecraft:flowering_azalea
+set 0 64 8 minecraft:sweet_berry_bush[age=2]
+set 4 64 8 minecraft:short_grass
+set 6 64 8 minecraft:fern
+set 8 64 8 minecraft:short_grass
+set 8 65 8 minecraft:stone
+set 10 64 8 minecraft:rose_bush[half=lower]
+set 10 65 8 minecraft:rose_bush[half=upper]
+set 0 64 14 minecraft:jungle_log
+set 1 64 14 minecraft:cocoa[facing=west]
+set 6 64 14 minecraft:mangrove_propagule[hanging=true,age=2]
+set 6 65 14 minecraft:mangrove_leaves
+set 10 64 14 minecraft:mangrove_propagule
+set 14 64 14 minecraft:dandelion
+start
+seed 31 7
+bonemeal -16 64 -16
+bonemeal -16 64 -16
+bonemeal -16 64 -16
+bonemeal -14 64 -16
+bonemeal -14 64 -16
+bonemeal -12 64 -16
+bonemeal -10 64 -16
+bonemeal -16 64 -12
+bonemeal -14 64 -12
+bonemeal 0 64 0
+bonemeal 0 64 0
+bonemeal 0 64 0
+bonemeal 0 64 0
+bonemeal 6 64 0
+bonemeal 6 64 0
+bonemeal 6 64 0
+bonemeal 12 64 0
+bonemeal 12 64 0
+bonemeal 12 64 0
+bonemeal 12 64 0
+bonemeal 18 64 0
+bonemeal 18 64 0
+bonemeal 18 64 0
+bonemeal 0 64 8
+bonemeal 0 64 8
+bonemeal 4 64 8
+bonemeal 6 64 8
+bonemeal 8 64 8
+bonemeal 10 64 8
+bonemeal 1 64 14
+bonemeal 1 64 14
+bonemeal 1 64 14
+bonemeal 6 64 14
+bonemeal 6 64 14
+bonemeal 6 64 14
+bonemeal 10 64 14
+bonemeal 10 64 14
+bonemeal 10 64 14
+bonemeal 10 64 14
+bonemeal 14 64 14
+end
+
+scenario bonemeal_grass overworld minecraft:plains 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -32 63 -32 47 63 47 minecraft:grass_block
+fill -3 64 -3 3 64 3 minecraft:short_grass
+set 0 64 0 minecraft:air
+set 2 64 0 minecraft:stone
+set 1 63 4 minecraft:dirt
+fill 20 64 20 22 64 22 minecraft:stone
+fill 10 64 -12 12 66 -10 minecraft:oak_slab
+start
+seed 41 7
+bonemeal 0 63 0
+bonemeal 0 63 0
+bonemeal 0 63 6
+bonemeal 8 63 -8
+bonemeal 11 63 -11
+bonemeal 21 63 21
+bonemeal -20 63 20
+bonemeal -20 63 20
+end
+
+scenario bonemeal_flower_forest overworld minecraft:flower_forest 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -32 63 -32 47 63 47 minecraft:grass_block
+start
+seed 42 3
+bonemeal 0 63 0
+bonemeal 0 63 0
+bonemeal 12 63 -6
+end
+
+scenario bonemeal_pale_garden overworld minecraft:pale_garden 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -32 63 -32 47 63 47 minecraft:grass_block
+fill 8 63 8 10 63 10 minecraft:pale_moss_block
+set 20 63 0 minecraft:pale_moss_block
+set 20 64 0 minecraft:stone
+start
+seed 44 5
+bonemeal 0 63 0
+bonemeal 0 63 0
+bonemeal 9 63 9
+bonemeal 9 63 9
+bonemeal 20 63 0
+tick 3 0
+end
+
+scenario bonemeal_moss overworld minecraft:lush_caves 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+set 0 62 0 minecraft:moss_block
+fill 5 62 5 7 62 7 minecraft:dirt
+set 6 62 6 minecraft:moss_block
+fill 4 63 4 4 64 8 minecraft:stone
+set 14 62 14 minecraft:moss_block
+set 14 63 14 minecraft:water
+start
+seed 45 9
+bonemeal 0 62 0
+bonemeal 0 62 0
+bonemeal 6 62 6
+bonemeal 14 62 14
+end
+
+scenario bonemeal_mushrooms overworld minecraft:plains 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -32 63 -32 47 63 47 minecraft:mycelium
+set 0 64 0 minecraft:red_mushroom
+set 8 64 0 minecraft:brown_mushroom
+set 16 64 0 minecraft:red_mushroom
+fill 15 67 -1 17 67 1 minecraft:stone
+set 0 64 12 minecraft:brown_mushroom
+set 0 63 12 minecraft:glass
+set 8 64 12 minecraft:red_mushroom
+fill 7 66 11 9 66 13 minecraft:oak_leaves[persistent=true]
+set 16 64 12 minecraft:brown_mushroom
+set 16 64 13 minecraft:grass_block
+start
+seed 43 7
+bonemeal 0 64 0
+bonemeal 0 64 0
+bonemeal 0 64 0
+bonemeal 0 64 0
+bonemeal 8 64 0
+bonemeal 8 64 0
+bonemeal 8 64 0
+bonemeal 8 64 0
+bonemeal 16 64 0
+bonemeal 16 64 0
+bonemeal 16 64 0
+bonemeal 16 64 0
+bonemeal 0 64 12
+bonemeal 0 64 12
+bonemeal 0 64 12
+bonemeal 8 64 12
+bonemeal 8 64 12
+bonemeal 8 64 12
+bonemeal 16 64 12
+bonemeal 16 64 12
+bonemeal 16 64 12
+end
+
+scenario bonemeal_nylium the_nether minecraft:crimson_forest 32
+fill -32 0 -32 47 59 47 minecraft:netherrack
+fill -2 59 -2 2 59 2 minecraft:crimson_nylium
+fill 10 59 -2 14 59 2 minecraft:warped_nylium
+set 6 59 0 minecraft:crimson_nylium
+set 8 59 0 minecraft:warped_nylium
+set 6 59 6 minecraft:warped_nylium
+set 20 59 20 minecraft:crimson_nylium
+set 20 60 20 minecraft:stone
+set 24 59 24 minecraft:crimson_nylium
+set 23 60 24 minecraft:glass
+start
+seed 46 4
+bonemeal 0 59 0
+bonemeal 0 59 0
+bonemeal 12 59 0
+bonemeal 12 59 0
+bonemeal 7 59 0
+bonemeal 7 59 0
+bonemeal 7 59 0
+bonemeal 7 59 6
+bonemeal 30 59 30
+bonemeal 20 59 20
+bonemeal 23 59 24
+end
+
+scenario bonemeal_warm_ocean overworld minecraft:warm_ocean 63
+fill -32 -64 -32 47 49 47 minecraft:stone
+fill -32 50 -32 47 50 47 minecraft:sand
+fill -32 51 -32 47 62 47 minecraft:water
+set 0 51 0 minecraft:stone
+set 12 51 12 minecraft:seagrass
+set 14 51 14 minecraft:seagrass
+set 14 52 14 minecraft:stone
+fill 8 51 -12 10 51 -10 minecraft:seagrass
+start
+seed 47 6
+water 1 51 0 east
+water 0 51 1 south
+water 0 52 0 up
+water -8 51 -8
+water 9 51 -11
+bonemeal 12 51 12
+bonemeal 14 51 14
+water 5 62 5
+end
+
+scenario bonemeal_ocean overworld minecraft:ocean 63
+fill -32 -64 -32 47 49 47 minecraft:stone
+fill -32 50 -32 47 50 47 minecraft:sand
+fill -32 51 -32 47 62 47 minecraft:water
+fill 4 51 4 6 51 6 minecraft:seagrass
+set 0 51 0 minecraft:stone
+start
+seed 48 2
+water 1 51 0 east
+water 5 52 5
+water -10 51 10
+water 0 63 0
+end
+
+scenario bonemeal_more overworld minecraft:plains 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -32 63 -32 47 63 47 minecraft:grass_block
+set -16 64 -16 minecraft:bamboo_sapling
+fill -14 64 -16 -14 67 -16 minecraft:bamboo
+set -14 67 -16 minecraft:bamboo[leaves=small]
+fill -10 59 -16 -6 63 -12 minecraft:water
+set -8 58 -14 minecraft:stone
+set -8 59 -14 minecraft:kelp
+set -7 59 -13 minecraft:kelp_plant
+set -7 60 -13 minecraft:kelp
+fill 10 59 -16 16 59 -10 minecraft:brain_coral_block
+fill 10 60 -16 16 63 -10 minecraft:water
+set 13 60 -13 minecraft:sea_pickle
+set 0 70 0 minecraft:stone
+set 6 70 0 minecraft:stone
+set 8 70 0 minecraft:stone
+set 0 70 14 minecraft:stone
+set 0 69 0 minecraft:weeping_vines
+set 2 64 0 minecraft:twisting_vines
+set 4 64 0 minecraft:twisting_vines_plant
+set 4 65 0 minecraft:twisting_vines
+set 6 69 0 minecraft:cave_vines
+set 8 69 0 minecraft:cave_vines_plant
+set 8 68 0 minecraft:cave_vines
+set 0 70 6 minecraft:rooted_dirt
+set 0 64 10 minecraft:glow_lichen[down=true]
+set 4 64 10 minecraft:big_dripleaf[facing=north]
+set 6 64 10 minecraft:big_dripleaf_stem[facing=east]
+set 6 65 10 minecraft:big_dripleaf[facing=east]
+set 8 63 10 minecraft:moss_block
+set 8 64 10 minecraft:small_dripleaf[half=lower,facing=south]
+set 8 65 10 minecraft:small_dripleaf[half=upper,facing=south]
+set 10 64 10 minecraft:pink_petals[flower_amount=3]
+set 12 64 10 minecraft:pale_moss_carpet
+fill 13 64 10 13 65 10 minecraft:stone
+set 14 64 10 minecraft:bush
+set 16 64 10 minecraft:firefly_bush
+fill 17 63 9 21 63 11 minecraft:sand
+set 18 64 10 minecraft:short_dry_grass
+set 20 64 10 minecraft:tall_dry_grass
+set 0 69 14 minecraft:pale_hanging_moss
+set 4 69 14 minecraft:mangrove_leaves[persistent=true]
+set 6 63 14 minecraft:farmland[moisture=7]
+set 6 64 14 minecraft:pitcher_crop
+set 10 63 14 minecraft:crimson_nylium
+set 10 64 14 minecraft:crimson_fungus
+set 20 63 14 minecraft:warped_nylium
+set 20 64 14 minecraft:warped_fungus
+set 14 64 14 minecraft:oak_log
+set 14 64 15 minecraft:shelf_mushroom[facing=south]
+set 16 64 14 minecraft:dead_bush
+start
+seed 51 7
+bonemeal -16 64 -16
+bonemeal -16 64 -16
+bonemeal -14 64 -16
+bonemeal -14 64 -16
+bonemeal -14 64 -16
+bonemeal -14 64 -16
+bonemeal -8 59 -14
+bonemeal -8 60 -14
+bonemeal -7 59 -13
+bonemeal 13 60 -13
+bonemeal 13 60 -13
+bonemeal 0 69 0
+bonemeal 0 69 0
+bonemeal 2 64 0
+bonemeal 4 64 0
+bonemeal 6 69 0
+bonemeal 6 69 0
+bonemeal 8 69 0
+bonemeal 0 70 6
+bonemeal 0 70 6
+bonemeal 0 64 10
+bonemeal 0 64 10
+bonemeal 0 64 10
+bonemeal 4 64 10
+bonemeal 4 64 10
+bonemeal 6 64 10
+bonemeal 8 65 10
+bonemeal 10 64 10
+bonemeal 10 64 10
+bonemeal 12 64 10
+bonemeal 12 64 10
+bonemeal 14 64 10
+bonemeal 14 64 10
+bonemeal 16 64 10
+bonemeal 18 64 10
+bonemeal 20 64 10
+bonemeal 20 64 10
+bonemeal 0 69 14
+bonemeal 0 69 14
+bonemeal 4 69 14
+bonemeal 4 69 14
+bonemeal 6 64 14
+bonemeal 6 64 14
+bonemeal 6 65 14
+bonemeal 6 64 14
+bonemeal 6 64 14
+bonemeal 10 64 14
+bonemeal 10 64 14
+bonemeal 10 64 14
+bonemeal 10 64 14
+bonemeal 20 64 14
+bonemeal 20 64 14
+bonemeal 20 64 14
+bonemeal 20 64 14
+bonemeal 14 64 15
+bonemeal 14 64 15
+bonemeal 16 64 14
+end
+
+scenario pitcher_ticks overworld minecraft:plains 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -32 63 -32 47 63 47 minecraft:grass_block
+fill -2 63 -2 2 63 2 minecraft:farmland[moisture=7]
+fill -1 64 -1 1 64 1 minecraft:pitcher_crop
+set 10 63 10 minecraft:farmland
+set 10 64 10 minecraft:pitcher_crop[age=2]
+start
+seed 52 5
+tick 200 64
+end
+
+scenario catalyst_spread overworld minecraft:deep_dark 63
+fill -16 40 -16 16 62 16 minecraft:deepslate
+fill -6 62 -6 -2 62 -2 minecraft:dirt
+fill 2 62 2 6 62 6 minecraft:glass
+fill -8 62 4 -4 62 8 minecraft:mud
+fill 4 63 -8 6 63 -6 minecraft:water
+fill 8 63 -2 8 65 2 minecraft:stone
+set 10 63 4 minecraft:sculk_shrieker
+set 11 63 4 minecraft:sculk_sensor
+set 12 63 4 minecraft:sculk_sensor
+start
+seed 11 3
+sounds
+place 0 63 0 minecraft:sculk_catalyst
+charge 0 63 0 1 63 1 40
+charge 0 63 0 1 63 1 20
+charge 0 63 0 -3 63 -3 1500
+charge 0 63 0 5 63 -7 30
+charge 0 63 0 10 63 3 60
+charge 0 63 0 2000 63 0 10
+catalyst 0 63 0 400
+end
+
+scenario catalyst_cave overworld minecraft:deep_dark 63
+fill -16 40 -16 16 70 16 minecraft:stone
+fill -10 60 -1 10 62 1 minecraft:air
+fill -1 60 -10 1 62 10 minecraft:air
+fill 3 58 3 5 62 5 minecraft:air
+start
+seed 5 1
+sounds
+place 0 59 0 minecraft:sculk_catalyst
+charge 0 59 0 0 60 0 200
+charge 0 59 0 8 61 0 100
+charge 0 59 0 4 58 4 1000
+catalyst 0 59 0 600
+end
+
+scenario upgrade overworld minecraft:plains 63
+fill -32 -64 -32 47 60 47 minecraft:stone
+set 4 60 0 minecraft:farmland
+set 4 61 0 minecraft:pumpkin_stem[age=7]
+set 5 61 0 minecraft:pumpkin
+set 4 61 2 minecraft:melon_stem[age=6]
+set 5 61 2 minecraft:melon
+set 8 61 0 minecraft:oak_fence
+set 9 61 0 minecraft:stone
+set 8 63 0 minecraft:sand
+set 10 61 0 minecraft:oak_log
+set 11 61 0 minecraft:oak_leaves[distance=7]
+set 15 61 3 minecraft:oak_fence
+set 16 61 3 minecraft:stone
+set 15 61 5 minecraft:gravel
+set 0 61 8 minecraft:redstone_wire
+set 1 61 8 minecraft:redstone_wire
+start
+seed 3 5
+place 0 61 0 minecraft:chest[facing=north]
+place 1 61 0 minecraft:chest[facing=north]
+place 0 61 4 minecraft:chest[facing=west]
+place 0 61 5 minecraft:chest[facing=west]
+place 3 61 4 minecraft:trapped_chest[facing=east]
+place 3 61 5 minecraft:chest[facing=east]
+item 0 61 0 0 minecraft:apple 3
+item 1 61 0 1 minecraft:stick 5
+item 0 61 4 2 minecraft:bread 1
+item 0 61 5 3 minecraft:coal 7
+upgrade 0 0 4 7:3328,3329,3332,3364,3336,3848,3339,3392,3408,3395,3411,3456,3457 block=minecraft:stone@3,61,3,5,0 block=minecraft:air@8,61,0,2,1 fluid=minecraft:water@6,61,6,3,-1 fluid=minecraft:empty@7,61,7,4,0
+tick 6 0
+end
+
+scenario minerals overworld minecraft:plains 63
+fill -32 -64 -32 47 59 47 minecraft:stone
+set 0 61 0 minecraft:redstone_ore[lit=true]
+set 2 61 0 minecraft:deepslate_redstone_ore[lit=true]
+set 4 61 0 minecraft:redstone_ore
+set 0 61 4 minecraft:budding_amethyst
+set 0 62 4 minecraft:small_amethyst_bud[facing=up]
+set 1 61 4 minecraft:large_amethyst_bud[facing=north]
+set 0 61 5 minecraft:water
+set 6 61 6 minecraft:budding_amethyst
+set 6 62 6 minecraft:water[level=3]
+set 7 61 6 minecraft:medium_amethyst_bud[facing=east,waterlogged=true]
+start
+seed 5 11
+random 0 61 0 1
+random 2 61 0 1
+random 4 61 0 1
+random 0 61 4 200
+random 6 61 6 200
+tick 40 3
+end
+
+scenario chorus overworld minecraft:plains 63
+fill -32 -64 -32 47 59 47 minecraft:stone
+set 0 60 0 minecraft:end_stone
+set 0 61 0 minecraft:chorus_flower
+set 4 60 4 minecraft:end_stone
+set 4 61 4 minecraft:chorus_plant[down=true,up=true]
+set 4 62 4 minecraft:chorus_plant[down=true,up=true]
+set 4 63 4 minecraft:chorus_flower[age=2]
+set 8 60 8 minecraft:end_stone
+set 8 61 8 minecraft:chorus_plant[down=true,up=true]
+set 8 62 8 minecraft:chorus_flower[age=4]
+set 12 60 12 minecraft:end_stone
+set 12 61 12 minecraft:chorus_flower[age=1]
+set 12 62 12 minecraft:stone
+start
+seed 6 13
+random 0 61 0 40
+random 4 63 4 40
+random 8 62 8 3
+random 12 61 12 3
+tick 40 3
+end
+
+scenario attributes_plains overworld minecraft:plains 63
+start
+seed 1 1
+attributes 0 0.0 0.0 2 64 3
+attributes 6000 0.0 0.0 2 64 3
+attributes 12600 1.0 0.0 2 64 3
+attributes 13000 1.0 1.0 2 64 3
+attributes 18000 0.5 0.3 2 64 3
+attributes 23500 0.0 0.0 2 64 3
+attributes 96500 0.25 0.5 2 64 3
+end
+
+scenario attributes_desert overworld minecraft:desert 63
+start
+seed 1 1
+attributes 0 0.0 0.0 2 64 3
+attributes 6000 0.0 0.0 2 64 3
+attributes 12600 1.0 0.0 2 64 3
+attributes 13000 1.0 1.0 2 64 3
+attributes 18000 0.5 0.3 2 64 3
+attributes 23500 0.0 0.0 2 64 3
+attributes 96500 0.25 0.5 2 64 3
+end
+
+scenario attributes_jungle overworld minecraft:jungle 63
+start
+seed 1 1
+attributes 0 0.0 0.0 2 64 3
+attributes 6000 0.0 0.0 2 64 3
+attributes 12600 1.0 0.0 2 64 3
+attributes 13000 1.0 1.0 2 64 3
+attributes 18000 0.5 0.3 2 64 3
+attributes 23500 0.0 0.0 2 64 3
+attributes 96500 0.25 0.5 2 64 3
+end
+
+scenario attributes_swamp overworld minecraft:swamp 63
+start
+seed 1 1
+attributes 0 0.0 0.0 2 64 3
+attributes 6000 0.0 0.0 2 64 3
+attributes 12600 1.0 0.0 2 64 3
+attributes 13000 1.0 1.0 2 64 3
+attributes 18000 0.5 0.3 2 64 3
+attributes 23500 0.0 0.0 2 64 3
+attributes 96500 0.25 0.5 2 64 3
+end
+
+scenario attributes_mushrooms overworld minecraft:mushroom_fields 63
+start
+seed 1 1
+attributes 0 0.0 0.0 2 64 3
+attributes 6000 0.0 0.0 2 64 3
+attributes 12600 1.0 0.0 2 64 3
+attributes 13000 1.0 1.0 2 64 3
+attributes 18000 0.5 0.3 2 64 3
+attributes 23500 0.0 0.0 2 64 3
+attributes 96500 0.25 0.5 2 64 3
+end
+
+scenario attributes_pale_garden overworld minecraft:pale_garden 63
+start
+seed 1 1
+attributes 0 0.0 0.0 2 64 3
+attributes 6000 0.0 0.0 2 64 3
+attributes 12600 1.0 0.0 2 64 3
+attributes 13000 1.0 1.0 2 64 3
+attributes 18000 0.5 0.3 2 64 3
+attributes 23500 0.0 0.0 2 64 3
+attributes 96500 0.25 0.5 2 64 3
+end
+
+scenario attributes_ocean overworld minecraft:warm_ocean 63
+start
+seed 1 1
+attributes 0 0.0 0.0 2 64 3
+attributes 6000 0.0 0.0 2 64 3
+attributes 12600 1.0 0.0 2 64 3
+attributes 13000 1.0 1.0 2 64 3
+attributes 18000 0.5 0.3 2 64 3
+attributes 23500 0.0 0.0 2 64 3
+attributes 96500 0.25 0.5 2 64 3
+end
+
+scenario attributes_nether the_nether minecraft:nether_wastes 63
+start
+seed 1 1
+attributes 0 0.0 0.0 2 64 3
+attributes 6000 0.0 0.0 2 64 3
+attributes 12600 1.0 0.0 2 64 3
+attributes 13000 1.0 1.0 2 64 3
+attributes 18000 0.5 0.3 2 64 3
+attributes 23500 0.0 0.0 2 64 3
+attributes 96500 0.25 0.5 2 64 3
+end
+
+scenario attributes_crimson the_nether minecraft:crimson_forest 63
+start
+seed 1 1
+attributes 0 0.0 0.0 2 64 3
+attributes 6000 0.0 0.0 2 64 3
+attributes 12600 1.0 0.0 2 64 3
+attributes 13000 1.0 1.0 2 64 3
+attributes 18000 0.5 0.3 2 64 3
+attributes 23500 0.0 0.0 2 64 3
+attributes 96500 0.25 0.5 2 64 3
+end
+
+scenario attributes_basalt the_nether minecraft:basalt_deltas 63
+start
+seed 1 1
+attributes 0 0.0 0.0 2 64 3
+attributes 6000 0.0 0.0 2 64 3
+attributes 12600 1.0 0.0 2 64 3
+attributes 13000 1.0 1.0 2 64 3
+attributes 18000 0.5 0.3 2 64 3
+attributes 23500 0.0 0.0 2 64 3
+attributes 96500 0.25 0.5 2 64 3
+end
+
+scenario attributes_end the_end minecraft:the_end 63
+start
+seed 1 1
+attributes 0 0.0 0.0 2 64 3
+attributes 6000 0.0 0.0 2 64 3
+attributes 12600 1.0 0.0 2 64 3
+attributes 13000 1.0 1.0 2 64 3
+attributes 18000 0.5 0.3 2 64 3
+attributes 23500 0.0 0.0 2 64 3
+attributes 96500 0.25 0.5 2 64 3
+end
+
+scenario eyeblossoms overworld minecraft:pale_garden 63
+fill -32 -64 -32 47 59 47 minecraft:stone
+fill -5 60 -5 5 60 5 minecraft:pale_moss_block
+set 0 61 0 minecraft:closed_eyeblossom
+set 1 61 1 minecraft:closed_eyeblossom
+set 2 61 -2 minecraft:closed_eyeblossom
+set -3 61 0 minecraft:closed_eyeblossom
+set 4 61 4 minecraft:closed_eyeblossom
+set 0 61 3 minecraft:open_eyeblossom
+set -2 61 -2 minecraft:potted_closed_eyeblossom
+set -2 61 2 minecraft:potted_open_eyeblossom
+start
+sounds
+seed 5 9
+random 0 61 0
+timeline_attributes 13000
+random 0 61 0
+random -2 61 -2
+random -2 61 2
+tick 80 0
+timeline_attributes 1000
+random 0 61 3
+random 1 61 1
+random -2 61 -2
+tick 80 0
+end

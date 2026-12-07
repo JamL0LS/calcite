@@ -1,0 +1,23 @@
+{
+    Pos: [3.5d, -60.0d, 0.5d],
+    Rotation: [90.0f, 0.0f],
+    Dimension: "minecraft:overworld",
+    OnGround: 0b,
+    playerGameType: 1,
+    abilities: {
+        invulnerable: 1b,
+        flying: 1b,
+        mayfly: 1b,
+        instabuild: 1b,
+        mayBuild: 1b,
+        flySpeed: 0.05f,
+        walkSpeed: 0.1f
+    },
+    SelectedItemSlot: 2,
+    Inventory: [
+        {Slot: 0b, id: "minecraft:diamond_sword", count: 1}
+    ],
+    equipment: {
+        head: {id: "minecraft:iron_helmet"}
+    }
+}

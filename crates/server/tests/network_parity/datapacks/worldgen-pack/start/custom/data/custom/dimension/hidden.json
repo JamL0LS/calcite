@@ -1,0 +1,25 @@
+{
+  "type": {
+    "ambient_light": 0.25,
+    "attributes": {},
+    "coordinate_scale": 2.0,
+    "has_ceiling": false,
+    "has_ender_dragon_fight": false,
+    "has_skylight": true,
+    "height": 256,
+    "infiniburn": "#minecraft:infiniburn_overworld",
+    "logical_height": 256,
+    "min_y": -32,
+    "monster_spawn_block_light_limit": 0,
+    "monster_spawn_light_level": 0,
+    "timelines": "#minecraft:in_overworld"
+  },
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "custom:highlands",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "custom:steppe"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "parent": "custom:root",
+  "criteria": {
+    "emerald": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "entity_type": "minecraft:player",
+            "location": {
+              "dimension": "minecraft:overworld"
+            }
+          }
+        },
+        "items": [
+          {
+            "items": "minecraft:emerald"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": "minecraft:emerald",
+    "title": "Player gate",
+    "description": "Checks the player"
+  }
+}

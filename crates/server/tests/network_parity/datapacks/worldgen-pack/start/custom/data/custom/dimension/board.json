@@ -1,0 +1,15 @@
+{
+  "type": "custom:short",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "custom:highlands",
+    "biome_source": {
+      "type": "minecraft:checkerboard",
+      "biomes": [
+        "custom:glade",
+        "custom:steppe"
+      ],
+      "scale": 1
+    }
+  }
+}

@@ -1,0 +1,46 @@
+mod shared;
+mod v100_165;
+mod v501_1125;
+mod v1126_1799;
+mod v1800_2218;
+mod v2501_2514;
+mod v2516_2537;
+mod v2538_2558;
+mod v2679_2831;
+mod v2832;
+mod v2833_3076;
+mod v3077_3459;
+mod v3564_3814;
+mod v3818;
+mod v3818_item_parts;
+mod v3818_items;
+mod v3820_3833;
+mod v3938_4187;
+mod v4290_4292;
+mod v4293_4314;
+mod v4420_4771;
+mod v4881_5016;
+
+use crate::fix::FixFn;
+
+pub fn register(out: &mut Vec<(u32, FixFn)>) {
+    v100_165::register(out);
+    v501_1125::register(out);
+    v1126_1799::register(out);
+    v1800_2218::register(out);
+    v2501_2514::register(out);
+    v2516_2537::register(out);
+    v2538_2558::register(out);
+    v2679_2831::register(out);
+    v2832::register(out);
+    v2833_3076::register(out);
+    v3077_3459::register(out);
+    v3564_3814::register(out);
+    v3818::register(out);
+    v3820_3833::register(out);
+    v3938_4187::register(out);
+    v4290_4292::register(out);
+    v4293_4314::register(out);
+    v4420_4771::register(out);
+    v4881_5016::register(out);
+}

@@ -1,0 +1,20 @@
+{
+  "criteria": {
+    "joined": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "display": {
+    "icon": "minecraft:stick",
+    "title": "Custom root",
+    "description": {
+      "text": "Where it starts",
+      "color": "gold"
+    },
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+    "frame": "goal"
+  },
+  "rewards": {
+    "function": "custom:joined"
+  }
+}

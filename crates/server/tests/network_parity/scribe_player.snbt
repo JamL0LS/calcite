@@ -1,0 +1,18 @@
+{
+    Pos: [33.5d, -60.0d, -9.5d],
+    Rotation: [200.0f, 20.0f],
+    Dimension: "minecraft:overworld",
+    OnGround: 1b,
+    playerGameType: 0,
+    abilities: {
+        invulnerable: 0b,
+        flying: 0b,
+        mayfly: 0b,
+        instabuild: 0b,
+        mayBuild: 1b,
+        flySpeed: 0.05f,
+        walkSpeed: 0.1f
+    },
+    SelectedItemSlot: 0,
+    Inventory: []
+}

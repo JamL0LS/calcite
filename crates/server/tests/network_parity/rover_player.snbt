@@ -1,0 +1,16 @@
+{
+    Pos: [8.5d, -60.0d, 8.5d],
+    Rotation: [0.0f, 0.0f],
+    Dimension: "minecraft:overworld",
+    OnGround: 1b,
+    playerGameType: 1,
+    abilities: {
+        invulnerable: 1b,
+        flying: 1b,
+        mayfly: 1b,
+        instabuild: 1b,
+        mayBuild: 1b,
+        flySpeed: 0.05f,
+        walkSpeed: 0.1f
+    }
+}

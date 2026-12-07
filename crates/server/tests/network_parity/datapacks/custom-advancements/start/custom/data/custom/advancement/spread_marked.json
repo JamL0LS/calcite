@@ -1,0 +1,34 @@
+{
+  "parent": "custom:root",
+  "criteria": {
+    "spread": {
+      "trigger": "minecraft:kill_mob_near_sculk_catalyst",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "entity_type": "minecraft:pig",
+            "nbt": "{Tags:[\"marked\"]}"
+          }
+        },
+        "killing_blow": {
+          "source_entity": {
+            "entity_type": "minecraft:player"
+          },
+          "tags": [
+            {
+              "id": "#minecraft:bypasses_armor",
+              "expected": false
+            }
+          ]
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": "minecraft:sculk_catalyst",
+    "title": "Marked spread",
+    "description": "Kills a mob near a catalyst"
+  }
+}

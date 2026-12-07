@@ -1,0 +1,10 @@
+{
+  "criteria": {
+    "placed": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": "uses:on_grass"
+      }
+    }
+  }
+}

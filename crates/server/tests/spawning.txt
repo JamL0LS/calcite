@@ -1,0 +1,4091 @@
+# Scenarios for SpawnParity.java and game/spawning/parity.rs.
+# Each scenario is a 5x5 chunk world around chunk 0,0 (blocks -32 to 47).
+# scenario <name> <dimension> <biome> <sea level>, then fill/set (raw, no updates), start (heightmaps, light, biome attributes),
+# seed <level random seed>, difficulty <0-3>, player <x> <y> <z>, respawn <x> <y> <z>,
+# position <category> <x> <y> <z> (NaturalSpawner.spawnCategoryForPosition), chunk <category> <chunk x> <chunk z> (spawnCategoryForChunk),
+# generate <chunk x> <chunk z> <world seed> (spawnMobsForChunkGeneration as the spawn step runs it, seeing no entities; inner 3x3 chunks only, since biome zoom reaches one chunk out),
+# rest <ticks> (every player's time since rest), darken <sky darkness>,
+# custom (fresh phantom, patrol and cat spawners ticked once; prints the entity ids they spent),
+# schools (every schooling fish by its place among the mobs: whether it follows a leader and whether it is followed),
+# poi <type> <x> <y> <z>, claim <x> <y> <z> (takes a ticket of the point there), hut <west> <north> <seed> (a swamp hut start whose piece faces a direction drawn from the seed), end.
+# Budgets and local caps are left out here; no chunk is entity ticking, as in the Rust shell, so packs leaving their start's chunk are refused.
+
+scenario farm overworld minecraft:birch_forest 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -32 63 -32 47 63 47 minecraft:grass_block
+fill 0 63 0 6 63 6 minecraft:stone
+fill 30 64 30 40 66 40 minecraft:stone
+fill 31 64 31 39 65 39 minecraft:air
+start
+player -28 64 -28
+seed 1
+position creature 20 64 20
+seed 2
+position creature 20 64 20
+seed 3
+position creature 3 64 3
+seed 4
+position creature 10 64 30
+seed 5
+position creature 35 64 35
+seed 6
+position creature -20 64 -20
+seed 7
+position creature 40 64 0
+seed 8
+position creature 20 63 20
+seed 9
+chunk creature 1 1
+seed 10
+chunk creature 2 0
+seed 11
+chunk creature 0 2
+seed 12
+position ambient 20 64 20
+seed 13
+position monster 20 64 20
+respawn 22 64 22
+seed 14
+position creature 20 64 20
+end
+
+scenario babies overworld minecraft:birch_forest 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -32 63 -32 47 63 47 minecraft:grass_block
+start
+player -28 64 -28
+seed 21
+position creature 20 64 20
+seed 22
+position creature 20 64 20
+seed 23
+position creature 20 64 20
+seed 24
+position creature 20 64 20
+seed 25
+position creature 20 64 20
+seed 26
+position creature 20 64 20
+seed 27
+position creature 20 64 20
+seed 28
+position creature 20 64 20
+seed 29
+position creature 20 64 20
+seed 30
+position creature 20 64 20
+end
+
+scenario mushrooms overworld minecraft:mushroom_fields 63
+fill -32 -64 -32 47 40 47 minecraft:stone
+fill -32 0 -32 47 30 47 minecraft:water
+fill -32 41 -32 47 62 47 minecraft:stone
+fill -32 63 -32 47 63 47 minecraft:mycelium
+start
+player -28 64 -28
+seed 31
+position creature 20 64 20
+seed 32
+position creature 15 64 25
+seed 33
+position underground_water_creature 20 15 20
+seed 34
+position underground_water_creature 10 25 30
+seed 35
+chunk underground_water_creature 1 1
+seed 36
+position creature 20 64 20
+generate -1 -1 0
+generate -1 0 0
+generate -1 1 0
+generate 0 -1 0
+generate 0 0 0
+generate 0 1 0
+generate 1 -1 0
+generate 1 0 0
+generate 1 1 0
+generate -1 -1 1
+generate -1 0 1
+generate -1 1 1
+generate 0 -1 1
+generate 0 0 1
+generate 0 1 1
+generate 1 -1 1
+generate 1 0 1
+generate 1 1 1
+generate -1 -1 2
+generate -1 0 2
+generate -1 1 2
+generate 0 -1 2
+generate 0 0 2
+generate 0 1 2
+generate 1 -1 2
+generate 1 0 2
+generate 1 1 2
+generate -1 -1 3
+generate -1 0 3
+generate -1 1 3
+generate 0 -1 3
+generate 0 0 3
+generate 0 1 3
+generate 1 -1 3
+generate 1 0 3
+generate 1 1 3
+generate -1 -1 4
+generate -1 0 4
+generate -1 1 4
+generate 0 -1 4
+generate 0 0 4
+generate 0 1 4
+generate 1 -1 4
+generate 1 0 4
+generate 1 1 4
+generate -1 -1 5
+generate -1 0 5
+generate -1 1 5
+generate 0 -1 5
+generate 0 0 5
+generate 0 1 5
+generate 1 -1 5
+generate 1 0 5
+generate 1 1 5
+generate -1 -1 6
+generate -1 0 6
+generate -1 1 6
+generate 0 -1 6
+generate 0 0 6
+generate 0 1 6
+generate 1 -1 6
+generate 1 0 6
+generate 1 1 6
+generate -1 -1 7
+generate -1 0 7
+generate -1 1 7
+generate 0 -1 7
+generate 0 0 7
+generate 0 1 7
+generate 1 -1 7
+generate 1 0 7
+generate 1 1 7
+end
+
+scenario generation overworld minecraft:birch_forest 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -32 63 -32 47 63 47 minecraft:grass_block
+fill 16 64 16 31 70 31 minecraft:stone
+fill -16 63 0 -1 63 15 minecraft:water
+start
+seed 41
+generate -1 -1 0
+generate -1 0 0
+generate -1 1 0
+generate 0 -1 0
+generate 0 0 0
+generate 0 1 0
+generate 1 -1 0
+generate 1 0 0
+generate 1 1 0
+seed 42
+generate -1 -1 1
+generate -1 0 1
+generate -1 1 1
+generate 0 -1 1
+generate 0 0 1
+generate 0 1 1
+generate 1 -1 1
+generate 1 0 1
+generate 1 1 1
+seed 43
+generate -1 -1 2
+generate -1 0 2
+generate -1 1 2
+generate 0 -1 2
+generate 0 0 2
+generate 0 1 2
+generate 1 -1 2
+generate 1 0 2
+generate 1 1 2
+seed 44
+generate -1 -1 3
+generate -1 0 3
+generate -1 1 3
+generate 0 -1 3
+generate 0 0 3
+generate 0 1 3
+generate 1 -1 3
+generate 1 0 3
+generate 1 1 3
+seed 45
+generate -1 -1 4
+generate -1 0 4
+generate -1 1 4
+generate 0 -1 4
+generate 0 0 4
+generate 0 1 4
+generate 1 -1 4
+generate 1 0 4
+generate 1 1 4
+seed 46
+generate -1 -1 5
+generate -1 0 5
+generate -1 1 5
+generate 0 -1 5
+generate 0 0 5
+generate 0 1 5
+generate 1 -1 5
+generate 1 0 5
+generate 1 1 5
+seed 47
+generate -1 -1 6
+generate -1 0 6
+generate -1 1 6
+generate 0 -1 6
+generate 0 0 6
+generate 0 1 6
+generate 1 -1 6
+generate 1 0 6
+generate 1 1 6
+seed 48
+generate -1 -1 7
+generate -1 0 7
+generate -1 1 7
+generate 0 -1 7
+generate 0 0 7
+generate 0 1 7
+generate 1 -1 7
+generate 1 0 7
+generate 1 1 7
+end
+
+scenario phantoms overworld minecraft:birch_forest 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -32 63 -32 47 63 47 minecraft:grass_block
+start
+difficulty 2
+darken 5
+player 8 64 8
+player 5 64 30
+rest 144000
+seed 45
+custom
+seed 46
+custom
+seed 47
+custom
+seed 48
+custom
+seed 49
+custom
+seed 50
+custom
+seed 51
+custom
+seed 52
+custom
+seed 53
+custom
+seed 54
+custom
+seed 55
+custom
+seed 56
+custom
+seed 57
+custom
+seed 58
+custom
+seed 59
+custom
+seed 60
+custom
+seed 61
+custom
+seed 62
+custom
+seed 63
+custom
+seed 64
+custom
+seed 65
+custom
+seed 66
+custom
+seed 67
+custom
+seed 68
+custom
+end
+
+scenario patrols overworld minecraft:birch_forest 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -32 63 -32 47 63 47 minecraft:grass_block
+start
+difficulty 2
+darken 0
+player 8 64 8
+rest 0
+seed 1031
+custom
+seed 1117
+custom
+seed 1136
+custom
+seed 1150
+custom
+seed 1188
+custom
+seed 1217
+custom
+seed 1250
+custom
+seed 1330
+custom
+seed 1333
+custom
+seed 1468
+custom
+seed 1542
+custom
+seed 1553
+custom
+end
+
+scenario peaceful_patrols overworld minecraft:birch_forest 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -32 63 -32 47 63 47 minecraft:grass_block
+start
+difficulty 0
+darken 0
+player 8 64 8
+rest 0
+seed 1031
+custom
+seed 1117
+custom
+seed 1136
+custom
+seed 1150
+custom
+seed 1188
+custom
+seed 1217
+custom
+seed 1250
+custom
+seed 1330
+custom
+seed 1333
+custom
+seed 1468
+custom
+seed 1542
+custom
+seed 1553
+custom
+end
+
+scenario village_cats overworld minecraft:plains 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -32 63 -32 47 63 47 minecraft:grass_block
+start
+poi minecraft:home 6 64 8
+poi minecraft:home 7 64 8
+poi minecraft:home 8 64 8
+poi minecraft:home 9 64 8
+poi minecraft:home 10 64 8
+poi minecraft:home 11 64 8
+claim 6 64 8
+claim 7 64 8
+claim 8 64 8
+claim 9 64 8
+claim 10 64 8
+claim 11 64 8
+player 8 64 8
+seed 2001
+custom
+seed 2002
+custom
+seed 2003
+custom
+seed 2004
+custom
+seed 2005
+custom
+seed 2006
+custom
+seed 2007
+custom
+seed 2008
+custom
+seed 2009
+custom
+seed 2010
+custom
+seed 2011
+custom
+seed 2012
+custom
+seed 2013
+custom
+seed 2014
+custom
+seed 2015
+custom
+seed 2016
+custom
+seed 2017
+custom
+seed 2018
+custom
+seed 2019
+custom
+seed 2020
+custom
+seed 2021
+custom
+seed 2022
+custom
+seed 2023
+custom
+seed 2024
+custom
+seed 2025
+custom
+seed 2026
+custom
+seed 2027
+custom
+seed 2028
+custom
+seed 2029
+custom
+seed 2030
+custom
+end
+
+scenario few_homes_cats overworld minecraft:plains 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -32 63 -32 47 63 47 minecraft:grass_block
+start
+poi minecraft:home 6 64 8
+poi minecraft:home 7 64 8
+poi minecraft:home 8 64 8
+poi minecraft:home 9 64 8
+poi minecraft:home 10 64 8
+poi minecraft:home 11 64 8
+claim 6 64 8
+claim 7 64 8
+claim 8 64 8
+claim 9 64 8
+player 8 64 8
+seed 2001
+custom
+seed 2002
+custom
+seed 2003
+custom
+seed 2004
+custom
+seed 2005
+custom
+seed 2006
+custom
+seed 2007
+custom
+seed 2008
+custom
+seed 2009
+custom
+seed 2010
+custom
+end
+
+scenario hut_cats overworld minecraft:swamp 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -32 63 -32 47 63 47 minecraft:grass_block
+start
+hut -20 -20 1
+hut 20 -20 2
+hut -20 20 3
+hut 20 20 4
+player 8 64 8
+seed 3001
+custom
+seed 3002
+custom
+seed 3003
+custom
+seed 3004
+custom
+seed 3005
+custom
+seed 3006
+custom
+seed 3007
+custom
+seed 3008
+custom
+seed 3009
+custom
+seed 3010
+custom
+seed 3011
+custom
+seed 3012
+custom
+seed 3013
+custom
+seed 3014
+custom
+seed 3015
+custom
+seed 3016
+custom
+seed 3017
+custom
+seed 3018
+custom
+seed 3019
+custom
+seed 3020
+custom
+seed 3021
+custom
+seed 3022
+custom
+seed 3023
+custom
+seed 3024
+custom
+seed 3025
+custom
+seed 3026
+custom
+seed 3027
+custom
+seed 3028
+custom
+seed 3029
+custom
+seed 3030
+custom
+seed 3031
+custom
+seed 3032
+custom
+seed 3033
+custom
+seed 3034
+custom
+seed 3035
+custom
+seed 3036
+custom
+seed 3037
+custom
+seed 3038
+custom
+seed 3039
+custom
+seed 3040
+custom
+seed 3041
+custom
+seed 3042
+custom
+seed 3043
+custom
+seed 3044
+custom
+seed 3045
+custom
+seed 3046
+custom
+seed 3047
+custom
+seed 3048
+custom
+seed 3049
+custom
+seed 3050
+custom
+seed 3051
+custom
+seed 3052
+custom
+seed 3053
+custom
+seed 3054
+custom
+seed 3055
+custom
+seed 3056
+custom
+seed 3057
+custom
+seed 3058
+custom
+seed 3059
+custom
+seed 3060
+custom
+end
+
+scenario cave overworld minecraft:plains 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -32 63 -32 47 63 47 minecraft:grass_block
+fill 0 20 0 15 26 15 minecraft:air
+fill 20 20 20 23 22 23 minecraft:air
+set 21 22 21 minecraft:torch
+start
+player -28 64 -28
+seed 41
+position ambient 8 21 8
+seed 42
+position ambient 8 21 8
+seed 43
+position ambient 3 20 12
+seed 44
+position ambient 12 25 3
+seed 45
+position ambient 21 20 21
+seed 46
+chunk ambient 0 0
+seed 47
+chunk ambient 0 0
+seed 48
+chunk ambient 0 0
+end
+
+scenario golems overworld minecraft:plains 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -32 63 -32 47 63 47 minecraft:grass_block
+fill 4 64 4 12 64 12 minecraft:glass
+set 8 64 8 minecraft:cobweb
+fill 14 64 2 18 66 6 minecraft:oak_leaves
+fill 20 64 20 22 64 22 minecraft:water
+set 30 64 30 minecraft:powder_snow
+start
+seed 11
+golem 8 64 8
+seed 12
+golem 8 64 8
+seed 13
+golem 16 66 4
+seed 14
+golem 21 64 21
+seed 15
+golem 30 70 30
+seed 16
+golem 8 40 8
+end
+
+scenario slime_chunk overworld minecraft:plains 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -32 63 -32 47 63 47 minecraft:grass_block
+fill 0 20 0 15 26 15 minecraft:air
+start
+worldseed 7
+difficulty 2
+player -28 64 -28
+seed 5100
+position monster 8 20 8
+seed 5102
+position monster 8 20 8
+seed 5104
+position monster 8 20 8
+seed 5105
+position monster 8 20 8
+seed 5106
+position monster 8 20 8
+seed 5107
+position monster 8 20 8
+seed 5109
+position monster 8 20 8
+seed 5110
+position monster 8 20 8
+seed 5113
+position monster 8 20 8
+seed 5114
+position monster 8 20 8
+seed 5117
+position monster 8 20 8
+seed 5118
+position monster 8 20 8
+seed 5120
+position monster 8 20 8
+seed 5126
+position monster 8 20 8
+seed 5127
+position monster 8 20 8
+seed 5128
+position monster 8 20 8
+seed 5130
+position monster 8 20 8
+seed 5131
+position monster 8 20 8
+seed 5134
+position monster 8 20 8
+seed 5135
+position monster 8 20 8
+seed 5137
+position monster 8 20 8
+seed 5139
+position monster 8 20 8
+seed 5140
+position monster 8 20 8
+seed 5144
+position monster 8 20 8
+seed 5147
+position monster 8 20 8
+seed 5148
+position monster 8 20 8
+seed 5152
+position monster 8 20 8
+seed 5153
+position monster 8 20 8
+seed 5154
+position monster 8 20 8
+seed 5155
+position monster 8 20 8
+seed 5158
+position monster 8 20 8
+seed 5159
+position monster 8 20 8
+seed 5160
+position monster 8 20 8
+seed 5161
+position monster 8 20 8
+seed 5166
+position monster 8 20 8
+seed 5168
+position monster 8 20 8
+seed 5171
+position monster 8 20 8
+seed 5172
+position monster 8 20 8
+seed 5174
+position monster 8 20 8
+seed 5175
+position monster 8 20 8
+seed 5178
+position monster 8 20 8
+seed 5179
+position monster 8 20 8
+seed 5181
+position monster 8 20 8
+seed 5182
+position monster 8 20 8
+seed 5184
+position monster 8 20 8
+seed 5185
+position monster 8 20 8
+seed 5186
+position monster 8 20 8
+end
+
+scenario magma_cubes the_nether minecraft:basalt_deltas 32
+fill -32 0 -32 47 30 47 minecraft:netherrack
+start
+difficulty 2
+player -28 31 -28
+seed 5200
+position monster 20 31 20
+seed 5201
+position monster 20 31 20
+seed 5202
+position monster 20 31 20
+seed 5203
+position monster 20 31 20
+seed 5204
+position monster 20 31 20
+seed 5205
+position monster 20 31 20
+seed 5206
+position monster 20 31 20
+seed 5207
+position monster 20 31 20
+seed 5208
+position monster 20 31 20
+seed 5209
+position monster 20 31 20
+seed 5210
+position monster 20 31 20
+seed 5211
+position monster 20 31 20
+seed 5212
+chunk monster 1 1
+seed 5213
+chunk monster 0 0
+end
+
+scenario dunes overworld minecraft:desert 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -32 63 -32 47 63 47 minecraft:sand
+start
+difficulty 3
+darken 15
+player -28 64 -28
+seed 201
+position monster 20 64 20
+seed 202
+position monster 20 64 20
+seed 203
+position monster 20 64 20
+seed 204
+position monster 20 64 20
+seed 205
+position monster 20 64 20
+seed 206
+position monster 20 64 20
+seed 207
+position monster 20 64 20
+seed 208
+position monster 20 64 20
+seed 209
+position monster 20 64 20
+seed 210
+position monster 20 64 20
+seed 211
+position monster 20 64 20
+seed 212
+position monster 20 64 20
+seed 213
+position monster 20 64 20
+seed 214
+position monster 20 64 20
+seed 215
+position monster 20 64 20
+seed 216
+position monster 20 64 20
+seed 217
+position monster 20 64 20
+seed 218
+position monster 20 64 20
+seed 219
+position monster 20 64 20
+seed 220
+position monster 20 64 20
+seed 221
+position monster 20 64 20
+seed 222
+position monster 20 64 20
+seed 223
+position monster 20 64 20
+seed 224
+position monster 20 64 20
+seed 225
+position monster 20 64 20
+seed 226
+position monster 20 64 20
+seed 227
+position monster 20 64 20
+seed 228
+position monster 20 64 20
+seed 229
+position monster 20 64 20
+seed 230
+position monster 20 64 20
+seed 231
+position monster 20 64 20
+seed 232
+position monster 20 64 20
+seed 233
+position monster 20 64 20
+seed 234
+position monster 20 64 20
+seed 235
+position monster 20 64 20
+seed 236
+position monster 20 64 20
+seed 237
+position monster 20 64 20
+seed 238
+position monster 20 64 20
+seed 239
+position monster 20 64 20
+seed 240
+position monster 20 64 20
+seed 241
+position monster 20 64 20
+seed 242
+position monster 20 64 20
+seed 243
+position monster 20 64 20
+seed 244
+position monster 20 64 20
+seed 245
+position monster 20 64 20
+seed 246
+position monster 20 64 20
+seed 247
+position monster 20 64 20
+seed 248
+position monster 20 64 20
+seed 249
+position monster 20 64 20
+seed 250
+position monster 20 64 20
+seed 251
+position monster 20 64 20
+seed 252
+position monster 20 64 20
+seed 253
+position monster 20 64 20
+seed 254
+position monster 20 64 20
+seed 255
+position monster 20 64 20
+seed 256
+position monster 20 64 20
+seed 257
+position monster 20 64 20
+seed 258
+position monster 20 64 20
+seed 259
+position monster 20 64 20
+seed 260
+position monster 20 64 20
+end
+
+scenario night overworld minecraft:plains 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -32 63 -32 47 63 47 minecraft:grass_block
+start
+difficulty 3
+darken 15
+player -28 64 -28
+seed 301
+position monster 20 64 20
+seed 302
+position monster 20 64 20
+seed 303
+position monster 20 64 20
+seed 304
+position monster 20 64 20
+seed 305
+position monster 20 64 20
+seed 306
+position monster 20 64 20
+seed 307
+position monster 20 64 20
+seed 308
+position monster 20 64 20
+seed 309
+position monster 20 64 20
+seed 310
+position monster 20 64 20
+seed 311
+position monster 20 64 20
+seed 312
+position monster 20 64 20
+seed 313
+position monster 20 64 20
+seed 314
+position monster 20 64 20
+seed 315
+position monster 20 64 20
+seed 316
+position monster 20 64 20
+seed 317
+position monster 20 64 20
+seed 318
+position monster 20 64 20
+seed 319
+position monster 20 64 20
+seed 320
+position monster 20 64 20
+seed 321
+position monster 20 64 20
+seed 322
+position monster 20 64 20
+seed 323
+position monster 20 64 20
+seed 324
+position monster 20 64 20
+seed 325
+position monster 20 64 20
+seed 326
+position monster 20 64 20
+seed 327
+position monster 20 64 20
+seed 328
+position monster 20 64 20
+seed 329
+position monster 20 64 20
+seed 330
+position monster 20 64 20
+seed 331
+position monster 20 64 20
+seed 332
+position monster 20 64 20
+seed 333
+position monster 20 64 20
+seed 334
+position monster 20 64 20
+seed 335
+position monster 20 64 20
+seed 336
+position monster 20 64 20
+seed 337
+position monster 20 64 20
+seed 338
+position monster 20 64 20
+seed 339
+position monster 20 64 20
+seed 340
+position monster 20 64 20
+end
+
+scenario sulfur_caves overworld minecraft:sulfur_caves 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -32 63 -32 47 63 47 minecraft:grass_block
+fill 0 20 0 15 26 15 minecraft:air
+start
+difficulty 2
+player -28 64 -28
+seed 5300
+position monster 8 20 8
+seed 5301
+position monster 8 20 8
+seed 5302
+position monster 3 20 12
+seed 5303
+position monster 12 20 3
+seed 5304
+position monster 8 20 8
+seed 5305
+chunk monster 0 0
+seed 5306
+chunk monster 0 0
+seed 5307
+chunk monster 0 0
+end
+
+scenario reef overworld minecraft:lukewarm_ocean 63
+fill -32 -64 -32 47 40 47 minecraft:stone
+fill -32 41 -32 47 62 47 minecraft:water
+start
+player -28 64 -28
+seed 3001
+position water_ambient 20 55 20
+seed 3002
+position water_ambient 20 58 20
+seed 3003
+position water_ambient 5 52 30
+seed 3004
+position water_ambient 30 60 5
+seed 3005
+position water_ambient 12 56 12
+seed 3006
+position water_ambient 20 45 20
+seed 3007
+chunk water_ambient 1 1
+seed 3008
+position water_creature 20 55 20
+schools
+end
+
+scenario fjord overworld minecraft:cold_ocean 63
+fill -32 -64 -32 47 40 47 minecraft:stone
+fill -32 41 -32 47 62 47 minecraft:water
+start
+player -28 64 -28
+seed 3011
+position water_ambient 20 55 20
+seed 3012
+position water_ambient 20 58 20
+seed 3013
+position water_ambient 5 52 30
+seed 3014
+position water_ambient 30 60 5
+seed 3015
+position water_ambient 12 56 12
+seed 3016
+chunk water_ambient 1 1
+schools
+end
+
+scenario savanna overworld minecraft:savanna_plateau 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -32 63 -32 47 63 47 minecraft:grass_block
+start
+player -28 64 -28
+seed 6001
+position creature 20 64 20
+seed 6002
+position creature 20 64 20
+seed 6003
+position creature 20 64 20
+seed 6004
+position creature 20 64 20
+seed 6005
+position creature 20 64 20
+seed 6006
+position creature 20 64 20
+seed 6007
+position creature 20 64 20
+seed 6008
+position creature 20 64 20
+seed 6009
+position creature 20 64 20
+seed 6010
+position creature 20 64 20
+seed 6011
+position creature 20 64 20
+seed 6012
+position creature 20 64 20
+seed 6013
+position creature 20 64 20
+seed 6014
+position creature 20 64 20
+seed 6015
+position creature 20 64 20
+seed 6016
+position creature 20 64 20
+seed 6017
+position creature 20 64 20
+seed 6018
+position creature 20 64 20
+seed 6019
+position creature 20 64 20
+seed 6020
+position creature 20 64 20
+seed 6021
+position creature 20 64 20
+seed 6022
+position creature 20 64 20
+seed 6023
+position creature 20 64 20
+seed 6024
+position creature 20 64 20
+seed 6025
+position creature 20 64 20
+seed 6026
+position creature 20 64 20
+seed 6027
+position creature 20 64 20
+seed 6028
+position creature 20 64 20
+seed 6029
+position creature 20 64 20
+seed 6030
+position creature 20 64 20
+seed 6031
+position creature 20 64 20
+seed 6032
+position creature 20 64 20
+seed 6033
+position creature 20 64 20
+seed 6034
+position creature 20 64 20
+seed 6035
+position creature 20 64 20
+seed 6036
+position creature 20 64 20
+seed 6037
+position creature 20 64 20
+seed 6038
+position creature 20 64 20
+seed 6039
+position creature 20 64 20
+seed 6040
+position creature 20 64 20
+difficulty 3
+darken 15
+seed 6041
+position monster 20 64 20
+seed 6042
+position monster 20 64 20
+seed 6043
+position monster 20 64 20
+seed 6044
+position monster 20 64 20
+seed 6045
+position monster 20 64 20
+seed 6046
+position monster 20 64 20
+seed 6047
+position monster 20 64 20
+seed 6048
+position monster 20 64 20
+seed 6049
+position monster 20 64 20
+seed 6050
+position monster 20 64 20
+seed 6051
+position monster 20 64 20
+seed 6052
+position monster 20 64 20
+seed 6053
+position monster 20 64 20
+seed 6054
+position monster 20 64 20
+seed 6055
+position monster 20 64 20
+seed 6056
+position monster 20 64 20
+seed 6057
+position monster 20 64 20
+seed 6058
+position monster 20 64 20
+seed 6059
+position monster 20 64 20
+seed 6060
+position monster 20 64 20
+seed 6061
+position monster 20 64 20
+seed 6062
+position monster 20 64 20
+seed 6063
+position monster 20 64 20
+seed 6064
+position monster 20 64 20
+seed 6065
+position monster 20 64 20
+seed 6066
+position monster 20 64 20
+seed 6067
+position monster 20 64 20
+seed 6068
+position monster 20 64 20
+seed 6069
+position monster 20 64 20
+seed 6070
+position monster 20 64 20
+seed 6071
+position monster 20 64 20
+seed 6072
+position monster 20 64 20
+seed 6073
+position monster 20 64 20
+seed 6074
+position monster 20 64 20
+seed 6075
+position monster 20 64 20
+seed 6076
+position monster 20 64 20
+seed 6077
+position monster 20 64 20
+seed 6078
+position monster 20 64 20
+seed 6079
+position monster 20 64 20
+seed 6080
+position monster 20 64 20
+generate -1 -1 0
+generate -1 0 0
+generate -1 1 0
+generate 0 -1 0
+generate 0 0 0
+generate 0 1 0
+generate 1 -1 0
+generate 1 0 0
+generate 1 1 0
+generate -1 -1 1
+generate -1 0 1
+generate -1 1 1
+generate 0 -1 1
+generate 0 0 1
+generate 0 1 1
+generate 1 -1 1
+generate 1 0 1
+generate 1 1 1
+generate -1 -1 2
+generate -1 0 2
+generate -1 1 2
+generate 0 -1 2
+generate 0 0 2
+generate 0 1 2
+generate 1 -1 2
+generate 1 0 2
+generate 1 1 2
+generate -1 -1 3
+generate -1 0 3
+generate -1 1 3
+generate 0 -1 3
+generate 0 0 3
+generate 0 1 3
+generate 1 -1 3
+generate 1 0 3
+generate 1 1 3
+generate -1 -1 4
+generate -1 0 4
+generate -1 1 4
+generate 0 -1 4
+generate 0 0 4
+generate 0 1 4
+generate 1 -1 4
+generate 1 0 4
+generate 1 1 4
+generate -1 -1 5
+generate -1 0 5
+generate -1 1 5
+generate 0 -1 5
+generate 0 0 5
+generate 0 1 5
+generate 1 -1 5
+generate 1 0 5
+generate 1 1 5
+generate -1 -1 6
+generate -1 0 6
+generate -1 1 6
+generate 0 -1 6
+generate 0 0 6
+generate 0 1 6
+generate 1 -1 6
+generate 1 0 6
+generate 1 1 6
+generate -1 -1 7
+generate -1 0 7
+generate -1 1 7
+generate 0 -1 7
+generate 0 0 7
+generate 0 1 7
+generate 1 -1 7
+generate 1 0 7
+generate 1 1 7
+end
+
+scenario snowfield overworld minecraft:snowy_plains 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -32 63 -32 47 63 47 minecraft:grass_block
+start
+player -28 64 -28
+seed 6101
+position creature 20 64 20
+seed 6102
+position creature 20 64 20
+seed 6103
+position creature 20 64 20
+seed 6104
+position creature 20 64 20
+seed 6105
+position creature 20 64 20
+seed 6106
+position creature 20 64 20
+seed 6107
+position creature 20 64 20
+seed 6108
+position creature 20 64 20
+seed 6109
+position creature 20 64 20
+seed 6110
+position creature 20 64 20
+seed 6111
+position creature 20 64 20
+seed 6112
+position creature 20 64 20
+seed 6113
+position creature 20 64 20
+seed 6114
+position creature 20 64 20
+seed 6115
+position creature 20 64 20
+seed 6116
+position creature 20 64 20
+seed 6117
+position creature 20 64 20
+seed 6118
+position creature 20 64 20
+seed 6119
+position creature 20 64 20
+seed 6120
+position creature 20 64 20
+seed 6121
+position creature 20 64 20
+seed 6122
+position creature 20 64 20
+seed 6123
+position creature 20 64 20
+seed 6124
+position creature 20 64 20
+seed 6125
+position creature 20 64 20
+seed 6126
+position creature 20 64 20
+seed 6127
+position creature 20 64 20
+seed 6128
+position creature 20 64 20
+seed 6129
+position creature 20 64 20
+seed 6130
+position creature 20 64 20
+difficulty 3
+darken 15
+seed 6131
+position monster 20 64 20
+seed 6132
+position monster 20 64 20
+seed 6133
+position monster 20 64 20
+seed 6134
+position monster 20 64 20
+seed 6135
+position monster 20 64 20
+seed 6136
+position monster 20 64 20
+seed 6137
+position monster 20 64 20
+seed 6138
+position monster 20 64 20
+seed 6139
+position monster 20 64 20
+seed 6140
+position monster 20 64 20
+seed 6141
+position monster 20 64 20
+seed 6142
+position monster 20 64 20
+seed 6143
+position monster 20 64 20
+seed 6144
+position monster 20 64 20
+seed 6145
+position monster 20 64 20
+seed 6146
+position monster 20 64 20
+seed 6147
+position monster 20 64 20
+seed 6148
+position monster 20 64 20
+seed 6149
+position monster 20 64 20
+seed 6150
+position monster 20 64 20
+seed 6151
+position monster 20 64 20
+seed 6152
+position monster 20 64 20
+seed 6153
+position monster 20 64 20
+seed 6154
+position monster 20 64 20
+seed 6155
+position monster 20 64 20
+seed 6156
+position monster 20 64 20
+seed 6157
+position monster 20 64 20
+seed 6158
+position monster 20 64 20
+seed 6159
+position monster 20 64 20
+seed 6160
+position monster 20 64 20
+seed 6161
+position monster 20 64 20
+seed 6162
+position monster 20 64 20
+seed 6163
+position monster 20 64 20
+seed 6164
+position monster 20 64 20
+seed 6165
+position monster 20 64 20
+seed 6166
+position monster 20 64 20
+seed 6167
+position monster 20 64 20
+seed 6168
+position monster 20 64 20
+seed 6169
+position monster 20 64 20
+seed 6170
+position monster 20 64 20
+generate -1 -1 0
+generate -1 0 0
+generate -1 1 0
+generate 0 -1 0
+generate 0 0 0
+generate 0 1 0
+generate 1 -1 0
+generate 1 0 0
+generate 1 1 0
+generate -1 -1 1
+generate -1 0 1
+generate -1 1 1
+generate 0 -1 1
+generate 0 0 1
+generate 0 1 1
+generate 1 -1 1
+generate 1 0 1
+generate 1 1 1
+generate -1 -1 2
+generate -1 0 2
+generate -1 1 2
+generate 0 -1 2
+generate 0 0 2
+generate 0 1 2
+generate 1 -1 2
+generate 1 0 2
+generate 1 1 2
+generate -1 -1 3
+generate -1 0 3
+generate -1 1 3
+generate 0 -1 3
+generate 0 0 3
+generate 0 1 3
+generate 1 -1 3
+generate 1 0 3
+generate 1 1 3
+generate -1 -1 4
+generate -1 0 4
+generate -1 1 4
+generate 0 -1 4
+generate 0 0 4
+generate 0 1 4
+generate 1 -1 4
+generate 1 0 4
+generate 1 1 4
+generate -1 -1 5
+generate -1 0 5
+generate -1 1 5
+generate 0 -1 5
+generate 0 0 5
+generate 0 1 5
+generate 1 -1 5
+generate 1 0 5
+generate 1 1 5
+generate -1 -1 6
+generate -1 0 6
+generate -1 1 6
+generate 0 -1 6
+generate 0 0 6
+generate 0 1 6
+generate 1 -1 6
+generate 1 0 6
+generate 1 1 6
+generate -1 -1 7
+generate -1 0 7
+generate -1 1 7
+generate 0 -1 7
+generate 0 0 7
+generate 0 1 7
+generate 1 -1 7
+generate 1 0 7
+generate 1 1 7
+end
+
+scenario floes overworld minecraft:deep_frozen_ocean 63
+fill -32 -64 -32 47 40 47 minecraft:stone
+fill -32 41 -32 47 62 47 minecraft:water
+fill -32 63 -32 47 63 47 minecraft:ice
+start
+player -28 64 -28
+seed 6201
+position creature 20 64 20
+seed 6202
+position creature 20 64 20
+seed 6203
+position creature 20 64 20
+seed 6204
+position creature 20 64 20
+seed 6205
+position creature 20 64 20
+seed 6206
+position creature 20 64 20
+seed 6207
+position creature 20 64 20
+seed 6208
+position creature 20 64 20
+seed 6209
+position creature 20 64 20
+seed 6210
+position creature 20 64 20
+seed 6211
+position creature 20 64 20
+seed 6212
+position creature 20 64 20
+seed 6213
+position creature 20 64 20
+seed 6214
+position creature 20 64 20
+seed 6215
+position creature 20 64 20
+seed 6216
+position creature 20 64 20
+seed 6217
+position creature 20 64 20
+seed 6218
+position creature 20 64 20
+seed 6219
+position creature 20 64 20
+seed 6220
+position creature 20 64 20
+end
+
+scenario bamboo overworld minecraft:bamboo_jungle 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -32 63 -32 47 63 47 minecraft:grass_block
+start
+player -28 64 -28
+seed 6301
+position creature 20 64 20
+seed 6302
+position creature 20 64 20
+seed 6303
+position creature 20 64 20
+seed 6304
+position creature 20 64 20
+seed 6305
+position creature 20 64 20
+seed 6306
+position creature 20 64 20
+seed 6307
+position creature 20 64 20
+seed 6308
+position creature 20 64 20
+seed 6309
+position creature 20 64 20
+seed 6310
+position creature 20 64 20
+seed 6311
+position creature 20 64 20
+seed 6312
+position creature 20 64 20
+seed 6313
+position creature 20 64 20
+seed 6314
+position creature 20 64 20
+seed 6315
+position creature 20 64 20
+seed 6316
+position creature 20 64 20
+seed 6317
+position creature 20 64 20
+seed 6318
+position creature 20 64 20
+seed 6319
+position creature 20 64 20
+seed 6320
+position creature 20 64 20
+seed 6321
+position creature 20 64 20
+seed 6322
+position creature 20 64 20
+seed 6323
+position creature 20 64 20
+seed 6324
+position creature 20 64 20
+seed 6325
+position creature 20 64 20
+seed 6326
+position creature 20 64 20
+seed 6327
+position creature 20 64 20
+seed 6328
+position creature 20 64 20
+seed 6329
+position creature 20 64 20
+seed 6330
+position creature 20 64 20
+difficulty 3
+seed 6331
+position monster 20 64 20
+seed 6332
+position monster 20 64 20
+seed 6333
+position monster 20 64 20
+seed 6334
+position monster 20 64 20
+seed 6335
+position monster 20 64 20
+seed 6336
+position monster 20 64 20
+seed 6337
+position monster 20 64 20
+seed 6338
+position monster 20 64 20
+seed 6339
+position monster 20 64 20
+seed 6340
+position monster 20 64 20
+seed 6341
+position monster 20 64 20
+seed 6342
+position monster 20 64 20
+seed 6343
+position monster 20 64 20
+seed 6344
+position monster 20 64 20
+seed 6345
+position monster 20 64 20
+seed 6346
+position monster 20 64 20
+seed 6347
+position monster 20 64 20
+seed 6348
+position monster 20 64 20
+seed 6349
+position monster 20 64 20
+seed 6350
+position monster 20 64 20
+seed 6351
+position monster 20 64 20
+seed 6352
+position monster 20 64 20
+seed 6353
+position monster 20 64 20
+seed 6354
+position monster 20 64 20
+seed 6355
+position monster 20 64 20
+seed 6356
+position monster 20 64 20
+seed 6357
+position monster 20 64 20
+seed 6358
+position monster 20 64 20
+seed 6359
+position monster 20 64 20
+seed 6360
+position monster 20 64 20
+seed 6361
+position monster 20 64 20
+seed 6362
+position monster 20 64 20
+seed 6363
+position monster 20 64 20
+seed 6364
+position monster 20 64 20
+seed 6365
+position monster 20 64 20
+seed 6366
+position monster 20 64 20
+seed 6367
+position monster 20 64 20
+seed 6368
+position monster 20 64 20
+seed 6369
+position monster 20 64 20
+seed 6370
+position monster 20 64 20
+generate -1 -1 0
+generate -1 0 0
+generate -1 1 0
+generate 0 -1 0
+generate 0 0 0
+generate 0 1 0
+generate 1 -1 0
+generate 1 0 0
+generate 1 1 0
+generate -1 -1 1
+generate -1 0 1
+generate -1 1 1
+generate 0 -1 1
+generate 0 0 1
+generate 0 1 1
+generate 1 -1 1
+generate 1 0 1
+generate 1 1 1
+generate -1 -1 2
+generate -1 0 2
+generate -1 1 2
+generate 0 -1 2
+generate 0 0 2
+generate 0 1 2
+generate 1 -1 2
+generate 1 0 2
+generate 1 1 2
+generate -1 -1 3
+generate -1 0 3
+generate -1 1 3
+generate 0 -1 3
+generate 0 0 3
+generate 0 1 3
+generate 1 -1 3
+generate 1 0 3
+generate 1 1 3
+generate -1 -1 4
+generate -1 0 4
+generate -1 1 4
+generate 0 -1 4
+generate 0 0 4
+generate 0 1 4
+generate 1 -1 4
+generate 1 0 4
+generate 1 1 4
+generate -1 -1 5
+generate -1 0 5
+generate -1 1 5
+generate 0 -1 5
+generate 0 0 5
+generate 0 1 5
+generate 1 -1 5
+generate 1 0 5
+generate 1 1 5
+generate -1 -1 6
+generate -1 0 6
+generate -1 1 6
+generate 0 -1 6
+generate 0 0 6
+generate 0 1 6
+generate 1 -1 6
+generate 1 0 6
+generate 1 1 6
+generate -1 -1 7
+generate -1 0 7
+generate -1 1 7
+generate 0 -1 7
+generate 0 0 7
+generate 0 1 7
+generate 1 -1 7
+generate 1 0 7
+generate 1 1 7
+end
+
+scenario peaks overworld minecraft:frozen_peaks 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -32 63 -32 47 63 47 minecraft:snow_block
+start
+player -28 64 -28
+seed 6401
+position creature 20 64 20
+seed 6402
+position creature 20 64 20
+seed 6403
+position creature 20 64 20
+seed 6404
+position creature 20 64 20
+seed 6405
+position creature 20 64 20
+seed 6406
+position creature 20 64 20
+seed 6407
+position creature 20 64 20
+seed 6408
+position creature 20 64 20
+seed 6409
+position creature 20 64 20
+seed 6410
+position creature 20 64 20
+seed 6411
+position creature 20 64 20
+seed 6412
+position creature 20 64 20
+seed 6413
+position creature 20 64 20
+seed 6414
+position creature 20 64 20
+seed 6415
+position creature 20 64 20
+seed 6416
+position creature 20 64 20
+seed 6417
+position creature 20 64 20
+seed 6418
+position creature 20 64 20
+seed 6419
+position creature 20 64 20
+seed 6420
+position creature 20 64 20
+generate -1 -1 0
+generate -1 0 0
+generate -1 1 0
+generate 0 -1 0
+generate 0 0 0
+generate 0 1 0
+generate 1 -1 0
+generate 1 0 0
+generate 1 1 0
+generate -1 -1 1
+generate -1 0 1
+generate -1 1 1
+generate 0 -1 1
+generate 0 0 1
+generate 0 1 1
+generate 1 -1 1
+generate 1 0 1
+generate 1 1 1
+generate -1 -1 2
+generate -1 0 2
+generate -1 1 2
+generate 0 -1 2
+generate 0 0 2
+generate 0 1 2
+generate 1 -1 2
+generate 1 0 2
+generate 1 1 2
+generate -1 -1 3
+generate -1 0 3
+generate -1 1 3
+generate 0 -1 3
+generate 0 0 3
+generate 0 1 3
+generate 1 -1 3
+generate 1 0 3
+generate 1 1 3
+generate -1 -1 4
+generate -1 0 4
+generate -1 1 4
+generate 0 -1 4
+generate 0 0 4
+generate 0 1 4
+generate 1 -1 4
+generate 1 0 4
+generate 1 1 4
+generate -1 -1 5
+generate -1 0 5
+generate -1 1 5
+generate 0 -1 5
+generate 0 0 5
+generate 0 1 5
+generate 1 -1 5
+generate 1 0 5
+generate 1 1 5
+generate -1 -1 6
+generate -1 0 6
+generate -1 1 6
+generate 0 -1 6
+generate 0 0 6
+generate 0 1 6
+generate 1 -1 6
+generate 1 0 6
+generate 1 1 6
+generate -1 -1 7
+generate -1 0 7
+generate -1 1 7
+generate 0 -1 7
+generate 0 0 7
+generate 0 1 7
+generate 1 -1 7
+generate 1 0 7
+generate 1 1 7
+end
+
+scenario mangroves overworld minecraft:mangrove_swamp 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -32 63 -32 47 63 47 minecraft:mud
+start
+player -28 64 -28
+seed 6501
+position creature 20 64 20
+seed 6502
+position creature 20 64 20
+seed 6503
+position creature 20 64 20
+seed 6504
+position creature 20 64 20
+seed 6505
+position creature 20 64 20
+seed 6506
+position creature 20 64 20
+seed 6507
+position creature 20 64 20
+seed 6508
+position creature 20 64 20
+seed 6509
+position creature 20 64 20
+seed 6510
+position creature 20 64 20
+seed 6511
+position creature 20 64 20
+seed 6512
+position creature 20 64 20
+seed 6513
+position creature 20 64 20
+seed 6514
+position creature 20 64 20
+seed 6515
+position creature 20 64 20
+seed 6516
+position creature 20 64 20
+seed 6517
+position creature 20 64 20
+seed 6518
+position creature 20 64 20
+seed 6519
+position creature 20 64 20
+seed 6520
+position creature 20 64 20
+difficulty 3
+darken 15
+seed 6521
+position monster 20 64 20
+seed 6522
+position monster 20 64 20
+seed 6523
+position monster 20 64 20
+seed 6524
+position monster 20 64 20
+seed 6525
+position monster 20 64 20
+seed 6526
+position monster 20 64 20
+seed 6527
+position monster 20 64 20
+seed 6528
+position monster 20 64 20
+seed 6529
+position monster 20 64 20
+seed 6530
+position monster 20 64 20
+seed 6531
+position monster 20 64 20
+seed 6532
+position monster 20 64 20
+seed 6533
+position monster 20 64 20
+seed 6534
+position monster 20 64 20
+seed 6535
+position monster 20 64 20
+seed 6536
+position monster 20 64 20
+seed 6537
+position monster 20 64 20
+seed 6538
+position monster 20 64 20
+seed 6539
+position monster 20 64 20
+seed 6540
+position monster 20 64 20
+seed 6541
+position monster 20 64 20
+seed 6542
+position monster 20 64 20
+seed 6543
+position monster 20 64 20
+seed 6544
+position monster 20 64 20
+seed 6545
+position monster 20 64 20
+seed 6546
+position monster 20 64 20
+seed 6547
+position monster 20 64 20
+seed 6548
+position monster 20 64 20
+seed 6549
+position monster 20 64 20
+seed 6550
+position monster 20 64 20
+seed 6551
+position monster 20 64 20
+seed 6552
+position monster 20 64 20
+seed 6553
+position monster 20 64 20
+seed 6554
+position monster 20 64 20
+seed 6555
+position monster 20 64 20
+seed 6556
+position monster 20 64 20
+seed 6557
+position monster 20 64 20
+seed 6558
+position monster 20 64 20
+seed 6559
+position monster 20 64 20
+seed 6560
+position monster 20 64 20
+generate -1 -1 0
+generate -1 0 0
+generate -1 1 0
+generate 0 -1 0
+generate 0 0 0
+generate 0 1 0
+generate 1 -1 0
+generate 1 0 0
+generate 1 1 0
+generate -1 -1 1
+generate -1 0 1
+generate -1 1 1
+generate 0 -1 1
+generate 0 0 1
+generate 0 1 1
+generate 1 -1 1
+generate 1 0 1
+generate 1 1 1
+generate -1 -1 2
+generate -1 0 2
+generate -1 1 2
+generate 0 -1 2
+generate 0 0 2
+generate 0 1 2
+generate 1 -1 2
+generate 1 0 2
+generate 1 1 2
+generate -1 -1 3
+generate -1 0 3
+generate -1 1 3
+generate 0 -1 3
+generate 0 0 3
+generate 0 1 3
+generate 1 -1 3
+generate 1 0 3
+generate 1 1 3
+generate -1 -1 4
+generate -1 0 4
+generate -1 1 4
+generate 0 -1 4
+generate 0 0 4
+generate 0 1 4
+generate 1 -1 4
+generate 1 0 4
+generate 1 1 4
+generate -1 -1 5
+generate -1 0 5
+generate -1 1 5
+generate 0 -1 5
+generate 0 0 5
+generate 0 1 5
+generate 1 -1 5
+generate 1 0 5
+generate 1 1 5
+generate -1 -1 6
+generate -1 0 6
+generate -1 1 6
+generate 0 -1 6
+generate 0 0 6
+generate 0 1 6
+generate 1 -1 6
+generate 1 0 6
+generate 1 1 6
+generate -1 -1 7
+generate -1 0 7
+generate -1 1 7
+generate 0 -1 7
+generate 0 0 7
+generate 0 1 7
+generate 1 -1 7
+generate 1 0 7
+generate 1 1 7
+end
+
+scenario oasis overworld minecraft:desert 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -32 63 -32 47 63 47 minecraft:sand
+start
+player -28 64 -28
+seed 6601
+position creature 20 64 20
+seed 6602
+position creature 20 64 20
+seed 6603
+position creature 20 64 20
+seed 6604
+position creature 20 64 20
+seed 6605
+position creature 20 64 20
+seed 6606
+position creature 20 64 20
+seed 6607
+position creature 20 64 20
+seed 6608
+position creature 20 64 20
+seed 6609
+position creature 20 64 20
+seed 6610
+position creature 20 64 20
+seed 6611
+position creature 20 64 20
+seed 6612
+position creature 20 64 20
+seed 6613
+position creature 20 64 20
+seed 6614
+position creature 20 64 20
+seed 6615
+position creature 20 64 20
+seed 6616
+position creature 20 64 20
+seed 6617
+position creature 20 64 20
+seed 6618
+position creature 20 64 20
+seed 6619
+position creature 20 64 20
+seed 6620
+position creature 20 64 20
+seed 6621
+position creature 20 64 20
+seed 6622
+position creature 20 64 20
+seed 6623
+position creature 20 64 20
+seed 6624
+position creature 20 64 20
+seed 6625
+position creature 20 64 20
+seed 6626
+position creature 20 64 20
+seed 6627
+position creature 20 64 20
+seed 6628
+position creature 20 64 20
+seed 6629
+position creature 20 64 20
+seed 6630
+position creature 20 64 20
+difficulty 3
+darken 15
+seed 6631
+position monster 20 64 20
+seed 6632
+position monster 20 64 20
+seed 6633
+position monster 20 64 20
+seed 6634
+position monster 20 64 20
+seed 6635
+position monster 20 64 20
+seed 6636
+position monster 20 64 20
+seed 6637
+position monster 20 64 20
+seed 6638
+position monster 20 64 20
+seed 6639
+position monster 20 64 20
+seed 6640
+position monster 20 64 20
+seed 6641
+position monster 20 64 20
+seed 6642
+position monster 20 64 20
+seed 6643
+position monster 20 64 20
+seed 6644
+position monster 20 64 20
+seed 6645
+position monster 20 64 20
+seed 6646
+position monster 20 64 20
+seed 6647
+position monster 20 64 20
+seed 6648
+position monster 20 64 20
+seed 6649
+position monster 20 64 20
+seed 6650
+position monster 20 64 20
+seed 6651
+position monster 20 64 20
+seed 6652
+position monster 20 64 20
+seed 6653
+position monster 20 64 20
+seed 6654
+position monster 20 64 20
+seed 6655
+position monster 20 64 20
+seed 6656
+position monster 20 64 20
+seed 6657
+position monster 20 64 20
+seed 6658
+position monster 20 64 20
+seed 6659
+position monster 20 64 20
+seed 6660
+position monster 20 64 20
+generate -1 -1 0
+generate -1 0 0
+generate -1 1 0
+generate 0 -1 0
+generate 0 0 0
+generate 0 1 0
+generate 1 -1 0
+generate 1 0 0
+generate 1 1 0
+generate -1 -1 1
+generate -1 0 1
+generate -1 1 1
+generate 0 -1 1
+generate 0 0 1
+generate 0 1 1
+generate 1 -1 1
+generate 1 0 1
+generate 1 1 1
+generate -1 -1 2
+generate -1 0 2
+generate -1 1 2
+generate 0 -1 2
+generate 0 0 2
+generate 0 1 2
+generate 1 -1 2
+generate 1 0 2
+generate 1 1 2
+generate -1 -1 3
+generate -1 0 3
+generate -1 1 3
+generate 0 -1 3
+generate 0 0 3
+generate 0 1 3
+generate 1 -1 3
+generate 1 0 3
+generate 1 1 3
+generate -1 -1 4
+generate -1 0 4
+generate -1 1 4
+generate 0 -1 4
+generate 0 0 4
+generate 0 1 4
+generate 1 -1 4
+generate 1 0 4
+generate 1 1 4
+generate -1 -1 5
+generate -1 0 5
+generate -1 1 5
+generate 0 -1 5
+generate 0 0 5
+generate 0 1 5
+generate 1 -1 5
+generate 1 0 5
+generate 1 1 5
+generate -1 -1 6
+generate -1 0 6
+generate -1 1 6
+generate 0 -1 6
+generate 0 0 6
+generate 0 1 6
+generate 1 -1 6
+generate 1 0 6
+generate 1 1 6
+generate -1 -1 7
+generate -1 0 7
+generate -1 1 7
+generate 0 -1 7
+generate 0 0 7
+generate 0 1 7
+generate 1 -1 7
+generate 1 0 7
+generate 1 1 7
+end
+
+scenario mesa overworld minecraft:badlands 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -32 63 -32 47 63 47 minecraft:red_sand
+start
+player -28 64 -28
+seed 6701
+position creature 20 64 20
+seed 6702
+position creature 20 64 20
+seed 6703
+position creature 20 64 20
+seed 6704
+position creature 20 64 20
+seed 6705
+position creature 20 64 20
+seed 6706
+position creature 20 64 20
+seed 6707
+position creature 20 64 20
+seed 6708
+position creature 20 64 20
+seed 6709
+position creature 20 64 20
+seed 6710
+position creature 20 64 20
+seed 6711
+position creature 20 64 20
+seed 6712
+position creature 20 64 20
+seed 6713
+position creature 20 64 20
+seed 6714
+position creature 20 64 20
+seed 6715
+position creature 20 64 20
+seed 6716
+position creature 20 64 20
+seed 6717
+position creature 20 64 20
+seed 6718
+position creature 20 64 20
+seed 6719
+position creature 20 64 20
+seed 6720
+position creature 20 64 20
+generate -1 -1 0
+generate -1 0 0
+generate -1 1 0
+generate 0 -1 0
+generate 0 0 0
+generate 0 1 0
+generate 1 -1 0
+generate 1 0 0
+generate 1 1 0
+generate -1 -1 1
+generate -1 0 1
+generate -1 1 1
+generate 0 -1 1
+generate 0 0 1
+generate 0 1 1
+generate 1 -1 1
+generate 1 0 1
+generate 1 1 1
+generate -1 -1 2
+generate -1 0 2
+generate -1 1 2
+generate 0 -1 2
+generate 0 0 2
+generate 0 1 2
+generate 1 -1 2
+generate 1 0 2
+generate 1 1 2
+generate -1 -1 3
+generate -1 0 3
+generate -1 1 3
+generate 0 -1 3
+generate 0 0 3
+generate 0 1 3
+generate 1 -1 3
+generate 1 0 3
+generate 1 1 3
+generate -1 -1 4
+generate -1 0 4
+generate -1 1 4
+generate 0 -1 4
+generate 0 0 4
+generate 0 1 4
+generate 1 -1 4
+generate 1 0 4
+generate 1 1 4
+generate -1 -1 5
+generate -1 0 5
+generate -1 1 5
+generate 0 -1 5
+generate 0 0 5
+generate 0 1 5
+generate 1 -1 5
+generate 1 0 5
+generate 1 1 5
+generate -1 -1 6
+generate -1 0 6
+generate -1 1 6
+generate 0 -1 6
+generate 0 0 6
+generate 0 1 6
+generate 1 -1 6
+generate 1 0 6
+generate 1 1 6
+generate -1 -1 7
+generate -1 0 7
+generate -1 1 7
+generate 0 -1 7
+generate 0 0 7
+generate 0 1 7
+generate 1 -1 7
+generate 1 0 7
+generate 1 1 7
+end
+
+scenario shore overworld minecraft:beach 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -32 63 -32 47 63 47 minecraft:sand
+start
+player -28 64 -28
+seed 6801
+position creature 20 64 20
+seed 6802
+position creature 20 64 20
+seed 6803
+position creature 20 64 20
+seed 6804
+position creature 20 64 20
+seed 6805
+position creature 20 64 20
+seed 6806
+position creature 20 64 20
+seed 6807
+position creature 20 64 20
+seed 6808
+position creature 20 64 20
+seed 6809
+position creature 20 64 20
+seed 6810
+position creature 20 64 20
+seed 6811
+position creature 20 64 20
+seed 6812
+position creature 20 64 20
+seed 6813
+position creature 20 64 20
+seed 6814
+position creature 20 64 20
+seed 6815
+position creature 20 64 20
+seed 6816
+position creature 20 64 20
+seed 6817
+position creature 20 64 20
+seed 6818
+position creature 20 64 20
+seed 6819
+position creature 20 64 20
+seed 6820
+position creature 20 64 20
+generate -1 -1 0
+generate -1 0 0
+generate -1 1 0
+generate 0 -1 0
+generate 0 0 0
+generate 0 1 0
+generate 1 -1 0
+generate 1 0 0
+generate 1 1 0
+generate -1 -1 1
+generate -1 0 1
+generate -1 1 1
+generate 0 -1 1
+generate 0 0 1
+generate 0 1 1
+generate 1 -1 1
+generate 1 0 1
+generate 1 1 1
+generate -1 -1 2
+generate -1 0 2
+generate -1 1 2
+generate 0 -1 2
+generate 0 0 2
+generate 0 1 2
+generate 1 -1 2
+generate 1 0 2
+generate 1 1 2
+generate -1 -1 3
+generate -1 0 3
+generate -1 1 3
+generate 0 -1 3
+generate 0 0 3
+generate 0 1 3
+generate 1 -1 3
+generate 1 0 3
+generate 1 1 3
+generate -1 -1 4
+generate -1 0 4
+generate -1 1 4
+generate 0 -1 4
+generate 0 0 4
+generate 0 1 4
+generate 1 -1 4
+generate 1 0 4
+generate 1 1 4
+generate -1 -1 5
+generate -1 0 5
+generate -1 1 5
+generate 0 -1 5
+generate 0 0 5
+generate 0 1 5
+generate 1 -1 5
+generate 1 0 5
+generate 1 1 5
+generate -1 -1 6
+generate -1 0 6
+generate -1 1 6
+generate 0 -1 6
+generate 0 0 6
+generate 0 1 6
+generate 1 -1 6
+generate 1 0 6
+generate 1 1 6
+generate -1 -1 7
+generate -1 0 7
+generate -1 1 7
+generate 0 -1 7
+generate 0 0 7
+generate 0 1 7
+generate 1 -1 7
+generate 1 0 7
+generate 1 1 7
+end
+
+scenario tropics overworld minecraft:warm_ocean 63
+fill -32 -64 -32 47 40 47 minecraft:sand
+fill -32 41 -32 47 62 47 minecraft:water
+start
+player -28 64 -28
+seed 6901
+position water_creature 20 55 20
+seed 6902
+position water_creature 20 55 20
+seed 6903
+position water_creature 20 55 20
+seed 6904
+position water_creature 20 55 20
+seed 6905
+position water_creature 20 55 20
+seed 6906
+position water_creature 20 55 20
+seed 6907
+position water_creature 20 55 20
+seed 6908
+position water_creature 20 55 20
+seed 6909
+position water_creature 20 55 20
+seed 6910
+position water_creature 20 55 20
+seed 6911
+position water_creature 20 55 20
+seed 6912
+position water_creature 20 55 20
+seed 6913
+position water_creature 20 55 20
+seed 6914
+position water_creature 20 55 20
+seed 6915
+position water_creature 20 55 20
+seed 6916
+position water_creature 20 55 20
+seed 6917
+position water_creature 20 55 20
+seed 6918
+position water_creature 20 55 20
+seed 6919
+position water_creature 20 55 20
+seed 6920
+position water_creature 20 55 20
+seed 6921
+position water_creature 20 55 20
+seed 6922
+position water_creature 20 55 20
+seed 6923
+position water_creature 20 55 20
+seed 6924
+position water_creature 20 55 20
+seed 6925
+position water_creature 20 55 20
+seed 6926
+position water_creature 20 55 20
+seed 6927
+position water_creature 20 55 20
+seed 6928
+position water_creature 20 55 20
+seed 6929
+position water_creature 20 55 20
+seed 6930
+position water_creature 20 55 20
+seed 6931
+position water_ambient 20 55 20
+seed 6932
+position water_ambient 20 55 20
+seed 6933
+position water_ambient 20 55 20
+seed 6934
+position water_ambient 20 55 20
+seed 6935
+position water_ambient 20 55 20
+seed 6936
+position water_ambient 20 55 20
+seed 6937
+position water_ambient 20 55 20
+seed 6938
+position water_ambient 20 55 20
+seed 6939
+position water_ambient 20 55 20
+seed 6940
+position water_ambient 20 55 20
+end
+
+scenario river overworld minecraft:river 63
+fill -32 -64 -32 47 40 47 minecraft:stone
+fill -32 41 -32 47 62 47 minecraft:water
+start
+player -28 64 -28
+difficulty 3
+darken 15
+seed 7001
+position monster 20 50 20
+seed 7002
+position monster 20 50 20
+seed 7003
+position monster 20 50 20
+seed 7004
+position monster 20 50 20
+seed 7005
+position monster 20 50 20
+seed 7006
+position monster 20 50 20
+seed 7007
+position monster 20 50 20
+seed 7008
+position monster 20 50 20
+seed 7009
+position monster 20 50 20
+seed 7010
+position monster 20 50 20
+seed 7011
+position monster 20 50 20
+seed 7012
+position monster 20 50 20
+seed 7013
+position monster 20 50 20
+seed 7014
+position monster 20 50 20
+seed 7015
+position monster 20 50 20
+seed 7016
+position monster 20 50 20
+seed 7017
+position monster 20 50 20
+seed 7018
+position monster 20 50 20
+seed 7019
+position monster 20 50 20
+seed 7020
+position monster 20 50 20
+seed 7021
+position monster 20 50 20
+seed 7022
+position monster 20 50 20
+seed 7023
+position monster 20 50 20
+seed 7024
+position monster 20 50 20
+seed 7025
+position monster 20 50 20
+seed 7026
+position monster 20 50 20
+seed 7027
+position monster 20 50 20
+seed 7028
+position monster 20 50 20
+seed 7029
+position monster 20 50 20
+seed 7030
+position monster 20 50 20
+seed 7031
+position monster 20 50 20
+seed 7032
+position monster 20 50 20
+seed 7033
+position monster 20 50 20
+seed 7034
+position monster 20 50 20
+seed 7035
+position monster 20 50 20
+seed 7036
+position monster 20 50 20
+seed 7037
+position monster 20 50 20
+seed 7038
+position monster 20 50 20
+seed 7039
+position monster 20 50 20
+seed 7040
+position monster 20 50 20
+seed 7041
+position water_creature 20 58 20
+seed 7042
+position water_creature 20 58 20
+seed 7043
+position water_creature 20 58 20
+seed 7044
+position water_creature 20 58 20
+seed 7045
+position water_creature 20 58 20
+seed 7046
+position water_creature 20 58 20
+seed 7047
+position water_creature 20 58 20
+seed 7048
+position water_creature 20 58 20
+seed 7049
+position water_creature 20 58 20
+seed 7050
+position water_creature 20 58 20
+end
+
+scenario lush overworld minecraft:lush_caves 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -32 63 -32 47 63 47 minecraft:grass_block
+fill 0 19 0 15 19 15 minecraft:clay
+fill 0 20 0 15 26 15 minecraft:water
+start
+player -28 64 -28
+seed 7101
+position axolotls 8 20 8
+seed 7102
+position axolotls 8 20 8
+seed 7103
+position axolotls 8 20 8
+seed 7104
+position axolotls 8 20 8
+seed 7105
+position axolotls 8 20 8
+seed 7106
+position axolotls 8 20 8
+seed 7107
+position axolotls 8 20 8
+seed 7108
+position axolotls 8 20 8
+seed 7109
+position axolotls 8 20 8
+seed 7110
+position axolotls 8 20 8
+seed 7111
+position axolotls 8 20 8
+seed 7112
+position axolotls 8 20 8
+seed 7113
+position axolotls 8 20 8
+seed 7114
+position axolotls 8 20 8
+seed 7115
+position axolotls 8 20 8
+seed 7116
+position axolotls 8 20 8
+seed 7117
+position axolotls 8 20 8
+seed 7118
+position axolotls 8 20 8
+seed 7119
+position axolotls 8 20 8
+seed 7120
+position axolotls 8 20 8
+seed 7121
+position water_ambient 8 22 8
+seed 7122
+position water_ambient 8 22 8
+seed 7123
+position water_ambient 8 22 8
+seed 7124
+position water_ambient 8 22 8
+seed 7125
+position water_ambient 8 22 8
+seed 7126
+position water_ambient 8 22 8
+seed 7127
+position water_ambient 8 22 8
+seed 7128
+position water_ambient 8 22 8
+seed 7129
+position water_ambient 8 22 8
+seed 7130
+position water_ambient 8 22 8
+end
+
+scenario crimson the_nether minecraft:crimson_forest 32
+fill -32 0 -32 47 30 47 minecraft:netherrack
+fill -32 26 -32 7 30 47 minecraft:lava
+fill 8 30 -32 47 30 47 minecraft:crimson_nylium
+start
+player -28 31 -28
+difficulty 2
+seed 7201
+position creature -20 30 20
+seed 7202
+position creature -20 30 20
+seed 7203
+position creature -20 30 20
+seed 7204
+position creature -20 30 20
+seed 7205
+position creature -20 30 20
+seed 7206
+position creature -20 30 20
+seed 7207
+position creature -20 30 20
+seed 7208
+position creature -20 30 20
+seed 7209
+position creature -20 30 20
+seed 7210
+position creature -20 30 20
+seed 7211
+position creature -20 30 20
+seed 7212
+position creature -20 30 20
+seed 7213
+position creature -20 30 20
+seed 7214
+position creature -20 30 20
+seed 7215
+position creature -20 30 20
+seed 7216
+position creature -20 30 20
+seed 7217
+position creature -20 30 20
+seed 7218
+position creature -20 30 20
+seed 7219
+position creature -20 30 20
+seed 7220
+position creature -20 30 20
+seed 7221
+position monster 30 31 20
+seed 7222
+position monster 30 31 20
+seed 7223
+position monster 30 31 20
+seed 7224
+position monster 30 31 20
+seed 7225
+position monster 30 31 20
+seed 7226
+position monster 30 31 20
+seed 7227
+position monster 30 31 20
+seed 7228
+position monster 30 31 20
+seed 7229
+position monster 30 31 20
+seed 7230
+position monster 30 31 20
+seed 7231
+position monster 30 31 20
+seed 7232
+position monster 30 31 20
+seed 7233
+position monster 30 31 20
+seed 7234
+position monster 30 31 20
+seed 7235
+position monster 30 31 20
+seed 7236
+position monster 30 31 20
+seed 7237
+position monster 30 31 20
+seed 7238
+position monster 30 31 20
+seed 7239
+position monster 30 31 20
+seed 7240
+position monster 30 31 20
+seed 7241
+position monster 30 31 20
+seed 7242
+position monster 30 31 20
+seed 7243
+position monster 30 31 20
+seed 7244
+position monster 30 31 20
+seed 7245
+position monster 30 31 20
+seed 7246
+position monster 30 31 20
+seed 7247
+position monster 30 31 20
+seed 7248
+position monster 30 31 20
+seed 7249
+position monster 30 31 20
+seed 7250
+position monster 30 31 20
+seed 7251
+position monster 30 31 20
+seed 7252
+position monster 30 31 20
+seed 7253
+position monster 30 31 20
+seed 7254
+position monster 30 31 20
+seed 7255
+position monster 30 31 20
+seed 7256
+position monster 30 31 20
+seed 7257
+position monster 30 31 20
+seed 7258
+position monster 30 31 20
+seed 7259
+position monster 30 31 20
+seed 7260
+position monster 30 31 20
+generate -1 -1 0
+generate -1 0 0
+generate -1 1 0
+generate 0 -1 0
+generate 0 0 0
+generate 0 1 0
+generate 1 -1 0
+generate 1 0 0
+generate 1 1 0
+generate -1 -1 1
+generate -1 0 1
+generate -1 1 1
+generate 0 -1 1
+generate 0 0 1
+generate 0 1 1
+generate 1 -1 1
+generate 1 0 1
+generate 1 1 1
+generate -1 -1 2
+generate -1 0 2
+generate -1 1 2
+generate 0 -1 2
+generate 0 0 2
+generate 0 1 2
+generate 1 -1 2
+generate 1 0 2
+generate 1 1 2
+generate -1 -1 3
+generate -1 0 3
+generate -1 1 3
+generate 0 -1 3
+generate 0 0 3
+generate 0 1 3
+generate 1 -1 3
+generate 1 0 3
+generate 1 1 3
+generate -1 -1 4
+generate -1 0 4
+generate -1 1 4
+generate 0 -1 4
+generate 0 0 4
+generate 0 1 4
+generate 1 -1 4
+generate 1 0 4
+generate 1 1 4
+generate -1 -1 5
+generate -1 0 5
+generate -1 1 5
+generate 0 -1 5
+generate 0 0 5
+generate 0 1 5
+generate 1 -1 5
+generate 1 0 5
+generate 1 1 5
+generate -1 -1 6
+generate -1 0 6
+generate -1 1 6
+generate 0 -1 6
+generate 0 0 6
+generate 0 1 6
+generate 1 -1 6
+generate 1 0 6
+generate 1 1 6
+generate -1 -1 7
+generate -1 0 7
+generate -1 1 7
+generate 0 -1 7
+generate 0 0 7
+generate 0 1 7
+generate 1 -1 7
+generate 1 0 7
+generate 1 1 7
+end
+
+scenario wastes the_nether minecraft:nether_wastes 32
+fill -32 0 -32 47 30 47 minecraft:netherrack
+fill -32 26 -32 7 30 47 minecraft:lava
+start
+player -28 31 -28
+difficulty 2
+seed 7301
+position creature -20 30 20
+seed 7302
+position creature -20 30 20
+seed 7303
+position creature -20 30 20
+seed 7304
+position creature -20 30 20
+seed 7305
+position creature -20 30 20
+seed 7306
+position creature -20 30 20
+seed 7307
+position creature -20 30 20
+seed 7308
+position creature -20 30 20
+seed 7309
+position creature -20 30 20
+seed 7310
+position creature -20 30 20
+seed 7311
+position monster 30 31 20
+seed 7312
+position monster 30 31 20
+seed 7313
+position monster 30 31 20
+seed 7314
+position monster 30 31 20
+seed 7315
+position monster 30 31 20
+seed 7316
+position monster 30 31 20
+seed 7317
+position monster 30 31 20
+seed 7318
+position monster 30 31 20
+seed 7319
+position monster 30 31 20
+seed 7320
+position monster 30 31 20
+seed 7321
+position monster 30 31 20
+seed 7322
+position monster 30 31 20
+seed 7323
+position monster 30 31 20
+seed 7324
+position monster 30 31 20
+seed 7325
+position monster 30 31 20
+seed 7326
+position monster 30 31 20
+seed 7327
+position monster 30 31 20
+seed 7328
+position monster 30 31 20
+seed 7329
+position monster 30 31 20
+seed 7330
+position monster 30 31 20
+seed 7331
+position monster 30 31 20
+seed 7332
+position monster 30 31 20
+seed 7333
+position monster 30 31 20
+seed 7334
+position monster 30 31 20
+seed 7335
+position monster 30 31 20
+seed 7336
+position monster 30 31 20
+seed 7337
+position monster 30 31 20
+seed 7338
+position monster 30 31 20
+seed 7339
+position monster 30 31 20
+seed 7340
+position monster 30 31 20
+seed 7341
+position monster 30 31 20
+seed 7342
+position monster 30 31 20
+seed 7343
+position monster 30 31 20
+seed 7344
+position monster 30 31 20
+seed 7345
+position monster 30 31 20
+seed 7346
+position monster 30 31 20
+seed 7347
+position monster 30 31 20
+seed 7348
+position monster 30 31 20
+seed 7349
+position monster 30 31 20
+seed 7350
+position monster 30 31 20
+end
+
+scenario valley the_nether minecraft:soul_sand_valley 32
+fill -32 0 -32 47 30 47 minecraft:netherrack
+fill -32 26 -32 7 30 47 minecraft:lava
+fill 8 30 -32 47 30 47 minecraft:soul_soil
+start
+player -28 31 -28
+difficulty 2
+seed 7401
+position monster 30 31 20
+seed 7402
+position monster 30 31 20
+seed 7403
+position monster 30 31 20
+seed 7404
+position monster 30 31 20
+seed 7405
+position monster 30 31 20
+seed 7406
+position monster 30 31 20
+seed 7407
+position monster 30 31 20
+seed 7408
+position monster 30 31 20
+seed 7409
+position monster 30 31 20
+seed 7410
+position monster 30 31 20
+seed 7411
+position monster 30 31 20
+seed 7412
+position monster 30 31 20
+seed 7413
+position monster 30 31 20
+seed 7414
+position monster 30 31 20
+seed 7415
+position monster 30 31 20
+seed 7416
+position monster 30 31 20
+seed 7417
+position monster 30 31 20
+seed 7418
+position monster 30 31 20
+seed 7419
+position monster 30 31 20
+seed 7420
+position monster 30 31 20
+seed 7421
+position monster 30 31 20
+seed 7422
+position monster 30 31 20
+seed 7423
+position monster 30 31 20
+seed 7424
+position monster 30 31 20
+seed 7425
+position monster 30 31 20
+seed 7426
+position monster 30 31 20
+seed 7427
+position monster 30 31 20
+seed 7428
+position monster 30 31 20
+seed 7429
+position monster 30 31 20
+seed 7430
+position monster 30 31 20
+end
+
+scenario taiga overworld minecraft:snowy_taiga 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -32 63 -32 47 63 47 minecraft:grass_block
+fill 0 63 0 47 63 47 minecraft:podzol
+start
+player -28 64 -28
+seed 7501
+position creature 20 64 20
+seed 7502
+position creature 20 64 20
+seed 7503
+position creature 20 64 20
+seed 7504
+position creature 20 64 20
+seed 7505
+position creature 20 64 20
+seed 7506
+position creature 20 64 20
+seed 7507
+position creature 20 64 20
+seed 7508
+position creature 20 64 20
+seed 7509
+position creature 20 64 20
+seed 7510
+position creature 20 64 20
+seed 7511
+position creature 20 64 20
+seed 7512
+position creature 20 64 20
+seed 7513
+position creature 20 64 20
+seed 7514
+position creature 20 64 20
+seed 7515
+position creature 20 64 20
+seed 7516
+position creature 20 64 20
+seed 7517
+position creature 20 64 20
+seed 7518
+position creature 20 64 20
+seed 7519
+position creature 20 64 20
+seed 7520
+position creature 20 64 20
+seed 7521
+position creature 20 64 20
+seed 7522
+position creature 20 64 20
+seed 7523
+position creature 20 64 20
+seed 7524
+position creature 20 64 20
+seed 7525
+position creature 20 64 20
+seed 7526
+position creature 20 64 20
+seed 7527
+position creature 20 64 20
+seed 7528
+position creature 20 64 20
+seed 7529
+position creature 20 64 20
+seed 7530
+position creature 20 64 20
+seed 7531
+position creature 20 64 20
+seed 7532
+position creature 20 64 20
+seed 7533
+position creature 20 64 20
+seed 7534
+position creature 20 64 20
+seed 7535
+position creature 20 64 20
+seed 7536
+position creature 20 64 20
+seed 7537
+position creature 20 64 20
+seed 7538
+position creature 20 64 20
+seed 7539
+position creature 20 64 20
+seed 7540
+position creature 20 64 20
+generate -1 -1 0
+generate -1 0 0
+generate -1 1 0
+generate 0 -1 0
+generate 0 0 0
+generate 0 1 0
+generate 1 -1 0
+generate 1 0 0
+generate 1 1 0
+generate -1 -1 1
+generate -1 0 1
+generate -1 1 1
+generate 0 -1 1
+generate 0 0 1
+generate 0 1 1
+generate 1 -1 1
+generate 1 0 1
+generate 1 1 1
+generate -1 -1 2
+generate -1 0 2
+generate -1 1 2
+generate 0 -1 2
+generate 0 0 2
+generate 0 1 2
+generate 1 -1 2
+generate 1 0 2
+generate 1 1 2
+generate -1 -1 3
+generate -1 0 3
+generate -1 1 3
+generate 0 -1 3
+generate 0 0 3
+generate 0 1 3
+generate 1 -1 3
+generate 1 0 3
+generate 1 1 3
+generate -1 -1 4
+generate -1 0 4
+generate -1 1 4
+generate 0 -1 4
+generate 0 0 4
+generate 0 1 4
+generate 1 -1 4
+generate 1 0 4
+generate 1 1 4
+generate -1 -1 5
+generate -1 0 5
+generate -1 1 5
+generate 0 -1 5
+generate 0 0 5
+generate 0 1 5
+generate 1 -1 5
+generate 1 0 5
+generate 1 1 5
+generate -1 -1 6
+generate -1 0 6
+generate -1 1 6
+generate 0 -1 6
+generate 0 0 6
+generate 0 1 6
+generate 1 -1 6
+generate 1 0 6
+generate 1 1 6
+generate -1 -1 7
+generate -1 0 7
+generate -1 1 7
+generate 0 -1 7
+generate 0 0 7
+generate 0 1 7
+generate 1 -1 7
+generate 1 0 7
+generate 1 1 7
+end
+
+scenario outer_end the_end minecraft:the_end 63
+fill -32 0 -32 47 62 47 minecraft:end_stone
+start
+player -28 64 -28
+difficulty 2
+seed 7601
+position monster 20 63 20
+seed 7602
+position monster 20 63 20
+seed 7603
+position monster 20 63 20
+seed 7604
+position monster 20 63 20
+seed 7605
+position monster 20 63 20
+seed 7606
+position monster 20 63 20
+seed 7607
+position monster 20 63 20
+seed 7608
+position monster 20 63 20
+seed 7609
+position monster 20 63 20
+seed 7610
+position monster 20 63 20
+seed 7611
+position monster 20 63 20
+seed 7612
+position monster 20 63 20
+seed 7613
+position monster 20 63 20
+seed 7614
+position monster 20 63 20
+seed 7615
+position monster 20 63 20
+seed 7616
+position monster 20 63 20
+seed 7617
+position monster 20 63 20
+seed 7618
+position monster 20 63 20
+seed 7619
+position monster 20 63 20
+seed 7620
+position monster 20 63 20
+end
+
+scenario pastures overworld minecraft:plains 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -32 63 -32 47 63 47 minecraft:grass_block
+start
+player -28 64 -28
+seed 7701
+position creature 20 64 20
+seed 7702
+position creature 20 64 20
+seed 7703
+position creature 20 64 20
+seed 7704
+position creature 20 64 20
+seed 7705
+position creature 20 64 20
+seed 7706
+position creature 20 64 20
+seed 7707
+position creature 20 64 20
+seed 7708
+position creature 20 64 20
+seed 7709
+position creature 20 64 20
+seed 7710
+position creature 20 64 20
+seed 7711
+position creature 20 64 20
+seed 7712
+position creature 20 64 20
+seed 7713
+position creature 20 64 20
+seed 7714
+position creature 20 64 20
+seed 7715
+position creature 20 64 20
+seed 7716
+position creature 20 64 20
+seed 7717
+position creature 20 64 20
+seed 7718
+position creature 20 64 20
+seed 7719
+position creature 20 64 20
+seed 7720
+position creature 20 64 20
+seed 7721
+position creature 20 64 20
+seed 7722
+position creature 20 64 20
+seed 7723
+position creature 20 64 20
+seed 7724
+position creature 20 64 20
+seed 7725
+position creature 20 64 20
+seed 7726
+position creature 20 64 20
+seed 7727
+position creature 20 64 20
+seed 7728
+position creature 20 64 20
+seed 7729
+position creature 20 64 20
+seed 7730
+position creature 20 64 20
+seed 7731
+position creature 20 64 20
+seed 7732
+position creature 20 64 20
+seed 7733
+position creature 20 64 20
+seed 7734
+position creature 20 64 20
+seed 7735
+position creature 20 64 20
+seed 7736
+position creature 20 64 20
+seed 7737
+position creature 20 64 20
+seed 7738
+position creature 20 64 20
+seed 7739
+position creature 20 64 20
+seed 7740
+position creature 20 64 20
+generate -1 -1 0
+generate -1 0 0
+generate -1 1 0
+generate 0 -1 0
+generate 0 0 0
+generate 0 1 0
+generate 1 -1 0
+generate 1 0 0
+generate 1 1 0
+generate -1 -1 1
+generate -1 0 1
+generate -1 1 1
+generate 0 -1 1
+generate 0 0 1
+generate 0 1 1
+generate 1 -1 1
+generate 1 0 1
+generate 1 1 1
+generate -1 -1 2
+generate -1 0 2
+generate -1 1 2
+generate 0 -1 2
+generate 0 0 2
+generate 0 1 2
+generate 1 -1 2
+generate 1 0 2
+generate 1 1 2
+generate -1 -1 3
+generate -1 0 3
+generate -1 1 3
+generate 0 -1 3
+generate 0 0 3
+generate 0 1 3
+generate 1 -1 3
+generate 1 0 3
+generate 1 1 3
+generate -1 -1 4
+generate -1 0 4
+generate -1 1 4
+generate 0 -1 4
+generate 0 0 4
+generate 0 1 4
+generate 1 -1 4
+generate 1 0 4
+generate 1 1 4
+generate -1 -1 5
+generate -1 0 5
+generate -1 1 5
+generate 0 -1 5
+generate 0 0 5
+generate 0 1 5
+generate 1 -1 5
+generate 1 0 5
+generate 1 1 5
+generate -1 -1 6
+generate -1 0 6
+generate -1 1 6
+generate 0 -1 6
+generate 0 0 6
+generate 0 1 6
+generate 1 -1 6
+generate 1 0 6
+generate 1 1 6
+generate -1 -1 7
+generate -1 0 7
+generate -1 1 7
+generate 0 -1 7
+generate 0 0 7
+generate 0 1 7
+generate 1 -1 7
+generate 1 0 7
+generate 1 1 7
+end
+
+scenario meadow overworld minecraft:meadow 63
+fill -32 -64 -32 47 62 47 minecraft:stone
+fill -32 63 -32 47 63 47 minecraft:grass_block
+start
+player -28 64 -28
+seed 7801
+position creature 20 64 20
+seed 7802
+position creature 20 64 20
+seed 7803
+position creature 20 64 20
+seed 7804
+position creature 20 64 20
+seed 7805
+position creature 20 64 20
+seed 7806
+position creature 20 64 20
+seed 7807
+position creature 20 64 20
+seed 7808
+position creature 20 64 20
+seed 7809
+position creature 20 64 20
+seed 7810
+position creature 20 64 20
+seed 7811
+position creature 20 64 20
+seed 7812
+position creature 20 64 20
+seed 7813
+position creature 20 64 20
+seed 7814
+position creature 20 64 20
+seed 7815
+position creature 20 64 20
+seed 7816
+position creature 20 64 20
+seed 7817
+position creature 20 64 20
+seed 7818
+position creature 20 64 20
+seed 7819
+position creature 20 64 20
+seed 7820
+position creature 20 64 20
+generate -1 -1 0
+generate -1 0 0
+generate -1 1 0
+generate 0 -1 0
+generate 0 0 0
+generate 0 1 0
+generate 1 -1 0
+generate 1 0 0
+generate 1 1 0
+generate -1 -1 1
+generate -1 0 1
+generate -1 1 1
+generate 0 -1 1
+generate 0 0 1
+generate 0 1 1
+generate 1 -1 1
+generate 1 0 1
+generate 1 1 1
+generate -1 -1 2
+generate -1 0 2
+generate -1 1 2
+generate 0 -1 2
+generate 0 0 2
+generate 0 1 2
+generate 1 -1 2
+generate 1 0 2
+generate 1 1 2
+generate -1 -1 3
+generate -1 0 3
+generate -1 1 3
+generate 0 -1 3
+generate 0 0 3
+generate 0 1 3
+generate 1 -1 3
+generate 1 0 3
+generate 1 1 3
+generate -1 -1 4
+generate -1 0 4
+generate -1 1 4
+generate 0 -1 4
+generate 0 0 4
+generate 0 1 4
+generate 1 -1 4
+generate 1 0 4
+generate 1 1 4
+generate -1 -1 5
+generate -1 0 5
+generate -1 1 5
+generate 0 -1 5
+generate 0 0 5
+generate 0 1 5
+generate 1 -1 5
+generate 1 0 5
+generate 1 1 5
+generate -1 -1 6
+generate -1 0 6
+generate -1 1 6
+generate 0 -1 6
+generate 0 0 6
+generate 0 1 6
+generate 1 -1 6
+generate 1 0 6
+generate 1 1 6
+generate -1 -1 7
+generate -1 0 7
+generate -1 1 7
+generate 0 -1 7
+generate 0 0 7
+generate 0 1 7
+generate 1 -1 7
+generate 1 0 7
+generate 1 1 7
+end
+
+scenario lava_sea the_nether minecraft:crimson_forest 32
+fill -32 0 -32 47 25 47 minecraft:netherrack
+fill -32 26 -32 47 30 47 minecraft:lava
+fill -32 100 -32 47 127 47 minecraft:netherrack
+start
+generate -1 -1 0
+generate -1 0 0
+generate -1 1 0
+generate 0 -1 0
+generate 0 0 0
+generate 0 1 0
+generate 1 -1 0
+generate 1 0 0
+generate 1 1 0
+generate -1 -1 1
+generate -1 0 1
+generate -1 1 1
+generate 0 -1 1
+generate 0 0 1
+generate 0 1 1
+generate 1 -1 1
+generate 1 0 1
+generate 1 1 1
+generate -1 -1 2
+generate -1 0 2
+generate -1 1 2
+generate 0 -1 2
+generate 0 0 2
+generate 0 1 2
+generate 1 -1 2
+generate 1 0 2
+generate 1 1 2
+generate -1 -1 3
+generate -1 0 3
+generate -1 1 3
+generate 0 -1 3
+generate 0 0 3
+generate 0 1 3
+generate 1 -1 3
+generate 1 0 3
+generate 1 1 3
+generate -1 -1 4
+generate -1 0 4
+generate -1 1 4
+generate 0 -1 4
+generate 0 0 4
+generate 0 1 4
+generate 1 -1 4
+generate 1 0 4
+generate 1 1 4
+generate -1 -1 5
+generate -1 0 5
+generate -1 1 5
+generate 0 -1 5
+generate 0 0 5
+generate 0 1 5
+generate 1 -1 5
+generate 1 0 5
+generate 1 1 5
+generate -1 -1 6
+generate -1 0 6
+generate -1 1 6
+generate 0 -1 6
+generate 0 0 6
+generate 0 1 6
+generate 1 -1 6
+generate 1 0 6
+generate 1 1 6
+generate -1 -1 7
+generate -1 0 7
+generate -1 1 7
+generate 0 -1 7
+generate 0 0 7
+generate 0 1 7
+generate 1 -1 7
+generate 1 0 7
+generate 1 1 7
+generate -1 -1 8
+generate -1 0 8
+generate -1 1 8
+generate 0 -1 8
+generate 0 0 8
+generate 0 1 8
+generate 1 -1 8
+generate 1 0 8
+generate 1 1 8
+generate -1 -1 9
+generate -1 0 9
+generate -1 1 9
+generate 0 -1 9
+generate 0 0 9
+generate 0 1 9
+generate 1 -1 9
+generate 1 0 9
+generate 1 1 9
+generate -1 -1 10
+generate -1 0 10
+generate -1 1 10
+generate 0 -1 10
+generate 0 0 10
+generate 0 1 10
+generate 1 -1 10
+generate 1 0 10
+generate 1 1 10
+generate -1 -1 11
+generate -1 0 11
+generate -1 1 11
+generate 0 -1 11
+generate 0 0 11
+generate 0 1 11
+generate 1 -1 11
+generate 1 0 11
+generate 1 1 11
+generate -1 -1 12
+generate -1 0 12
+generate -1 1 12
+generate 0 -1 12
+generate 0 0 12
+generate 0 1 12
+generate 1 -1 12
+generate 1 0 12
+generate 1 1 12
+generate -1 -1 13
+generate -1 0 13
+generate -1 1 13
+generate 0 -1 13
+generate 0 0 13
+generate 0 1 13
+generate 1 -1 13
+generate 1 0 13
+generate 1 1 13
+generate -1 -1 14
+generate -1 0 14
+generate -1 1 14
+generate 0 -1 14
+generate 0 0 14
+generate 0 1 14
+generate 1 -1 14
+generate 1 0 14
+generate 1 1 14
+generate -1 -1 15
+generate -1 0 15
+generate -1 1 15
+generate 0 -1 15
+generate 0 0 15
+generate 0 1 15
+generate 1 -1 15
+generate 1 0 15
+generate 1 1 15
+generate -1 -1 16
+generate -1 0 16
+generate -1 1 16
+generate 0 -1 16
+generate 0 0 16
+generate 0 1 16
+generate 1 -1 16
+generate 1 0 16
+generate 1 1 16
+generate -1 -1 17
+generate -1 0 17
+generate -1 1 17
+generate 0 -1 17
+generate 0 0 17
+generate 0 1 17
+generate 1 -1 17
+generate 1 0 17
+generate 1 1 17
+generate -1 -1 18
+generate -1 0 18
+generate -1 1 18
+generate 0 -1 18
+generate 0 0 18
+generate 0 1 18
+generate 1 -1 18
+generate 1 0 18
+generate 1 1 18
+generate -1 -1 19
+generate -1 0 19
+generate -1 1 19
+generate 0 -1 19
+generate 0 0 19
+generate 0 1 19
+generate 1 -1 19
+generate 1 0 19
+generate 1 1 19
+generate -1 -1 20
+generate -1 0 20
+generate -1 1 20
+generate 0 -1 20
+generate 0 0 20
+generate 0 1 20
+generate 1 -1 20
+generate 1 0 20
+generate 1 1 20
+generate -1 -1 21
+generate -1 0 21
+generate -1 1 21
+generate 0 -1 21
+generate 0 0 21
+generate 0 1 21
+generate 1 -1 21
+generate 1 0 21
+generate 1 1 21
+generate -1 -1 22
+generate -1 0 22
+generate -1 1 22
+generate 0 -1 22
+generate 0 0 22
+generate 0 1 22
+generate 1 -1 22
+generate 1 0 22
+generate 1 1 22
+generate -1 -1 23
+generate -1 0 23
+generate -1 1 23
+generate 0 -1 23
+generate 0 0 23
+generate 0 1 23
+generate 1 -1 23
+generate 1 0 23
+generate 1 1 23
+generate -1 -1 24
+generate -1 0 24
+generate -1 1 24
+generate 0 -1 24
+generate 0 0 24
+generate 0 1 24
+generate 1 -1 24
+generate 1 0 24
+generate 1 1 24
+generate -1 -1 25
+generate -1 0 25
+generate -1 1 25
+generate 0 -1 25
+generate 0 0 25
+generate 0 1 25
+generate 1 -1 25
+generate 1 0 25
+generate 1 1 25
+generate -1 -1 26
+generate -1 0 26
+generate -1 1 26
+generate 0 -1 26
+generate 0 0 26
+generate 0 1 26
+generate 1 -1 26
+generate 1 0 26
+generate 1 1 26
+generate -1 -1 27
+generate -1 0 27
+generate -1 1 27
+generate 0 -1 27
+generate 0 0 27
+generate 0 1 27
+generate 1 -1 27
+generate 1 0 27
+generate 1 1 27
+generate -1 -1 28
+generate -1 0 28
+generate -1 1 28
+generate 0 -1 28
+generate 0 0 28
+generate 0 1 28
+generate 1 -1 28
+generate 1 0 28
+generate 1 1 28
+generate -1 -1 29
+generate -1 0 29
+generate -1 1 29
+generate 0 -1 29
+generate 0 0 29
+generate 0 1 29
+generate 1 -1 29
+generate 1 0 29
+generate 1 1 29
+generate -1 -1 30
+generate -1 0 30
+generate -1 1 30
+generate 0 -1 30
+generate 0 0 30
+generate 0 1 30
+generate 1 -1 30
+generate 1 0 30
+generate 1 1 30
+generate -1 -1 31
+generate -1 0 31
+generate -1 1 31
+generate 0 -1 31
+generate 0 0 31
+generate 0 1 31
+generate 1 -1 31
+generate 1 0 31
+generate 1 1 31
+generate -1 -1 32
+generate -1 0 32
+generate -1 1 32
+generate 0 -1 32
+generate 0 0 32
+generate 0 1 32
+generate 1 -1 32
+generate 1 0 32
+generate 1 1 32
+generate -1 -1 33
+generate -1 0 33
+generate -1 1 33
+generate 0 -1 33
+generate 0 0 33
+generate 0 1 33
+generate 1 -1 33
+generate 1 0 33
+generate 1 1 33
+generate -1 -1 34
+generate -1 0 34
+generate -1 1 34
+generate 0 -1 34
+generate 0 0 34
+generate 0 1 34
+generate 1 -1 34
+generate 1 0 34
+generate 1 1 34
+generate -1 -1 35
+generate -1 0 35
+generate -1 1 35
+generate 0 -1 35
+generate 0 0 35
+generate 0 1 35
+generate 1 -1 35
+generate 1 0 35
+generate 1 1 35
+generate -1 -1 36
+generate -1 0 36
+generate -1 1 36
+generate 0 -1 36
+generate 0 0 36
+generate 0 1 36
+generate 1 -1 36
+generate 1 0 36
+generate 1 1 36
+generate -1 -1 37
+generate -1 0 37
+generate -1 1 37
+generate 0 -1 37
+generate 0 0 37
+generate 0 1 37
+generate 1 -1 37
+generate 1 0 37
+generate 1 1 37
+generate -1 -1 38
+generate -1 0 38
+generate -1 1 38
+generate 0 -1 38
+generate 0 0 38
+generate 0 1 38
+generate 1 -1 38
+generate 1 0 38
+generate 1 1 38
+generate -1 -1 39
+generate -1 0 39
+generate -1 1 39
+generate 0 -1 39
+generate 0 0 39
+generate 0 1 39
+generate 1 -1 39
+generate 1 0 39
+generate 1 1 39
+end

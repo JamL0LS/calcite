@@ -1,0 +1,51 @@
+# Data packs as vanilla's PackRepository sees them (ServerPacksSource, FolderRepositorySource, FeatureFlags).
+
+# Every feature flag, in the order FeatureFlags registers them.
+feature-flags = [
+    "minecraft:vanilla",
+    "minecraft:trade_rebalance",
+    "minecraft:redstone_experiments",
+    "minecraft:minecart_improvements",
+]
+
+# The features a world has when level.dat names none (FeatureFlags.DEFAULT_FLAGS), which the vanilla pack also asks for.
+default-features = ["minecraft:vanilla"]
+
+# The features the headless game test server leaves out of its world (GameTestServer.ENABLED_FEATURES is every flag but these).
+game-test-excluded-features = ["minecraft:redstone_experiments", "minecraft:minecart_improvements"]
+
+# The packs a world enables when level.dat lists none (DataPackConfig.DEFAULT).
+default-enabled = ["vanilla"]
+
+# The data pack format this version supports; a pack's min_format and max_format are compared with it.
+format = [121, 0]
+
+# Formats up to this one may still declare pack_format and supported_formats (PackFormat.lastPreMinorVersion for data).
+last-pre-minor-format = 81
+
+# The built-in pack every world starts with.
+vanilla-id = "vanilla"
+
+# The folder in the world that holds its packs, and the prefix of their ids.
+folder = "datapacks"
+folder-prefix = "file/"
+
+# A data pack's metadata file and the folder holding its data.
+metadata-file = "pack.mcmeta"
+data-folder = "data"
+
+# Function files inside a namespace, and the registry whose tags list functions.
+function-folder = "function"
+function-suffix = ".mcfunction"
+function-registry = "minecraft:function"
+
+# The folder inside a namespace that holds every registry's tags, one subfolder per registry.
+tag-folder = "tags"
+tag-suffix = ".json"
+
+# The tags vanilla runs when functions load and on every tick.
+load-tag = "minecraft:load"
+tick-tag = "minecraft:tick"
+
+# The suffix of every JSON data file a registry loads from a pack (FileToIdConverter.json).
+json-suffix = ".json"

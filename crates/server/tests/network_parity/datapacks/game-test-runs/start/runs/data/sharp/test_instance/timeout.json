@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:block_based",
+  "environment": "minecraft:default",
+  "structure": "sharp:timeout",
+  "max_ticks": 3,
+  "required": false
+}

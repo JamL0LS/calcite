@@ -1,0 +1,10 @@
+{
+  "features": {
+    "enabled": ["minecraft:redstone_experiments"]
+  },
+  "pack": {
+    "description": "Needs an experiment",
+    "min_format": 121,
+    "max_format": 121
+  }
+}

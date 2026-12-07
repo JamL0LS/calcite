@@ -1,0 +1,1 @@
+say trailing pack works

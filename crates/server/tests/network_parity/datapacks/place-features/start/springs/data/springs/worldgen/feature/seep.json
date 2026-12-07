@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:spring_feature",
+  "state": { "id": "minecraft:flowing_lava", "properties": { "falling": "false", "level": "3" } },
+  "rock_count": 1,
+  "hole_count": 4,
+  "valid_blocks": "minecraft:stone"
+}

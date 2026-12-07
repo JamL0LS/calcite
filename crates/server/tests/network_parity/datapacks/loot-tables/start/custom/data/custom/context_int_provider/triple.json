@@ -1,0 +1,4 @@
+{
+  "type": "minecraft:mul",
+  "inputs": [ 3, { "type": "minecraft:uniform", "min": 1, "max": 2 } ]
+}

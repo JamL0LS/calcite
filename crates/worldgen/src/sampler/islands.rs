@@ -1,0 +1,33 @@
+use crate::mth::{clamp, max, sqrt};
+use crate::noise::SimplexNoise;
+
+const ISLAND_THRESHOLD: f32 = -0.9;
+
+pub fn island_density(noise: &SimplexNoise, x: i32, z: i32) -> f32 {
+    (height(noise, x / 8, z / 8) - 8.0) / 128.0
+}
+
+fn height(noise: &SimplexNoise, section_x: i32, section_z: i32) -> f32 {
+    let chunk_x = section_x / 2;
+    let chunk_z = section_z / 2;
+    let sub_x = section_x % 2;
+    let sub_z = section_z % 2;
+    let mut offset = -100.0f32;
+    for xo in -12..=12 {
+        for zo in -12..=12 {
+            let total_x = i64::from(chunk_x.wrapping_add(xo));
+            let total_z = i64::from(chunk_z.wrapping_add(zo));
+            if total_x * total_x + total_z * total_z > 4096
+                && noise.get_2d(total_x as f64, total_z as f64) < ISLAND_THRESHOLD
+            {
+                let size = ((total_x as f32).abs() * 3439.0 + (total_z as f32).abs() * 147.0) % 13.0
+                    + 9.0;
+                let dx = (sub_x - xo * 2) as f32;
+                let dz = (sub_z - zo * 2) as f32;
+                let candidate = clamp(100.0 - sqrt(dx * dx + dz * dz) * size, -100.0, 80.0);
+                offset = max(offset, candidate);
+            }
+        }
+    }
+    offset
+}

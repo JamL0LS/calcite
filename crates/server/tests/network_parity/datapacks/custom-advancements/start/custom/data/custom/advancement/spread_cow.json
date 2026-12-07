@@ -1,0 +1,33 @@
+{
+  "parent": "custom:cow_blessed",
+  "criteria": {
+    "spread": {
+      "trigger": "minecraft:kill_mob_near_sculk_catalyst",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "entity_type": "minecraft:cow"
+          }
+        },
+        "killing_blow": {
+          "source_entity": {
+            "entity_type": "minecraft:player"
+          },
+          "tags": [
+            {
+              "id": "#minecraft:bypasses_armor",
+              "expected": false
+            }
+          ]
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": "minecraft:sculk_catalyst",
+    "title": "Cow spread",
+    "description": "Kills a mob near a catalyst"
+  }
+}

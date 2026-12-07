@@ -1,0 +1,8 @@
+{
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "sends_telemetry_event": "yes"
+}

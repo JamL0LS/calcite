@@ -1,0 +1,16 @@
+{
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:tick"
+    },
+    "b": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "requirements": [
+    [
+      "a",
+      "c"
+    ]
+  ]
+}

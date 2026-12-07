@@ -1,0 +1,6 @@
+{"description": "Sparing", "supported_items": "minecraft:flint_and_steel", "weight": 1, "max_level": 1, "min_cost": {"base": 1, "per_level_above_first": 0}, "max_cost": {"base": 50, "per_level_above_first": 0}, "anvil_cost": 1, "slots": ["mainhand"],
+ "effects": {
+  "minecraft:item_damage": [{"effect": {"type": "minecraft:set", "value": 0}, "requirements": {"type": "minecraft:all_of", "terms": [{"type": "minecraft:match_tool", "predicate": {"items": "minecraft:flint_and_steel"}}]}}],
+  "minecraft:damage_immunity": [{"effect": {}, "requirements": {"type": "minecraft:all_of", "terms": [{"type": "minecraft:damage_source_properties", "predicate": {"tags": [{"id": "#minecraft:is_fire", "expected": true}]}}]}}]
+ }
+}

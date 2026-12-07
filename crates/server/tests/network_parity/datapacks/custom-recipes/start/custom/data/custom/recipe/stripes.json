@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smithing_trim",
+  "template": "minecraft:paper",
+  "base": "minecraft:iron_chestplate",
+  "addition": "minecraft:gold_ingot",
+  "pattern": {
+    "asset_id": "custom:stripes",
+    "description": {
+      "text": "Stripes",
+      "color": "gold"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "custom:root",
+  "display": {
+    "icon": "minecraft:stone",
+    "title": {
+      "nope": 1
+    },
+    "description": "d"
+  }
+}

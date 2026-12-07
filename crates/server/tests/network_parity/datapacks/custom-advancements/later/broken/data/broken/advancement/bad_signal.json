@@ -1,0 +1,12 @@
+{
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:target_hit",
+      "conditions": {
+        "signal_strength": {
+          "min": "x"
+        }
+      }
+    }
+  }
+}

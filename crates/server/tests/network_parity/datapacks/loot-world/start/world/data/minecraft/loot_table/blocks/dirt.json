@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "minecraft:dirt"}]},
+    {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "minecraft:diamond"}], "condition": {"type": "minecraft:entity_scores", "entity": "this", "scores": {"points": {"min": 5}}}}
+  ]
+}

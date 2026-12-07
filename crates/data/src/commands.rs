@@ -1,0 +1,43 @@
+use crate::generated::{COMMAND_TREE_FEATURES, COMMAND_TREES};
+
+pub use crate::generated::COMMAND_NODES;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum CommandNodeKind {
+    Root,
+    Literal,
+    Argument,
+}
+
+#[derive(Debug)]
+pub struct CommandNodeData {
+    pub kind: CommandNodeKind,
+    pub name: &'static str,
+    pub parser: &'static str,
+    pub properties: &'static [(&'static str, &'static str)],
+    pub children: &'static [usize],
+    pub redirect: Option<usize>,
+    pub level: u8,
+    pub executable: bool,
+    pub fork: bool,
+    pub modifier: bool,
+    pub suggests: bool,
+}
+
+impl CommandNodeData {
+    pub fn property(&self, key: &str) -> Option<&'static str> {
+        self.properties
+            .iter()
+            .find(|(name, _)| *name == key)
+            .map(|(_, value)| *value)
+    }
+}
+
+pub fn command_tree(permission_level: u8, features: &[&str]) -> &'static [u8] {
+    let mask = COMMAND_TREE_FEATURES
+        .iter()
+        .enumerate()
+        .filter(|(_, feature)| features.contains(feature))
+        .fold(0, |mask, (bit, _)| mask | 1 << bit);
+    COMMAND_TREES[mask][usize::from(permission_level)]
+}

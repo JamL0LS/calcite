@@ -1,0 +1,3 @@
+{
+  "pools": [ { "rolls": 1, "entries": [ { "type": "minecraft:item", "name": "minecraft:map", "modifier": [ { "type": "minecraft:exploration_map", "destination": "minecraft:buried_treasure", "zoom": 1, "skip_existing_chunks": false } ] } ] } ]
+}

@@ -1,0 +1,1 @@
+effect give Operator minecraft:breath_of_the_nautilus infinite

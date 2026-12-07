@@ -1,0 +1,21 @@
+{
+  "criteria": {
+    "raised": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:shield",
+          "count": {
+            "max": 1
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": "minecraft:shield",
+    "title": "Shielded",
+    "description": "Holds a shield up",
+    "background": "minecraft:gui/advancements/backgrounds/stone"
+  }
+}

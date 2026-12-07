@@ -1,0 +1,25 @@
+{
+  "criteria": {
+    "unsaddled_pig": {
+      "trigger": "minecraft:player_sheared_equipment",
+      "conditions": {
+        "item": {
+          "items": "minecraft:saddle"
+        },
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "minecraft:pig"
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": "minecraft:saddle",
+    "title": "Unsaddled",
+    "description": "Shears a saddle off a pig",
+    "background": "minecraft:gui/advancements/backgrounds/stone"
+  }
+}

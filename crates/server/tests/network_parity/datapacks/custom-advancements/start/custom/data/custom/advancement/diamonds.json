@@ -1,0 +1,56 @@
+{
+  "parent": "custom:root",
+  "criteria": {
+    "diamond": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:diamond"
+          }
+        ]
+      }
+    },
+    "emerald": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#minecraft:beacon_payment_items"
+          }
+        ],
+        "slots": {
+          "occupied": {
+            "min": 2
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "diamond",
+      "emerald"
+    ]
+  ],
+  "display": {
+    "icon": {
+      "id": "minecraft:diamond",
+      "count": 3
+    },
+    "title": {
+      "translate": "custom.diamonds",
+      "fallback": "Shiny",
+      "bold": true
+    },
+    "description": "Hold a gem",
+    "frame": "challenge"
+  },
+  "rewards": {
+    "experience": 25,
+    "recipes": [
+      "minecraft:diamond_block",
+      "custom:missing"
+    ]
+  }
+}

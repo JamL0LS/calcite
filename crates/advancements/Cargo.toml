@@ -1,0 +1,22 @@
+[package]
+name = "calcite-advancements"
+description = "Vanilla's advancements decoded from the selected datapacks at load time like the advancement registry: criteria with every trigger, rewards, the advancement tree with its node positions and the update_advancements entries"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+calcite-codec.workspace = true
+calcite-data.workspace = true
+calcite-java.workspace = true
+calcite-loot.workspace = true
+calcite-nbt.workspace = true
+calcite-protocol.workspace = true
+calcite-recipes.workspace = true
+
+[dev-dependencies]
+calcite-parity.workspace = true
+calcite-registries.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,13 @@
+{
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": "minecraft:stone",
+    "title": "t",
+    "description": "d",
+    "background": "Bad Id"
+  }
+}

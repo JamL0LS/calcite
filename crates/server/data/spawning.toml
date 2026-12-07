@@ -1,0 +1,228 @@
+# Vanilla 26.3's natural spawning (NaturalSpawner, SpawnPlacements, the custom spawners). Built into
+# the binary and checked at startup against the spawn placements the data generator exported.
+
+[natural]
+# A pack starts at most this close to the nearest player, squared (NaturalSpawner, 24 blocks).
+min-player-distance-sqr = 576.0
+# A pack never starts this close to the world spawn (NaturalSpawner, 24 blocks).
+min-spawn-point-distance = 24.0
+# The global cap divides by the chunk count one player covers, 17 by 17 (MAGIC_NUMBER).
+cap-chunk-area = 289
+# A spawning chunk's center lies within this distance squared of a non-spectator
+# (ChunkMap.playerIsCloseEnoughForSpawning); how many chunks around a player count is in
+# chunks.toml.
+spawn-block-distance-sqr = 16384.0
+# Every 400 game ticks persistent categories (creatures) may spawn too.
+persistent-period = 400
+# Each position tries three packs, each spreading by up to 5 blocks per step (nextInt(6) - nextInt(6)).
+packs = 3
+pack-spread = 6
+# Water ambient mobs spawn only 2% of the time in biomes that reduce them.
+reduced-water-ambient-chance = 0.98
+# A mob's default cluster size (Mob.getMaxSpawnClusterSize).
+max-cluster-size = 4
+
+[generation]
+# A new chunk's spawn step (NaturalSpawner.spawnMobsForChunkGeneration) places packs of this category,
+# drawing packs while a float stays under the creature_world_gen_spawn_probability environment attribute.
+category = "creature"
+# Each mob of a pack tries this many spots, walking up to 4 blocks per step (nextInt(5) - nextInt(5)).
+attempts = 4
+walk-spread = 5
+
+[custom]
+# The overworld's custom spawners (PhantomSpawner, PatrolSpawner, CatSpawner, VillageSiege, WanderingTraderSpawner),
+# run after the random ticks while spawn_mobs is on. Delays are in ticks unless named otherwise.
+ticks-per-second = 20
+full-sky = 15
+# A spot is close to a village within this many sections of a village POI (isCloseToVillage).
+village-sections = 2
+# Patrols and cats need the chunks this many blocks around their spot loaded (hasChunksAt).
+loaded-reach = 10
+phantom = "minecraft:phantom"
+# Phantoms try every 60 to 119 seconds while the sky darkening is at least 5, for players at or above
+# sea level under open sky whose effective difficulty beats a roll up to 3 and who haven't rested
+# for a roll under their time since rest of at least 72000 ticks, 20 to 34 blocks up and 10 across.
+phantom-delay = 60
+phantom-darkness = 5
+phantom-difficulty-roll = 3.0
+phantom-rest-ticks = 72000
+phantom-height = 20
+phantom-height-spread = 15
+phantom-reach = 10
+pillager = "minecraft:pillager"
+# Patrols try every 12000 to 13199 ticks in daylight, one time in 5, 24 to 47 blocks from a random
+# player, spreading up to 4 blocks per member; the first member leads the patrol (gear is in raiders.toml).
+patrol-delay = 12000
+patrol-delay-spread = 1200
+patrol-one-in = 5
+patrol-distance = 24
+patrol-spread = 5
+cat = "minecraft:cat"
+# Cats try every 1200 ticks 8 to 31 blocks from a random living player, in villages with more than
+# 4 occupied homes within 48 blocks and fewer than 5 cats within 48 blocks across and 8 up or down,
+# or inside a structure piece in the tag with no cat within 16 blocks across and 8 up or down.
+cat-delay = 1200
+cat-distance = 8
+cat-distance-spread = 24
+cat-village-radius = 48
+cat-village-homes = 4
+cat-village-cats = 5
+cat-hut-radius = 16
+cat-search-height = 8
+cat-huts = "#minecraft:cats_spawn_in"
+# The wandering trader checks every 1200 ticks, counts its saved spawn delay down from 24000 and
+# then rolls its saved chance (25, rising by 25 up to 75) out of 100 with its own random.
+trader-tick-delay = 1200
+trader-spawn-delay = 24000
+trader-chance-step = 25
+trader-min-chance = 25
+trader-max-chance = 75
+trader-chance-roll = 100
+# A spawn attempt goes on 1 in 10 times, around the first meeting point within 48 blocks of a random
+# living player (or the player), at the first of 10 random columns within 48 blocks whose top is a
+# valid spot with a collision-free 2x3x2 box above, outside the biomes in the tag. Two trader llamas
+# try the same way within 4 blocks; the trader despawns after 48000 ticks and stays within 16 blocks
+# of the reference point.
+trader-spawn-one-in = 10
+trader-meeting-poi = "minecraft:meeting"
+trader-radius = 48
+trader-position-attempts = 10
+trader-space-width = 1
+trader-space-height = 2
+trader-excluded-biomes = "minecraft:without_wandering_trader_spawns"
+trader-llamas = 2
+trader-llama-radius = 4
+trader-despawn-delay = 48000
+trader-home-radius = 16
+# The village siege (VillageSiege) runs while it is dark outside and enemies spawn: at the time marker it
+# rolls 1 in 10 for a siege tonight, centered 32 blocks from the first non-spectator player in a village
+# outside the biomes in the tag (10 tries at a random angle), then sends 20 zombies one every 3 ticks at
+# the first of 10 village columns within 8 blocks of that center that pass the monster spawn rules.
+siege-marker = "minecraft:roll_village_siege"
+siege-one-in = 10
+siege-zombie = "minecraft:zombie"
+siege-excluded-biomes = "minecraft:without_zombie_sieges"
+siege-setup-attempts = 10
+siege-radius = 32.0
+siege-zombies = 20
+siege-spawn-delay = 2
+siege-spot-attempts = 10
+siege-spot-spread = 16
+
+[slime]
+# Slime.checkSlimeSpawnRules: on the surface of biomes in #allows_surface_slime_spawns between these
+# heights, a float under the moon timeline's surface_slime_spawn_chance and raw light at most a
+# roll of 8; else one roll in 10 in a slime chunk below y 40.
+surface-min-y = 50
+surface-max-y = 70
+surface-light-roll = 8
+chunk-one-in = 10
+chunk-max-y = 40
+# WorldgenRandom.seedSlimeChunk: seed + x*x*4987142 + x*5947611 (ints) + z*z*4392871L + z*389711 (int), xor the salt.
+x-square = 4987142
+x-factor = 5947611
+z-square = 4392871
+z-factor = 389711
+salt = 987234911
+
+[light]
+# Animals need more raw light than this at their feet (Animal.isBrightEnoughToSpawn).
+animal-min-brightness = 8
+# Monsters roll the sky light against nextInt(32), and while thundering read the light with this
+# sky darkening (Monster.isDarkEnoughToSpawn).
+sky-roll = 32
+thunder-darkening = 10
+# Patrolling monsters need block light at most this.
+patrol-max-block-light = 8
+
+# The spawn rule of each type SpawnPlacements registers. A rule with a tag tests the block below.
+# mob: the block below lets this type spawn. bright-on: the block below is in the tag and raw light
+# is above animal-min-brightness. animal: bright-on, but a trial spawner ignores the light. monster: dark enough and mob. any-light-monster: mob.
+# surface-monster: monster and sees the sky. below-tag: only the block below. The rest are named
+# after the vanilla class whose rule they port. From a spawner, the block below always lets a type
+# spawn, and the sky, water and lone-player checks of the rules that skip them for spawners pass.
+[rules]
+"minecraft:axolotl" = { rule = "below-tag", tag = "minecraft:axolotls_spawnable_on" }
+"minecraft:cod" = { rule = "surface-water", depth = 13 }
+"minecraft:dolphin" = { rule = "surface-water", depth = 13 }
+"minecraft:drowned" = { rule = "drowned" }
+"minecraft:guardian" = { rule = "guardian" }
+"minecraft:pufferfish" = { rule = "surface-water", depth = 13 }
+"minecraft:salmon" = { rule = "surface-water", depth = 13 }
+"minecraft:squid" = { rule = "surface-water", depth = 13 }
+"minecraft:tropical_fish" = { rule = "tropical-fish" }
+"minecraft:armadillo" = { rule = "bright-on", tag = "minecraft:armadillo_spawnable_on" }
+"minecraft:bat" = { rule = "bat" }
+"minecraft:blaze" = { rule = "any-light-monster" }
+"minecraft:bogged" = { rule = "monster" }
+"minecraft:breeze" = { rule = "any-light-monster" }
+"minecraft:camel" = { rule = "bright-on", tag = "minecraft:camels_spawnable_on" }
+"minecraft:camel_husk" = { rule = "surface-monster" }
+"minecraft:cave_spider" = { rule = "monster" }
+"minecraft:chicken" = { rule = "animal", tag = "minecraft:animals_spawnable_on" }
+"minecraft:cow" = { rule = "animal", tag = "minecraft:animals_spawnable_on" }
+"minecraft:creeper" = { rule = "monster" }
+"minecraft:donkey" = { rule = "animal", tag = "minecraft:animals_spawnable_on" }
+"minecraft:enderman" = { rule = "monster" }
+"minecraft:endermite" = { rule = "lone-pest" }
+"minecraft:ender_dragon" = { rule = "mob" }
+"minecraft:frog" = { rule = "bright-on", tag = "minecraft:frogs_spawnable_on" }
+"minecraft:ghast" = { rule = "ghast" }
+"minecraft:happy_ghast" = { rule = "animal", tag = "minecraft:animals_spawnable_on" }
+"minecraft:giant" = { rule = "monster" }
+"minecraft:glow_squid" = { rule = "glow-squid" }
+"minecraft:goat" = { rule = "bright-on", tag = "minecraft:goats_spawnable_on" }
+"minecraft:horse" = { rule = "animal", tag = "minecraft:animals_spawnable_on" }
+"minecraft:husk" = { rule = "surface-monster" }
+"minecraft:iron_golem" = { rule = "mob" }
+"minecraft:llama" = { rule = "animal", tag = "minecraft:animals_spawnable_on" }
+"minecraft:magma_cube" = { rule = "not-peaceful" }
+"minecraft:sulfur_cube" = { rule = "always" }
+"minecraft:mooshroom" = { rule = "bright-on", tag = "minecraft:mooshrooms_spawnable_on" }
+"minecraft:mule" = { rule = "animal", tag = "minecraft:animals_spawnable_on" }
+"minecraft:nautilus" = { rule = "surface-water", depth = 25, min-depth = 5 }
+"minecraft:ocelot" = { rule = "chance", one-in = 3 }
+"minecraft:parrot" = { rule = "bright-on", tag = "minecraft:parrots_spawnable_on" }
+"minecraft:pig" = { rule = "animal", tag = "minecraft:animals_spawnable_on" }
+"minecraft:hoglin" = { rule = "not-on-wart" }
+"minecraft:piglin" = { rule = "not-on-wart" }
+"minecraft:pillager" = { rule = "patrolling" }
+"minecraft:polar_bear" = { rule = "polar-bear" }
+"minecraft:rabbit" = { rule = "bright-on", tag = "minecraft:rabbits_spawnable_on" }
+"minecraft:sheep" = { rule = "animal", tag = "minecraft:animals_spawnable_on" }
+"minecraft:silverfish" = { rule = "lone-pest" }
+"minecraft:skeleton" = { rule = "monster" }
+"minecraft:skeleton_horse" = { rule = "skeleton-horse", tag = "minecraft:animals_spawnable_on" }
+"minecraft:slime" = { rule = "slime" }
+"minecraft:snow_golem" = { rule = "mob" }
+"minecraft:spider" = { rule = "monster" }
+"minecraft:stray" = { rule = "stray" }
+"minecraft:parched" = { rule = "surface-monster" }
+"minecraft:strider" = { rule = "strider" }
+"minecraft:turtle" = { rule = "turtle" }
+"minecraft:villager" = { rule = "mob" }
+"minecraft:witch" = { rule = "monster" }
+"minecraft:wither" = { rule = "monster" }
+"minecraft:wither_skeleton" = { rule = "monster" }
+"minecraft:wolf" = { rule = "bright-on", tag = "minecraft:wolves_spawnable_on" }
+"minecraft:zoglin" = { rule = "any-light-monster" }
+"minecraft:creaking" = { rule = "monster" }
+"minecraft:zombie" = { rule = "monster" }
+"minecraft:zombie_horse" = { rule = "monster" }
+"minecraft:zombified_piglin" = { rule = "zombified-piglin" }
+"minecraft:zombie_villager" = { rule = "monster" }
+"minecraft:cat" = { rule = "animal", tag = "minecraft:animals_spawnable_on" }
+"minecraft:elder_guardian" = { rule = "guardian" }
+"minecraft:evoker" = { rule = "monster" }
+"minecraft:fox" = { rule = "bright-on", tag = "minecraft:foxes_spawnable_on" }
+"minecraft:illusioner" = { rule = "monster" }
+"minecraft:panda" = { rule = "animal", tag = "minecraft:animals_spawnable_on" }
+"minecraft:phantom" = { rule = "mob" }
+"minecraft:ravager" = { rule = "monster" }
+"minecraft:shulker" = { rule = "mob" }
+"minecraft:trader_llama" = { rule = "animal", tag = "minecraft:animals_spawnable_on" }
+"minecraft:vex" = { rule = "monster" }
+"minecraft:vindicator" = { rule = "monster" }
+"minecraft:wandering_trader" = { rule = "mob" }
+"minecraft:warden" = { rule = "monster" }

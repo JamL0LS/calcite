@@ -1,0 +1,33 @@
+pub const ADVANCEMENT_COMMANDS: &[&str] = &[
+    "advancement grant @s only minecraft:story/mine_stone",
+    "advancement grant @s only minecraft:story/mine_stone",
+    "advancement revoke @s only minecraft:story/mine_stone",
+    "advancement revoke @s only minecraft:story/mine_stone",
+    "advancement grant @s only minecraft:nope",
+    "advancement grant @s only nope:",
+    "advancement grant Nobody only minecraft:story/root",
+    "advancement grant @s only minecraft:adventure/kill_all_mobs minecraft:zombie",
+    "advancement grant @s only minecraft:adventure/kill_all_mobs minecraft:zombie",
+    "advancement grant @s only minecraft:adventure/kill_all_mobs nope",
+    "advancement revoke @s only minecraft:adventure/kill_all_mobs minecraft:zombie",
+    "advancement revoke @s only minecraft:adventure/kill_all_mobs minecraft:zombie",
+    "advancement grant @s until minecraft:story/enter_the_end",
+    "advancement grant @s through minecraft:nether/brew_potion",
+    "advancement grant @s from minecraft:husbandry/tactical_fishing",
+    "advancement revoke @s from minecraft:story/root",
+    "advancement revoke @a through minecraft:nether/brew_potion",
+    "advancement grant @s only minecraft:recipes/misc/bone_meal",
+    "advancement revoke @s only minecraft:recipes/misc/bone_meal",
+    "advancement grant @a everything",
+    "advancement grant @a everything",
+    "advancement revoke @a everything",
+    "advancement revoke @a everything",
+];
+
+pub const ADVANCEMENT_SUGGESTIONS: &[&str] = &[
+    "advancement grant @s only minecraft:story/mi",
+    "advancement grant @s only minecraft:adventure/kill_all_mobs ",
+    "advancement revoke @s only minecraft:adventure/kill_all_mobs minecraft:s",
+    "advancement grant @s only minecraft:nope ",
+    "advancement revoke @s ",
+];

@@ -1,0 +1,28 @@
+{
+  "random_sequence": "custom:nested",
+  "pools": [
+    {
+      "rolls": 3,
+      "entries": [
+        { "type": "minecraft:loot_table", "expand": true, "value": [
+          "custom:inner",
+          { "pools": [ { "rolls": 1, "entries": [ { "type": "minecraft:item", "name": "minecraft:stick" } ] } ] },
+          { "pools": [ { "rolls": 1, "entries": [ { "type": "minecraft:item", "name": "minecraft:flint" } ] } ] } ] }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        { "type": "minecraft:loot_table", "value": [
+          { "pools": [ { "rolls": 1, "entries": [ { "type": "minecraft:item", "name": "minecraft:bone" } ] } ] },
+          { "pools": [ { "rolls": 1, "entries": [ { "type": "minecraft:item", "name": "minecraft:feather" } ] } ] } ] }
+      ]
+    },
+    {
+      "rolls": 2,
+      "condition": { "type": "minecraft:random_chance_with_enchanted_bonus", "enchantment": "minecraft:looting", "unenchanted_chance": 1.0,
+        "enchanted_chance": { "type": "minecraft:lookup", "values": [0.25, 0.5], "fallback": { "type": "minecraft:levels_squared", "added": 0.5 } } },
+      "entries": [ { "type": "minecraft:loot_table", "expand": true, "value": "#custom:tables" } ]
+    }
+  ]
+}

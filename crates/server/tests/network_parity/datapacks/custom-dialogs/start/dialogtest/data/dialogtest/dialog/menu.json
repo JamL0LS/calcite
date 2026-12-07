@@ -1,0 +1,1 @@
+{"type": "minecraft:dialog_list", "title": "Menu", "dialogs": ["dialogtest:hello", "dialogtest:ask", {"type": "minecraft:notice", "title": "Inline", "action": {"label": "Fine", "width": 100}}], "button_width": 200, "columns": 1}

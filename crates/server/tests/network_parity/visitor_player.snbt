@@ -1,0 +1,10 @@
+{
+    Pos: [2.5d, -60.0d, 2.5d],
+    Rotation: [0.0f, 30.0f],
+    Dimension: "minecraft:overworld",
+    OnGround: 1b,
+    SelectedItemSlot: 0,
+    Inventory: [
+        {Slot: 0b, id: "minecraft:stone", count: 8}
+    ]
+}

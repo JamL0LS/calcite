@@ -1,0 +1,21 @@
+{
+    Pos: [0.5d, -60.0d, 0.5d],
+    Rotation: [0.0f, 30.0f],
+    Dimension: "minecraft:overworld",
+    OnGround: 1b,
+    Health: 10.0f,
+    foodLevel: 4,
+    foodSaturationLevel: 0.0f,
+    SelectedItemSlot: 0,
+    Inventory: [
+        {Slot: 0b, id: "minecraft:bread", count: 3},
+        {Slot: 1b, id: "minecraft:golden_apple", count: 1},
+        {Slot: 2b, id: "minecraft:honey_bottle", count: 2},
+        {Slot: 3b, id: "minecraft:milk_bucket", count: 1},
+        {Slot: 4b, id: "minecraft:potion", count: 1, components: {"minecraft:potion_contents": {potion: "minecraft:healing", custom_effects: [{id: "minecraft:speed", duration: 3600}, {id: "minecraft:poison", duration: 60}]}, "minecraft:potion_duration_scale": 0.01f}},
+        {Slot: 5b, id: "minecraft:milk_bucket", count: 1},
+        {Slot: 6b, id: "minecraft:ominous_bottle", count: 2, components: {"minecraft:ominous_bottle_amplifier": 2}},
+        {Slot: 7b, id: "minecraft:apple", count: 4, components: {"minecraft:consumable": {consume_seconds: 0.0f}, "minecraft:use_cooldown": {seconds: 0.5f, cooldown_group: "parity:snack"}, "minecraft:use_remainder": {id: "minecraft:stick"}}},
+        {Slot: 8b, id: "minecraft:suspicious_stew", count: 1, components: {"!minecraft:food": {}, "minecraft:suspicious_stew_effects": [{id: "minecraft:night_vision", duration: 20}]}}
+    ]
+}

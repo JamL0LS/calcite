@@ -1,0 +1,25 @@
+[package]
+name = "calcite-structures"
+description = "Vanilla's structures: structure sets and their placements, and every structure start with its pieces, exactly as vanilla generates them"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+calcite-data.workspace = true
+calcite-java.workspace = true
+calcite-random.workspace = true
+calcite-worldgen.workspace = true
+calcite-math.workspace = true
+calcite-nbt.workspace = true
+serde.workspace = true
+toml.workspace = true
+
+[dev-dependencies]
+calcite-parity.workspace = true
+calcite-registries.workspace = true
+calcite-snbt.workspace = true
+calcite-brigadier.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,26 @@
+[package]
+name = "calcite-world"
+description = "Vanilla worlds on disk: level.dat, saved data files, player files and region chunks, loaded into vanilla's in-memory layout"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+flate2.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+calcite-anvil.workspace = true
+calcite-codec.workspace = true
+calcite-data.workspace = true
+calcite-datafix.workspace = true
+calcite-items.workspace = true
+calcite-java.workspace = true
+calcite-math.workspace = true
+calcite-nbt.workspace = true
+calcite-random.workspace = true
+
+[dev-dependencies]
+calcite-parity.workspace = true
+
+[lints]
+workspace = true

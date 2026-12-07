@@ -1,0 +1,27 @@
+# The performance budget, checked by tools/budget.sh after every commit (.githooks/post-commit).
+# The load is the main thing a server does under pressure: players exploring new land, played the
+# way people play. Fifty survival bots walk out from spawn in the seed-12345 terrain world, so
+# every chunk they reach is generated, loaded, lit and sent, natural spawning fills it and the mobs
+# tick, path and fight. The bots follow the ground, climb a block, drop at most three and turn from
+# trees and cliffs, so the load is the same on every run.
+players = 50
+seconds = 60
+
+# Each check plays the load this many times and judges the median of each figure. The server's
+# random seeds are fixed for the check (CALCITE_FIXED_SEEDS), which halves the spread between runs,
+# but the bots' packets still reach the ticks at different moments, so the mob count differs by
+# about 10% between runs and one run's worst P99 could swing 13% on its own.
+runs = 3
+
+# Limits for the dist build on the build server (6-core i5-8500). On 2026-11-15 the load averaged
+# 17.5 ms a tick with a worst P99 of 32 ms, so these leave about 20% of headroom.
+average-tick-ms = 21.0
+worst-p99-ms = 38.0
+
+# A run also warns when a figure is this much worse than the saved baseline, even inside the limits.
+worse-percent = 10
+
+# The check waits until the machine's one-minute load average is under this, so a parity run or a
+# build in another slot doesn't skew it, for at most this many minutes.
+quiet-load = 1.5
+quiet-wait-minutes = 60

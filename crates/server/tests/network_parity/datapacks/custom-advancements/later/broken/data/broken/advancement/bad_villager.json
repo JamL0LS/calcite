@@ -1,0 +1,11 @@
+{
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:villager_trade",
+      "conditions": {
+        "villager": 5,
+        "item": 5
+      }
+    }
+  }
+}

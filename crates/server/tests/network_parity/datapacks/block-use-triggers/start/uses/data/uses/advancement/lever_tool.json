@@ -1,0 +1,10 @@
+{
+  "criteria": {
+    "used": {
+      "trigger": "minecraft:default_block_use",
+      "conditions": {
+        "location": { "type": "minecraft:match_tool" }
+      }
+    }
+  }
+}

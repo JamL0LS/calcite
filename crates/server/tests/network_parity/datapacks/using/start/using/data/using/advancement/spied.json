@@ -1,0 +1,18 @@
+{
+  "criteria": {
+    "spied": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:spyglass"
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": "minecraft:spyglass",
+    "title": "Spied",
+    "description": "Never looks through one",
+    "background": "minecraft:gui/advancements/backgrounds/stone"
+  }
+}

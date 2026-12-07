@@ -1,0 +1,34 @@
+{
+  "type": "custom:short",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": {
+      "debug_functions": [],
+      "default_block": "minecraft:tuff",
+      "default_fluid": "minecraft:lava",
+      "disable_mob_generation": false,
+      "legacy_random_source": false,
+      "material_rule": "minecraft:overworld",
+      "noise": {
+        "height": 256,
+        "min_y": -32
+      },
+      "noise_router": {
+        "chunk_surface_level": "minecraft:overworld/chunk_surface_level",
+        "continents": "minecraft:overworld/continents",
+        "depth": "minecraft:overworld/depth",
+        "erosion": "minecraft:overworld/erosion",
+        "final_density": "minecraft:overworld/final_density",
+        "ridges": "minecraft:overworld/ridges",
+        "temperature": "minecraft:overworld/temperature",
+        "vegetation": "minecraft:overworld/vegetation"
+      },
+      "sea_level": 24,
+      "spawn_target": []
+    },
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "custom:glade"
+    }
+  }
+}

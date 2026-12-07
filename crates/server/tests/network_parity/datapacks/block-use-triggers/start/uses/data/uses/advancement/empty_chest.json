@@ -1,0 +1,13 @@
+{
+  "criteria": {
+    "placed": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:location_check",
+          "predicate": { "block": { "predicates": { "minecraft:custom_name": {}, "minecraft:container": { "items": { "size": 0 } } } } }
+        }
+      }
+    }
+  }
+}

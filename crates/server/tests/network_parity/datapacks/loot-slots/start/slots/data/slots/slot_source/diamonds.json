@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:filtered",
+  "item_filter": {
+    "items": "minecraft:diamond"
+  },
+  "slot_source": "slots:everything"
+}

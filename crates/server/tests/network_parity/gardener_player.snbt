@@ -1,0 +1,26 @@
+{
+    Pos: [0.5d, -56.5d, 0.5d],
+    Rotation: [0.0f, 45.0f],
+    Dimension: "minecraft:overworld",
+    OnGround: 0b,
+    playerGameType: 1,
+    abilities: {
+        invulnerable: 1b,
+        flying: 1b,
+        mayfly: 1b,
+        instabuild: 1b,
+        mayBuild: 1b,
+        flySpeed: 0.05f,
+        walkSpeed: 0.1f
+    },
+    SelectedItemSlot: 0,
+    Inventory: [
+        {Slot: 0b, id: "minecraft:stone", count: 1},
+        {Slot: 1b, id: "minecraft:sculk", count: 1},
+        {Slot: 2b, id: "minecraft:melon", count: 1},
+        {Slot: 3b, id: "minecraft:clay", count: 1},
+        {Slot: 4b, id: "minecraft:gravel", count: 1},
+        {Slot: 5b, id: "minecraft:snow", count: 1},
+        {Slot: 6b, id: "minecraft:torch", count: 1}
+    ]
+}

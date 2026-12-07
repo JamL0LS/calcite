@@ -1,0 +1,14 @@
+{
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:channeled_lightning",
+      "conditions": {
+        "victims": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {}
+        }
+      }
+    }
+  }
+}

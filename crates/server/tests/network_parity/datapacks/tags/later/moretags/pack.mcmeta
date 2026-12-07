@@ -1,0 +1,7 @@
+{
+  "pack": {
+    "description": "More registry tags, added while running",
+    "min_format": [121, 0],
+    "max_format": 121
+  }
+}

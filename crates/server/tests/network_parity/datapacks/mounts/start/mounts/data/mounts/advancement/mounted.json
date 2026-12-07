@@ -1,0 +1,13 @@
+{
+  "criteria": {
+    "mounted": {
+      "trigger": "minecraft:started_riding"
+    }
+  },
+  "display": {
+    "icon": "minecraft:saddle",
+    "title": "Mounted",
+    "description": "Starts riding",
+    "background": "minecraft:gui/advancements/backgrounds/stone"
+  }
+}

@@ -1,0 +1,162 @@
+use std::sync::Arc;
+
+use calcite_data::{BlockState, TagSet};
+
+use crate::blocks::{
+    collision_always_empty, collision_shape, interaction_shape, outline_always_empty, outline_shape, visual_always_empty, visual_shape,
+};
+use crate::context::CollisionContext;
+use crate::fluid::{FluidState, fluid_shape};
+use crate::getter::BlockGetter;
+use crate::hit::BlockHitResult;
+use crate::java::{floor, frac, lerp, sign};
+use crate::shape::VoxelShape;
+use crate::tuning::tuning;
+use crate::vec::{approximate_nearest, distance_squared, length_squared, subtract};
+
+const BLOCK_REGISTRY: &str = "minecraft:block";
+const NUDGE: f64 = -1.0e-7;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ClipBlock {
+    Collider,
+    Outline,
+    Visual,
+    FallDamageResetting,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ClipFluid {
+    None,
+    SourceOnly,
+    Any,
+    Water,
+}
+
+impl ClipFluid {
+    pub fn can_pick(self, fluid: FluidState) -> bool {
+        match self {
+            ClipFluid::None => false,
+            ClipFluid::SourceOnly => fluid.source,
+            ClipFluid::Any => !fluid.is_empty(),
+            ClipFluid::Water => fluid.is_in(&tuning().water),
+        }
+    }
+}
+
+pub struct ClipContext<'a> {
+    pub from: [f64; 3],
+    pub to: [f64; 3],
+    pub block: ClipBlock,
+    pub fluid: ClipFluid,
+    pub collision: &'a CollisionContext,
+    pub instant_nether_portals: bool,
+}
+
+impl ClipContext<'_> {
+    fn always_empty(&self, state: BlockState) -> bool {
+        match self.block {
+            ClipBlock::Collider => collision_always_empty(state),
+            ClipBlock::Outline => outline_always_empty(state),
+            ClipBlock::Visual => visual_always_empty(state),
+            ClipBlock::FallDamageResetting => false,
+        }
+    }
+
+    fn block_shape(&self, state: BlockState, getter: &impl BlockGetter, pos: [i32; 3], tags: &mut Option<Arc<TagSet>>) -> VoxelShape {
+        match self.block {
+            ClipBlock::Collider => collision_shape(state, getter, pos, self.collision),
+            ClipBlock::Outline => outline_shape(state, getter, pos, self.collision),
+            ClipBlock::Visual => visual_shape(state, getter, pos, self.collision),
+            ClipBlock::FallDamageResetting => self.fall_damage_resetting(state, tags.get_or_insert_with(calcite_data::tags)),
+        }
+    }
+
+    fn fall_damage_resetting(&self, state: BlockState, tags: &TagSet) -> VoxelShape {
+        let tuning = tuning();
+        let block = state.block();
+        let tagged = tags
+            .get(BLOCK_REGISTRY, &tuning.fall_damage_resetting)
+            .is_some_and(|blocks| blocks.contains(&u32::from(block.id())));
+        let player = self.collision.entity().is_some_and(|entity| entity.player);
+        let portal = tuning.end_portals.contains(&block) || self.instant_nether_portals && block == tuning.nether_portal;
+        if tagged || player && portal { VoxelShape::block() } else { VoxelShape::empty() }
+    }
+}
+
+pub fn clip(getter: &impl BlockGetter, context: &ClipContext) -> BlockHitResult {
+    let mut tags = None;
+    traverse_blocks(context.from, context.to, |pos| {
+        let state = getter.block_state(pos);
+        let fluid = FluidState::of(state);
+        let block_hit = if context.always_empty(state) {
+            None
+        } else {
+            let block_shape = context.block_shape(state, getter, pos, &mut tags);
+            clip_with_interaction_override(context.from, context.to, pos, &block_shape, state)
+        };
+        let fluid_hit = if context.fluid.can_pick(fluid) { fluid_shape(fluid, getter, pos).clip(context.from, context.to, pos) } else { None };
+        if block_hit.is_none() && fluid_hit.is_none() {
+            return None;
+        }
+        let distance = |hit: &Option<BlockHitResult>| hit.map_or(f64::MAX, |hit| distance_squared(context.from, hit.location));
+        if distance(&block_hit) <= distance(&fluid_hit) { block_hit } else { fluid_hit }
+    })
+    .unwrap_or_else(|| miss(context.from, context.to))
+}
+
+fn miss(from: [f64; 3], to: [f64; 3]) -> BlockHitResult {
+    BlockHitResult::missed(to, approximate_nearest(subtract(from, to)), to.map(floor))
+}
+
+pub fn clip_with_interaction_override(
+    from: [f64; 3],
+    to: [f64; 3],
+    pos: [i32; 3],
+    shape: &VoxelShape,
+    state: BlockState,
+) -> Option<BlockHitResult> {
+    let hit = shape.clip(from, to, pos)?;
+    match interaction_shape(state).clip(from, to, pos) {
+        Some(over) if length_squared(subtract(over.location, from)) < length_squared(subtract(hit.location, from)) => {
+            Some(hit.with_direction(over.direction))
+        }
+        _ => Some(hit),
+    }
+}
+
+pub fn traverse_blocks<T>(from: [f64; 3], to: [f64; 3], mut visit: impl FnMut([i32; 3]) -> Option<T>) -> Option<T> {
+    if same_point(from, to) {
+        return None;
+    }
+    let end = [0, 1, 2].map(|axis| lerp(NUDGE, to[axis], from[axis]));
+    let start = [0, 1, 2].map(|axis| lerp(NUDGE, from[axis], to[axis]));
+    let mut current = start.map(floor);
+    if let Some(found) = visit(current) {
+        return Some(found);
+    }
+    let delta = subtract(end, start);
+    let signs = delta.map(sign);
+    let steps = [0, 1, 2].map(|axis| if signs[axis] == 0 { f64::MAX } else { f64::from(signs[axis]) / delta[axis] });
+    let mut reach =
+        [0, 1, 2].map(|axis| steps[axis] * if signs[axis] > 0 { 1.0 - frac(start[axis]) } else { frac(start[axis]) });
+    while reach[0] <= 1.0 || reach[1] <= 1.0 || reach[2] <= 1.0 {
+        let axis = if reach[0] < reach[1] {
+            if reach[0] < reach[2] { 0 } else { 2 }
+        } else if reach[1] < reach[2] {
+            1
+        } else {
+            2
+        };
+        current[axis] += signs[axis];
+        reach[axis] += steps[axis];
+        if let Some(found) = visit(current) {
+            return Some(found);
+        }
+    }
+    None
+}
+
+fn same_point(first: [f64; 3], second: [f64; 3]) -> bool {
+    (0..3).all(|axis| first[axis].is_nan() && second[axis].is_nan() || first[axis].to_bits() == second[axis].to_bits())
+}

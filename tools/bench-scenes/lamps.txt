@@ -1,0 +1,6 @@
+# 1,024 observer clocks, each flashing a redstone lamp on both sides, so light updates every few ticks.
+area 0 0 127 127
+grid 32 32 4 execute positioned {x} -60 {z} run setblock ~ ~ ~ redstone_lamp
+grid 32 32 4 execute positioned {x} -60 {z} run setblock ~3 ~ ~ redstone_lamp
+grid 32 32 4 execute positioned {x} -60 {z} run setblock ~1 ~ ~ observer[facing=east]
+grid 32 32 4 execute positioned {x} -60 {z} run setblock ~2 ~ ~ observer[facing=west]

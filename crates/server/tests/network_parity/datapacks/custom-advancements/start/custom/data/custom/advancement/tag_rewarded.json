@@ -1,0 +1,11 @@
+{
+  "parent": "custom:root",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "loot": "#custom:rewards"
+  }
+}

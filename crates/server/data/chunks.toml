@@ -1,0 +1,112 @@
+# Vanilla 26.3's chunk pipeline: ticket levels, ticket types and chunk status steps
+# (ChunkLevel, TicketType, DistanceManager, ChunkMap, ChunkPyramid). Built into the binary and
+# checked at startup.
+
+[levels]
+# A chunk's ticket level says what it is. At most entity-ticking, its entities tick; at most
+# block-ticking, its blocks tick and players get it; at most full, it is a complete chunk. Each
+# level above full allows one status less, following the full step's dependencies, and a chunk
+# beyond all of them is unloaded (ChunkLevel).
+entity-ticking = 31
+block-ticking = 32
+full = 33
+
+[view]
+# The range of view and simulation distances (ChunkMap.MIN_VIEW_DISTANCE and MAX_VIEW_DISTANCE).
+min-distance = 2
+max-distance = 32
+# How many chunks around a player's chunk count for natural spawning (DistanceManager's
+# naturalSpawnChunkCounter).
+spawn-distance = 8
+
+[cache]
+# How many unloaded chunks' structure starts, read from storage to answer whether a block is
+# inside a structure (vanilla loads those chunks at structure_starts instead), are kept before
+# the kept starts are dropped and read again when asked.
+stored-structure-chunks = 4096
+
+# Ticket types (TicketType), by registry name: ticks before the ticket expires (0 never), and
+# whether it loads chunks, simulates them, may expire before its chunk has loaded, is saved in
+# the level's chunk_tickets.dat and keeps its level's entities and block entities ticking.
+[tickets."minecraft:player_spawn"]
+timeout = 20
+loads = true
+
+[tickets."minecraft:spawn_search"]
+timeout = 1
+loads = true
+
+[tickets."minecraft:dragon"]
+loads = true
+simulates = true
+
+[tickets."minecraft:player_loading"]
+loads = true
+
+[tickets."minecraft:player_simulation"]
+simulates = true
+keeps-active = true
+
+[tickets."minecraft:forced"]
+loads = true
+simulates = true
+persists = true
+keeps-active = true
+
+[tickets."minecraft:portal"]
+timeout = 300
+loads = true
+simulates = true
+persists = true
+keeps-active = true
+
+[tickets."minecraft:ender_pearl"]
+timeout = 40
+loads = true
+simulates = true
+keeps-active = true
+
+[tickets."minecraft:unknown"]
+timeout = 1
+loads = true
+expires-unloaded = true
+
+# What each chunk status step needs around the chunk besides the chunk itself at the status before
+# it: every chunk within radius at the given status or later (ChunkPyramid). Generation is the
+# step that creates the status; loading is the step a chunk takes when it was saved at that status
+# or later. Write-radius is how far from the chunk a generation step may change blocks
+# (blockStateWriteRadius). Statuses come in registry order and are named by registry name.
+[statuses."minecraft:empty"]
+
+[statuses."minecraft:structure_starts"]
+
+[statuses."minecraft:structure_references"]
+generation = [{ status = "minecraft:structure_starts", radius = 8 }]
+
+[statuses."minecraft:biomes"]
+generation = [{ status = "minecraft:structure_starts", radius = 8 }]
+
+[statuses."minecraft:terrain"]
+generation = [
+    { status = "minecraft:structure_starts", radius = 8 },
+    { status = "minecraft:biomes", radius = 1 },
+]
+write-radius = 0
+
+[statuses."minecraft:features"]
+generation = [
+    { status = "minecraft:structure_starts", radius = 8 },
+    { status = "minecraft:terrain", radius = 1 },
+]
+write-radius = 1
+
+[statuses."minecraft:initialize_light"]
+
+[statuses."minecraft:light"]
+generation = [{ status = "minecraft:initialize_light", radius = 1 }]
+loading = [{ status = "minecraft:initialize_light", radius = 1 }]
+
+[statuses."minecraft:spawn"]
+generation = [{ status = "minecraft:biomes", radius = 1 }]
+
+[statuses."minecraft:full"]

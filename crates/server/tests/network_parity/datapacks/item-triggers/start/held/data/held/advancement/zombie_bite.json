@@ -1,0 +1,8 @@
+{
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": { "damage": { "dealt": { "min": 1 }, "blocked": false, "source_entity": { "entity_type": "minecraft:zombie", "nbt": "{Tags:[\"biter\"]}", "distance": { "horizontal": { "max": 10 } } }, "type": { "direct_entity": { "entity_type": "minecraft:zombie" }, "is_direct": true } } }
+    }
+  }
+}

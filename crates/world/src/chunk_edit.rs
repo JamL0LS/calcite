@@ -1,0 +1,131 @@
+use calcite_data::BlockState;
+
+use crate::chunk::{Chunk, HeightmapKind, Section, biome_registry, weights};
+use crate::container::{Container, Kind, Palette, ceil_log2};
+
+
+impl Section {
+    pub fn set_block(&mut self, [x, y, z]: [usize; 3], state: BlockState) -> BlockState {
+        let index = ((y << 4 | z) << 4) | x;
+        let global_bits = ceil_log2(BlockState::count());
+        let old = self
+            .blocks
+            .get_and_set(Kind::Blocks, global_bits, index, u32::from(state.id()));
+        let old = u16::try_from(old).ok().and_then(BlockState::from_id).unwrap_or(BlockState::AIR);
+        let [non_air, fluids, ticking_blocks, ticking_fluids, odd_shapes, inside_effects] = weights(old);
+        self.non_air -= non_air;
+        self.fluids -= fluids;
+        self.ticking_blocks -= ticking_blocks;
+        self.ticking_fluids -= ticking_fluids;
+        self.odd_shapes -= odd_shapes;
+        self.inside_effects -= inside_effects;
+        let [non_air, fluids, ticking_blocks, ticking_fluids, odd_shapes, inside_effects] = weights(state);
+        self.non_air += non_air;
+        self.fluids += fluids;
+        self.ticking_blocks += ticking_blocks;
+        self.ticking_fluids += ticking_fluids;
+        self.odd_shapes += odd_shapes;
+        self.inside_effects += inside_effects;
+        old
+    }
+}
+
+impl Chunk {
+    pub fn fill_biomes(&mut self, [quart_x, quart_z]: [i32; 2], mut resolve: impl FnMut([i32; 3], u32) -> u32) {
+        let global_bits = ceil_log2(biome_registry().len());
+        let min_section = self.min_y >> 4;
+        for (offset, section) in self.sections.iter_mut().enumerate() {
+            let quart_y = (min_section + offset as i32) << 2;
+            let first = match &section.biomes.palette {
+                Palette::Single(value) => *value,
+                Palette::Indirect(entries) => entries[0],
+                Palette::Global => 0,
+            };
+            let mut fresh = Container::single(first);
+            for x in 0..4 {
+                for y in 0..4 {
+                    for z in 0..4 {
+                        let index = (((y << 2) | z) << 2) | x;
+                        let current = section.biomes.get(index);
+                        let quart = [quart_x + x as i32, quart_y + y as i32, quart_z + z as i32];
+                        fresh.get_and_set(Kind::Biomes, global_bits, index, resolve(quart, current));
+                    }
+                }
+            }
+            section.biomes = fresh;
+        }
+    }
+}
+
+impl HeightmapKind {
+    fn is_opaque(self, state: BlockState) -> bool {
+        match self {
+            HeightmapKind::WorldSurface => !state.is_air(),
+            HeightmapKind::OceanFloor => state.blocks_motion_in_heightmap(),
+            HeightmapKind::MotionBlocking => state.blocks_motion_in_heightmap() || state.has_fluid(),
+            HeightmapKind::MotionBlockingNoLeaves => {
+                state.blocks_motion_in_heightmap_no_leaves() || state.has_fluid()
+            }
+        }
+    }
+}
+
+pub struct SetBlock {
+    pub old: BlockState,
+    pub emptiness_changed: bool,
+}
+
+impl Chunk {
+    pub fn section_index(&self, y: i32) -> Option<usize> {
+        usize::try_from((y - self.min_y) >> 4)
+            .ok()
+            .filter(|&index| index < self.sections.len())
+    }
+
+    pub fn set_block(&mut self, x: usize, y: i32, z: usize, state: BlockState) -> Option<SetBlock> {
+        let index = self.section_index(y)?;
+        let section = &mut self.sections[index];
+        let was_empty = section.has_only_air();
+        if was_empty && state.is_air() {
+            return None;
+        }
+        let old = section.set_block([x, (y & 15) as usize, z], state);
+        if old == state {
+            return None;
+        }
+        let emptiness_changed = was_empty != section.has_only_air();
+        for kind in HeightmapKind::ALL {
+            self.update_heightmap(kind, x, y, z, state);
+        }
+        Some(SetBlock {
+            old,
+            emptiness_changed,
+        })
+    }
+
+    fn update_heightmap(&mut self, kind: HeightmapKind, x: usize, y: i32, z: usize, state: BlockState) {
+        let first_available = self.height(kind, x, z) + 1;
+        if y <= first_available - 2 {
+            return;
+        }
+        if kind.is_opaque(state) {
+            if y >= first_available {
+                self.set_height(kind, x, z, y + 1);
+            }
+            return;
+        }
+        if first_available - 1 != y {
+            return;
+        }
+        let height = (self.min_y..y)
+            .rev()
+            .find(|&below| kind.is_opaque(self.block(x, below, z)))
+            .map_or(self.min_y, |below| below + 1);
+        self.set_height(kind, x, z, height);
+    }
+
+    fn set_height(&mut self, kind: HeightmapKind, x: usize, z: usize, height: i32) {
+        let packing = self.height_packing();
+        packing.set(&mut self.heightmaps[kind as usize], x + z * 16, (height - self.min_y) as u64);
+    }
+}

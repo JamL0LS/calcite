@@ -1,0 +1,37 @@
+use calcite_data::game_rule_ids::ADVANCE_WEATHER;
+use calcite_world::RuleValue;
+
+use super::Game;
+
+const OVERWORLD_CLOCK: &str = "minecraft:overworld";
+const NOON: &str = "minecraft:noon";
+const SPECTATOR: u8 = 3;
+
+impl Game {
+    pub(super) fn prepare_world(&mut self) {
+        let creating = !self.shared.world.data.initialized;
+        let mut preparing = self.shared.world.start_preparing();
+        while !self.shared.world.prepare_step(&mut preparing) {
+            self.run_chunk_reports();
+        }
+        self.run_chunk_reports();
+        for level in 0..self.shared.world.levels.len() {
+            self.add_worldgen_entities(level);
+        }
+        let world = &mut self.shared.world;
+        world.finish_preparing(preparing);
+        if creating && world.is_debug {
+            self.setup_debug_level();
+        }
+    }
+
+    fn setup_debug_level(&mut self) {
+        let world = &mut self.shared.world;
+        world.data.difficulty_locked = true;
+        world.rules.set(ADVANCE_WEATHER, RuleValue::Bool(false));
+        if let Some(clock) = world.clocks.id_of(OVERWORLD_CLOCK) {
+            self.move_to_time_marker(clock, NOON);
+        }
+        self.shared.settings.default_game_mode = SPECTATOR;
+    }
+}

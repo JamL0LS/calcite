@@ -1,0 +1,5 @@
+{"description": "Whistle", "supported_items": "minecraft:crossbow", "weight": 1, "max_level": 1, "min_cost": {"base": 1, "per_level_above_first": 0}, "max_cost": {"base": 50, "per_level_above_first": 0}, "anvil_cost": 1, "slots": ["mainhand"],
+ "effects": {
+  "minecraft:crossbow_charging_sounds": [{"start": {"sound_id": "enchanttest:wind_up"}, "mid": {"sound_id": "enchanttest:half_wound", "range": 4.0}, "end": {"sound_id": "minecraft:item.crossbow.loading_end", "range": 40.0}}]
+ }
+}

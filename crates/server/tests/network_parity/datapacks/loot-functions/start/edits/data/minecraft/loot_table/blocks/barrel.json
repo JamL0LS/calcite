@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "minecraft:blocks/barrel",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:barrel",
+          "modifier": [
+            { "type": "minecraft:copy_name", "source": "block_entity" },
+            { "type": "minecraft:copy_components", "source": "block_entity", "exclude": [ "minecraft:custom_name" ] },
+            { "type": "minecraft:copy_components", "source": "tool", "include": [ "minecraft:max_damage", "minecraft:damage", "minecraft:rarity", "minecraft:enchantments" ] }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:stick",
+          "modifier": [
+            { "type": "minecraft:copy_components", "source": "tool", "exclude": [ "minecraft:max_stack_size", "minecraft:item_model" ] },
+            { "type": "minecraft:copy_name", "source": "this" }
+          ]
+        }
+      ]
+    }
+  ]
+}

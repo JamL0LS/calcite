@@ -1,0 +1,25 @@
+{
+  "criteria": {
+    "saddled_llama": {
+      "trigger": "minecraft:player_sheared_equipment",
+      "conditions": {
+        "item": {
+          "items": "minecraft:saddle"
+        },
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "minecraft:llama"
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": "minecraft:barrier",
+    "title": "Never",
+    "description": "Shears a saddle off a llama",
+    "background": "minecraft:gui/advancements/backgrounds/stone"
+  }
+}

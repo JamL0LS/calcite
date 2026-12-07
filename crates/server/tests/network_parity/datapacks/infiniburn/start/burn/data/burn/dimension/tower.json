@@ -1,0 +1,18 @@
+{
+  "type": "burn:tall",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "minecraft:the_void",
+      "lakes": false,
+      "features": false,
+      "layers": [
+        {
+          "block": "minecraft:stone",
+          "height": 1
+        }
+      ],
+      "structure_overrides": []
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "random_sequence": "edits:resolved",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:paper",
+          "modifier": [
+            { "type": "minecraft:set_name", "entity": "this", "name": [ "For ", { "selector": "@s" }, " with ", { "score": { "name": "*", "objective": "points" } } ] },
+            { "type": "minecraft:set_name", "entity": "attacker", "target": "item_name", "name": { "selector": "@s", "color": "red" } },
+            { "type": "minecraft:set_lore", "entity": "this", "lore": [ { "selector": "@a", "separator": " & " }, { "score": { "name": "@s", "objective": "points" }, "hover_event": { "action": "show_text", "value": { "selector": "@s" } } }, { "nbt": "points", "storage": "edits:data" } ], "mode": "replace_all" },
+            { "type": "minecraft:set_lore", "lore": [ { "selector": "@s" } ], "mode": "append" }
+          ]
+        }
+      ]
+    }
+  ]
+}

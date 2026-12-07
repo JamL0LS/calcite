@@ -1,0 +1,21 @@
+[package]
+name = "calcite-java"
+description = "Java library behavior that leaks into what vanilla writes: String.hashCode, HashMap order, Properties files, Gson output, date formats, UUIDs"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+getrandom.workspace = true
+jiff.workspace = true
+md-5.workspace = true
+calcite-math.workspace = true
+
+[build-dependencies]
+calcite-vanilla.workspace = true
+
+[dev-dependencies]
+calcite-parity.workspace = true
+
+[lints]
+workspace = true

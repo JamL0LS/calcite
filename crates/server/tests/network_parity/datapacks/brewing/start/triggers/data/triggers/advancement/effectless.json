@@ -1,0 +1,14 @@
+{
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:brewed_potion",
+      "conditions": {
+        "potion": {
+          "effects": {
+            "size": 0
+          }
+        }
+      }
+    }
+  }
+}

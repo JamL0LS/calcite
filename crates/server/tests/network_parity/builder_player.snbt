@@ -1,0 +1,18 @@
+{
+    Pos: [0.5d, -60.0d, 0.5d],
+    Rotation: [0.0f, 30.0f],
+    Dimension: "minecraft:overworld",
+    OnGround: 1b,
+    SelectedItemSlot: 0,
+    Inventory: [
+        {Slot: 0b, id: "minecraft:stone", count: 64},
+        {Slot: 1b, id: "minecraft:oak_slab", count: 64},
+        {Slot: 2b, id: "minecraft:oak_stairs", count: 64},
+        {Slot: 3b, id: "minecraft:oak_log", count: 64},
+        {Slot: 4b, id: "minecraft:oak_fence", count: 64},
+        {Slot: 5b, id: "minecraft:cobblestone_wall", count: 64},
+        {Slot: 6b, id: "minecraft:glass_pane", count: 64},
+        {Slot: 7b, id: "minecraft:oak_door", count: 64},
+        {Slot: 8b, id: "minecraft:torch", count: 2}
+    ]
+}

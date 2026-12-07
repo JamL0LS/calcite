@@ -1,0 +1,22 @@
+{
+  "criteria": {
+    "darkened": {
+      "trigger": "minecraft:effects_changed",
+      "conditions": {
+        "source": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "entity_type": "minecraft:warden"
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": "minecraft:sculk_shrieker",
+    "title": "Darkened",
+    "description": "Gets darkness from a warden",
+    "background": "minecraft:gui/advancements/backgrounds/stone"
+  }
+}

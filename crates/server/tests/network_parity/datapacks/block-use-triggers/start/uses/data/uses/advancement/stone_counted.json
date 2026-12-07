@@ -1,0 +1,17 @@
+{
+  "criteria": {
+    "placed": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            { "type": "minecraft:match_block", "blocks": "minecraft:stone" },
+            { "type": "minecraft:match_tool", "predicate": { "items": "minecraft:stone", "count": { "min": 2 } } },
+            { "type": "minecraft:entity_properties", "entity": "this", "predicate": { "flags": { "is_on_ground": true } } }
+          ]
+        }
+      }
+    }
+  }
+}

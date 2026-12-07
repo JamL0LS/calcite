@@ -1,0 +1,10 @@
+{
+  "criteria": {
+    "used": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": { "type": "minecraft:location_check", "predicate": { "smokey": true, "block": { "blocks": "minecraft:stone" } } }
+      }
+    }
+  }
+}

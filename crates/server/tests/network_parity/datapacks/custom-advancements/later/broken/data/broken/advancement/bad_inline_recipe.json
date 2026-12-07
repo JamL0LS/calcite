@@ -1,0 +1,14 @@
+{
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipes": [
+          {
+            "type": "minecraft:crafting_shapeless"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "pools": [
+    {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "minecraft:diamond"}], "condition": {"type": "minecraft:entity_scores", "entity": "this", "scores": {"points": {"min": 5}}}},
+    {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "minecraft:emerald"}], "condition": {"type": "minecraft:entity_scores", "entity": "this", "scores": {"points": 3, "other": {"max": 10}}}},
+    {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "minecraft:coal", "modifier": {"type": "minecraft:set_count", "count": {"type": "minecraft:score", "target": "this", "score": "points", "fallback": 7}}}]},
+    {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "minecraft:charcoal", "modifier": {"type": "minecraft:set_count", "count": {"type": "minecraft:score", "target": {"type": "minecraft:fixed", "name": "Global"}, "score": "points", "fallback": {"type": "minecraft:constant", "value": 2}}}}]},
+    {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "minecraft:iron_ingot", "modifier": {"type": "minecraft:set_count", "count": {"type": "minecraft:storage", "storage": "world:counts", "path": "iron", "fallback": 4}}}]},
+    {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "minecraft:copper_ingot", "modifier": {"type": "minecraft:set_count", "count": {"type": "minecraft:score", "target": {"type": "minecraft:context", "target": "this"}, "score": "other"}}}]},
+    {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "minecraft:gold_ingot"}], "condition": {"type": "minecraft:random_chance", "chance": {"type": "minecraft:storage", "storage": "world:counts", "path": "chance"}}},
+    {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "minecraft:stick"}], "condition": {"type": "minecraft:time_check", "clock": "minecraft:overworld", "value": {"min": 0}}},
+    {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "minecraft:bone"}], "condition": {"type": "minecraft:time_check", "clock": "minecraft:overworld", "period": 1, "value": 0}},
+    {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "minecraft:feather"}], "condition": {"type": "minecraft:time_check", "clock": "minecraft:the_end", "value": {"max": -1}}},
+    {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "minecraft:flint"}], "condition": {"type": "minecraft:int_value_check", "value": {"type": "minecraft:score", "target": {"type": "minecraft:fixed", "name": "Global"}, "score": "points"}, "test": {}}}
+  ]
+}

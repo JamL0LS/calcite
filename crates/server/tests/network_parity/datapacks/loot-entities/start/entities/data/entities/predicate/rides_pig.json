@@ -1,0 +1,1 @@
+{"type": "minecraft:entity_properties", "entity": "this", "predicate": {"vehicle": {"entity_type": "minecraft:pig", "entity_tags": {"all_of": ["mount"]}}}}

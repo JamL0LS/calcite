@@ -1,0 +1,18 @@
+[package]
+name = "calcite-registries"
+description = "Vanilla's world registries (RegistryDataLoader's world layer) decoded from the selected packs at startup: element codecs with DataFixerUpper's messages, their network encoding, and the fast forms the game reads"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+calcite-random.workspace = true
+calcite-codec.workspace = true
+calcite-data.workspace = true
+calcite-items.workspace = true
+calcite-java.workspace = true
+calcite-math.workspace = true
+calcite-nbt.workspace = true
+
+[lints]
+workspace = true

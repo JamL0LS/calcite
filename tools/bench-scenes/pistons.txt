@@ -1,0 +1,6 @@
+# 1,024 observer clocks, each firing a sticky piston that pushes and pulls a stone block.
+area 0 0 191 191
+grid 32 32 6 execute positioned {x} -60 {z} run setblock ~4 ~ ~ stone
+grid 32 32 6 execute positioned {x} -60 {z} run setblock ~3 ~ ~ sticky_piston[facing=east]
+grid 32 32 6 execute positioned {x} -60 {z} run setblock ~1 ~ ~ observer[facing=east]
+grid 32 32 6 execute positioned {x} -60 {z} run setblock ~2 ~ ~ observer[facing=west]

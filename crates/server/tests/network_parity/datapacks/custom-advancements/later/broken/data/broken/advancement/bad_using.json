@@ -1,0 +1,14 @@
+{
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "item": {
+          "components": {
+            "minecraft:damage": -1
+          }
+        }
+      }
+    }
+  }
+}

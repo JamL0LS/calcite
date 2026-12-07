@@ -1,0 +1,25 @@
+{
+  "description": "Worn",
+  "supported_items": "#minecraft:enchantable/foot_armor",
+  "weight": 1,
+  "max_level": 1,
+  "min_cost": {"base": 1, "per_level_above_first": 0},
+  "max_cost": {"base": 50, "per_level_above_first": 0},
+  "anvil_cost": 1,
+  "slots": ["feet"],
+  "effects": {
+    "minecraft:location_changed": [
+      {"effect": {"type": "minecraft:all_of", "effects": [
+        {"type": "minecraft:apply_mob_effect", "to_apply": "minecraft:resistance", "min_duration": 30, "max_duration": 30, "min_amplifier": 0, "max_amplifier": 0},
+        {"type": "minecraft:run_function", "function": "hits:shod"},
+        {"type": "minecraft:apply_exhaustion", "amount": 1.5}]},
+       "requirements": {"type": "minecraft:all_of", "terms": [
+         {"type": "minecraft:enchantment_active_check", "active": false},
+         {"type": "minecraft:entity_properties", "entity": "this", "predicate": {"equipment": {"feet": {"items": "minecraft:leather_boots"}}}}]}}
+    ],
+    "minecraft:tick": [
+      {"effect": {"type": "minecraft:run_function", "function": "hits:pulse"},
+       "requirements": {"type": "minecraft:entity_scores", "entity": "this", "scores": {"pulse": 1}}}
+    ]
+  }
+}

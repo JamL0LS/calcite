@@ -1,0 +1,1 @@
+{"type": "minecraft:entity_properties", "entity": "this", "predicate": {"effects": {"minecraft:speed": {"amplifier": 1, "duration": {"min": 100}, "ambient": false, "visible": true}}}}

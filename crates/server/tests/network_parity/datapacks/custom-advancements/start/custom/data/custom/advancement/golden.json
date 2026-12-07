@@ -1,0 +1,24 @@
+{
+  "parent": "custom:rewarded",
+  "criteria": {
+    "gold": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:gold_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": "minecraft:gold_ingot",
+    "title": "Golden",
+    "description": "Given by a reward"
+  },
+  "rewards": {
+    "experience": 3,
+    "function": "custom:golden"
+  }
+}

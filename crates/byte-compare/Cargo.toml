@@ -1,0 +1,6 @@
+[package]
+name = "calcite-byte-compare"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+description = "Compares and copies bytes for memcmp, bcmp, memcpy and memmove inside the server binary, so hot comparisons and copies skip the far call into libc."

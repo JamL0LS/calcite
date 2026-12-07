@@ -1,0 +1,25 @@
+{
+  "criteria": {
+    "bare_llama": {
+      "trigger": "minecraft:player_sheared_equipment",
+      "conditions": {
+        "item": {
+          "items": "#minecraft:wool_carpets"
+        },
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "minecraft:llama"
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": "minecraft:red_carpet",
+    "title": "Bare llama",
+    "description": "Shears a carpet off a llama",
+    "background": "minecraft:gui/advancements/backgrounds/stone"
+  }
+}

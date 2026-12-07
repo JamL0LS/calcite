@@ -1,0 +1,22 @@
+{
+    Pos: [0.5d, -60.0d, 0.5d],
+    Rotation: [-90.0f, 30.0f],
+    Dimension: "minecraft:overworld",
+    OnGround: 1b,
+    playerGameType: 1,
+    abilities: {
+        invulnerable: 1b,
+        flying: 0b,
+        mayfly: 1b,
+        instabuild: 1b,
+        mayBuild: 1b,
+        flySpeed: 0.05f,
+        walkSpeed: 0.1f
+    },
+    SelectedItemSlot: 0,
+    Inventory: [
+        {Slot: 0b, id: "minecraft:flint_and_steel", count: 1},
+        {Slot: 1b, id: "minecraft:fire_charge", count: 2},
+        {Slot: 2b, id: "minecraft:shears", count: 1}
+    ]
+}

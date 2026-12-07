@@ -1,0 +1,1 @@
+{"type": "minecraft:entity_properties", "entity": "this", "predicate": {"flags": {"is_on_ground": true, "is_sneaking": false, "is_sprinting": false, "is_swimming": false, "is_flying": false, "is_baby": false, "is_in_water": false, "is_fall_flying": false, "is_on_fire": false}}}

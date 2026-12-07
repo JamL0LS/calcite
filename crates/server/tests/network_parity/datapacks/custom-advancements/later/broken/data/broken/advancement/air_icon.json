@@ -1,0 +1,13 @@
+{
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "custom:root",
+  "display": {
+    "icon": "minecraft:air",
+    "title": "t",
+    "description": "d"
+  }
+}

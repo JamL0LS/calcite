@@ -1,0 +1,5 @@
+{
+  "type": "minecraft:slot_range",
+  "source": "killer",
+  "slots": "hotbar.*"
+}

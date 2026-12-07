@@ -1,0 +1,1 @@
+{"pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "minecraft:stone", "modifier": {"type": "minecraft:copy_custom_data", "source": "tool", "ops": []}}]}]}

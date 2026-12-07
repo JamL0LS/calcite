@@ -1,0 +1,23 @@
+{
+  "parent": "custom:root",
+  "criteria": {
+    "killed": {
+      "trigger": "minecraft:kill_mob_near_sculk_catalyst",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "entity_type": "minecraft:cow"
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": "minecraft:sculk_catalyst",
+    "title": "Cow",
+    "description": "Near a catalyst",
+    "announce_to_chat": false
+  }
+}

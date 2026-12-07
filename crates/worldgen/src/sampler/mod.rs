@@ -1,0 +1,278 @@
+mod combine;
+mod interpolated;
+mod islands;
+mod ops;
+mod point;
+mod slice;
+mod spline;
+mod volume;
+
+pub(crate) use spline::MAX_COORDINATES;
+
+pub(crate) use point::{leaky_relu, squeeze};
+pub(crate) use ops::{GradientNode, MapOp, ZipOp, round};
+
+use crate::context::Field;
+use crate::definition::Metric;
+use crate::noise::{NoiseStack, SimplexNoise};
+
+pub type NodeId = u32;
+
+#[derive(Debug)]
+pub enum Node {
+    Constant(f32),
+    Noise {
+        noise: u32,
+        xz_scale: f64,
+        y_scale: f64,
+    },
+    ShiftedXz {
+        shift_x: NodeId,
+        shift_z: NodeId,
+        noise: u32,
+        xz_scale: f64,
+        y_scale: f64,
+    },
+    ShiftedXyz {
+        shift: [NodeId; 3],
+        noise: u32,
+        xz_scale: f64,
+        y_scale: f64,
+    },
+    ShiftB(u32),
+    EndIslands,
+    Distance([i32; 3], Metric),
+    Gradient(GradientNode),
+    Map(NodeId, MapOp),
+    Zip(NodeId, NodeId, ZipOp),
+    External(Field, f32),
+    Abs(NodeId),
+    Square(NodeId),
+    Cube(NodeId),
+    LeakyRelu(NodeId, f32),
+    Negate(NodeId),
+    Squeeze(NodeId),
+    Add(NodeId, NodeId),
+    ConstAdd(NodeId, f32),
+    Sub(NodeId, NodeId),
+    ConstSub(f32, NodeId),
+    Mul(NodeId, NodeId),
+    ConstMul(NodeId, f32),
+    Div(NodeId, NodeId),
+    ConstDiv(f32, NodeId),
+    Min(NodeId, NodeId, f32),
+    ConstMin(NodeId, f32),
+    Max(NodeId, NodeId, f32),
+    ConstMax(NodeId, f32),
+    Clamp(NodeId, f32, f32),
+    Lerp(NodeId, NodeId, NodeId),
+    LerpConstFirst(NodeId, f32, NodeId),
+    LerpConstSecond(NodeId, NodeId, f32),
+    RangeChoice {
+        input: NodeId,
+        min: f32,
+        max: f32,
+        in_range: NodeId,
+        out_of_range: NodeId,
+    },
+    RangeChoiceConst {
+        input: NodeId,
+        min: f32,
+        max: f32,
+        in_range: f32,
+        out_of_range: f32,
+    },
+    IntervalSelect {
+        input: NodeId,
+        thresholds: Box<[f32]>,
+        functions: Box<[NodeId]>,
+    },
+    IntervalSelectSingle {
+        input: NodeId,
+        threshold: f32,
+        below: NodeId,
+        above: NodeId,
+    },
+    Cache {
+        id: u32,
+        input: NodeId,
+    },
+    BlendDensity(NodeId),
+    Interpolated {
+        input: NodeId,
+        cell_xz: i32,
+        cell_y: i32,
+        inverse_xz: f32,
+        inverse_y: f32,
+    },
+    SliceX(NodeId, i32),
+    SliceY(NodeId, i32),
+    SliceZ(NodeId, i32),
+    SliceXz(NodeId, i32, i32),
+    FindTopSurface {
+        density: NodeId,
+        upper_bound: NodeId,
+        lower_bound: i32,
+        cell_height: i32,
+    },
+    Spline(u32),
+}
+
+#[derive(Debug)]
+pub enum SplineNode {
+    Constant(f32),
+    Multipoint {
+        coordinate: usize,
+        locations: Box<[f32]>,
+        values: Box<[SplineNode]>,
+        derivatives: Box<[f32]>,
+    },
+}
+
+#[derive(Debug)]
+pub struct SplineProgram {
+    pub coordinates: Vec<NodeId>,
+    pub root: SplineNode,
+}
+
+#[derive(Debug, Default)]
+pub struct Program {
+    pub(crate) nodes: Vec<Node>,
+    pure: Vec<bool>,
+    maskable: Vec<bool>,
+    pub(crate) noises: Vec<NoiseStack>,
+    pub(crate) splines: Vec<SplineProgram>,
+    pub(crate) islands: Option<SimplexNoise>,
+}
+
+impl Program {
+    pub(crate) fn push(&mut self, node: Node) -> NodeId {
+        let id = NodeId::try_from(self.nodes.len()).expect("fewer than 2^32 samplers");
+        let pure = self.is_pure(&node);
+        let maskable = self.is_maskable(&node);
+        self.nodes.push(node);
+        self.pure.push(pure);
+        self.maskable.push(maskable);
+        id
+    }
+
+    fn is_maskable(&self, node: &Node) -> bool {
+        let maskable = |id: &NodeId| self.maskable[*id as usize];
+        match node {
+            Node::Noise { .. } => true,
+            Node::Abs(input)
+            | Node::Square(input)
+            | Node::Cube(input)
+            | Node::LeakyRelu(input, _)
+            | Node::Negate(input)
+            | Node::Squeeze(input)
+            | Node::Map(input, _)
+            | Node::ConstAdd(input, _)
+            | Node::ConstSub(_, input)
+            | Node::ConstMul(input, _)
+            | Node::ConstDiv(_, input)
+            | Node::ConstMin(input, _)
+            | Node::ConstMax(input, _)
+            | Node::Clamp(input, _, _)
+            | Node::RangeChoiceConst { input, .. } => maskable(input),
+            Node::Add(left, right)
+            | Node::Zip(left, right, _)
+            | Node::Sub(left, right)
+            | Node::Mul(left, right)
+            | Node::Div(left, right)
+            | Node::Min(left, right, _)
+            | Node::Max(left, right, _)
+            | Node::LerpConstFirst(left, _, right)
+            | Node::LerpConstSecond(left, right, _) => maskable(left) || maskable(right),
+            Node::Lerp(alpha, first, second) => maskable(alpha) || maskable(first) || maskable(second),
+            Node::RangeChoice {
+                input,
+                in_range,
+                out_of_range,
+                ..
+            } => maskable(input) || maskable(in_range) || maskable(out_of_range),
+            Node::IntervalSelect { input, functions, .. } => maskable(input) || functions.iter().any(maskable),
+            Node::IntervalSelectSingle { input, below, above, .. } => {
+                maskable(input) || maskable(below) || maskable(above)
+            }
+            _ => false,
+        }
+    }
+
+    pub(crate) fn maskable(&self, id: NodeId) -> bool {
+        self.maskable[id as usize]
+    }
+
+    fn is_pure(&self, node: &Node) -> bool {
+        let pure = |id: &NodeId| self.pure[*id as usize];
+        match node {
+            Node::Constant(_)
+            | Node::Noise { .. }
+            | Node::ShiftB(_)
+            | Node::EndIslands
+            | Node::Distance(..)
+            | Node::Gradient(_) => true,
+            Node::ShiftedXz { shift_x, shift_z, .. } => pure(shift_x) && pure(shift_z),
+            Node::ShiftedXyz { shift, .. } => shift.iter().all(pure),
+            Node::Abs(input)
+            | Node::Square(input)
+            | Node::Cube(input)
+            | Node::LeakyRelu(input, _)
+            | Node::Negate(input)
+            | Node::Squeeze(input)
+            | Node::Map(input, _)
+            | Node::ConstAdd(input, _)
+            | Node::ConstSub(_, input)
+            | Node::ConstMul(input, _)
+            | Node::ConstDiv(_, input)
+            | Node::ConstMin(input, _)
+            | Node::ConstMax(input, _)
+            | Node::Clamp(input, _, _)
+            | Node::RangeChoiceConst { input, .. } => pure(input),
+            Node::Add(left, right)
+            | Node::Zip(left, right, _)
+            | Node::Sub(left, right)
+            | Node::Mul(left, right)
+            | Node::Div(left, right)
+            | Node::Min(left, right, _)
+            | Node::Max(left, right, _)
+            | Node::LerpConstFirst(left, _, right)
+            | Node::LerpConstSecond(left, right, _) => pure(left) && pure(right),
+            Node::Lerp(alpha, first, second) => pure(alpha) && pure(first) && pure(second),
+            Node::RangeChoice {
+                input,
+                in_range,
+                out_of_range,
+                ..
+            } => pure(input) && pure(in_range) && pure(out_of_range),
+            Node::IntervalSelect { input, functions, .. } => pure(input) && functions.iter().all(pure),
+            Node::IntervalSelectSingle { input, below, above, .. } => pure(input) && pure(below) && pure(above),
+            Node::External(..)
+            | Node::Cache { .. }
+            | Node::BlendDensity(_)
+            | Node::Interpolated { .. }
+            | Node::SliceX(..)
+            | Node::SliceY(..)
+            | Node::SliceZ(..)
+            | Node::SliceXz(..)
+            | Node::FindTopSurface { .. }
+            | Node::Spline(_) => false,
+        }
+    }
+
+    pub(crate) fn pure(&self, id: NodeId) -> bool {
+        self.pure[id as usize]
+    }
+
+    pub(crate) fn push_noise(&mut self, noise: NoiseStack) -> u32 {
+        let id = u32::try_from(self.noises.len()).expect("fewer than 2^32 noises");
+        self.noises.push(noise);
+        id
+    }
+
+    fn islands(&self) -> &SimplexNoise {
+        self.islands
+            .as_ref()
+            .expect("end islands are seeded when they are compiled")
+    }
+}

@@ -1,0 +1,18 @@
+[package]
+name = "calcite-nbt"
+description = "Vanilla's binary NBT format: reading with its size and depth limits, and writing"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+calcite-java.workspace = true
+
+[dev-dependencies]
+calcite-parity.workspace = true
+calcite-random.workspace = true
+calcite-vanilla.workspace = true
+flate2.workspace = true
+
+[lints]
+workspace = true

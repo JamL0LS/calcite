@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "gems",
+  "show_notification": false,
+  "pattern": [
+    "# ",
+    " #"
+  ],
+  "key": {
+    "#": "#minecraft:logs"
+  },
+  "result": {
+    "id": "minecraft:stick",
+    "components": {
+      "minecraft:custom_name": "Wand",
+      "!minecraft:max_stack_size": {}
+    }
+  }
+}

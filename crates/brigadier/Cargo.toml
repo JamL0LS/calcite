@@ -1,0 +1,13 @@
+[package]
+name = "calcite-brigadier"
+description = "Mojang's Brigadier command parser: string reader, syntax errors, command trees, parsing and usage text"
+version.workspace = true
+license = "MIT"
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+calcite-java.workspace = true
+
+[lints]
+workspace = true

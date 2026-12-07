@@ -1,0 +1,1 @@
+{"type": "minecraft:entity_properties", "entity": "this", "predicate": {"movement": {"horizontal_speed": {"max": 0.01}, "vertical_speed": {"max": 0.01}, "fall_distance": {"max": 0.5}}}}

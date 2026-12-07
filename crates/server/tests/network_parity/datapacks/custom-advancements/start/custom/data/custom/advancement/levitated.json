@@ -1,0 +1,23 @@
+{
+  "parent": "custom:root",
+  "criteria": {
+    "floated": {
+      "trigger": "minecraft:levitation",
+      "conditions": {
+        "distance": {
+          "horizontal": {
+            "max": 1
+          }
+        },
+        "duration": {
+          "min": 3
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": "minecraft:feather",
+    "title": "Levitated",
+    "description": "Floats for three ticks"
+  }
+}

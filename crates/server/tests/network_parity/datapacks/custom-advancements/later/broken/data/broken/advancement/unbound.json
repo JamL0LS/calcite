@@ -1,0 +1,10 @@
+{
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipes": "broken:nothing"
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+[
+  {
+    "block_state_provider": {
+      "type": "minecraft:rule_based",
+      "fallback": {
+        "type": "minecraft:rule_based",
+        "rules": [
+          {
+            "if_true": {"type": "minecraft:matching_fluids", "offset": [0, 1, 0], "fluids": "minecraft:water"},
+            "then": {"id": "minecraft:glass"}
+          }
+        ]
+      },
+      "rules": [
+        {
+          "if_true": {
+            "type": "minecraft:all_of",
+            "predicates": [
+              {"type": "minecraft:matching_blocks", "blocks": "minecraft:oak_planks"},
+              {"type": "minecraft:not", "predicate": {"type": "minecraft:solid", "offset": [0, 1, 0]}},
+              {"type": "minecraft:has_sturdy_face", "offset": [0, -1, 0], "direction": "up"}
+            ]
+          },
+          "then": {"type": "minecraft:rotated", "state": {"id": "minecraft:oak_log"}, "direction": "east"}
+        }
+      ]
+    },
+    "sound": "minecraft:block.stone.place"
+  },
+  {
+    "block_state_provider": {"id": "minecraft:gold_block"},
+    "disallowed_faces": ["up"],
+    "consume_on_use": false
+  }
+]

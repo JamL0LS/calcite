@@ -1,0 +1,13 @@
+{
+    Pos: [0.5d, -60.0d, 0.5d],
+    Rotation: [0.0f, 30.0f],
+    Dimension: "minecraft:overworld",
+    OnGround: 1b,
+    playerGameType: 2,
+    SelectedItemSlot: 0,
+    Inventory: [
+        {Slot: 0b, id: "minecraft:diamond_pickaxe", count: 1, components: {"minecraft:enchantments": {"minecraft:efficiency": 5}, "minecraft:can_break": {blocks: "minecraft:packed_ice"}}},
+        {Slot: 1b, id: "minecraft:stone", count: 8, components: {"minecraft:can_place_on": {blocks: "minecraft:grass_block"}}},
+        {Slot: 2b, id: "minecraft:stone", count: 8}
+    ]
+}

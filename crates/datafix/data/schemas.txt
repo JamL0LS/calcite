@@ -1,0 +1,883 @@
+# Where typed data sits in each version's saved files, as vanilla's datafix schemas describe it.
+# A fix finds what it changes (every item stack, every entity of an id) by walking the data with
+# the schema of the version just before it, so these must match vanilla's schemas exactly.
+#
+# Each "schema <version>[.<sub>]" starts from the one before it and lists only what changed.
+#   type <name> = <shape>          where data of that type keeps its typed parts
+#   entity <id> [= <shape>]        an entity id and its typed fields (none given: nothing typed)
+#   block_entity <id> [= <shape>]  the same for block entities
+#   remove entity <id>, rename entity <old> to <new>, clear entities   (and the block_entity forms)
+#   let <name> = <shape>           a shape reused later as $name
+#
+# Shapes:
+#   any, string, int     untyped, or a plain string or number
+#   id                   a resource id, given the minecraft: namespace when read
+#   <type name>          data of that type, like item_stack or block_name
+#   [s]                  a list of s
+#   {s}  {k = s}         a compound whose values are s (and whose keys are k)
+#   (name s, name! s)    fields of a compound, optional unless marked !
+#   a | b                a if it reads, else b
+#   a & b                both a and b
+#   choice <key> string|id entities|block_entities|{<option> s, ...}
+#                        the shape picked by the value of <key> (id: namespaced when read)
+#   hook <name> s        s with one of vanilla's read hooks in front
+
+schema 99
+let throwable = (inTile block_name)
+let minecart = (DisplayTile block_name)
+let inventory = (Items [item_stack])
+let sign = (Text1 text_component, Text2 text_component, Text3 text_component, Text4 text_component, FilteredText1 text_component, FilteredText2 text_component, FilteredText3 text_component, FilteredText4 text_component)
+let item_tag = (EntityTag entity_tree, BlockEntityTag block_entity, CanDestroy [block_name], CanPlaceOn [block_name], Items [item_stack], ChargedProjectiles [item_stack], pages [text_component], filtered_pages {text_component}, display (Name text_component, Lore [text_component]))
+entity Item = (Item item_stack)
+entity XPOrb
+entity ThrownEgg = $throwable
+entity LeashKnot
+entity Painting
+entity Arrow = $throwable
+entity TippedArrow = $throwable
+entity SpectralArrow = $throwable
+entity Snowball = $throwable
+entity Fireball = $throwable
+entity SmallFireball = $throwable
+entity ThrownEnderpearl = $throwable
+entity EyeOfEnderSignal
+entity ThrownPotion = (inTile block_name, Potion item_stack)
+entity ThrownExpBottle = $throwable
+entity ItemFrame = (Item item_stack)
+entity WitherSkull = $throwable
+entity PrimedTnt
+entity FallingSand = (Block block_name, TileEntityData block_entity)
+entity FireworksRocketEntity = (FireworksItem item_stack)
+entity Boat
+entity Minecart = (DisplayTile block_name, Items [item_stack])
+entity MinecartRideable = $minecart
+entity MinecartChest = (DisplayTile block_name, Items [item_stack])
+entity MinecartFurnace = $minecart
+entity MinecartTNT = $minecart
+entity MinecartSpawner = $minecart & untagged_spawner
+entity MinecartHopper = (DisplayTile block_name, Items [item_stack])
+entity MinecartCommandBlock = (DisplayTile block_name, LastOutput text_component)
+entity ArmorStand
+entity Creeper
+entity Skeleton
+entity Spider
+entity Giant
+entity Zombie
+entity Slime
+entity Ghast
+entity PigZombie
+entity Enderman = (carried block_name)
+entity CaveSpider
+entity Silverfish
+entity Blaze
+entity LavaSlime
+entity EnderDragon
+entity WitherBoss
+entity Bat
+entity Witch
+entity Endermite
+entity Guardian
+entity Pig
+entity Sheep
+entity Cow
+entity Chicken
+entity Squid
+entity Wolf
+entity MushroomCow
+entity SnowMan
+entity Ozelot
+entity VillagerGolem
+entity EntityHorse = (Items [item_stack], ArmorItem item_stack, SaddleItem item_stack)
+entity Rabbit
+entity Villager = (Inventory [item_stack], Offers (Recipes [villager_trade]))
+entity EnderCrystal
+entity AreaEffectCloud = (Particle particle)
+entity ShulkerBullet
+entity DragonFireball
+entity Shulker
+block_entity Furnace = $inventory
+block_entity Chest = $inventory
+block_entity EnderChest
+block_entity RecordPlayer = (RecordItem item_stack)
+block_entity Trap = $inventory
+block_entity Dropper = $inventory
+block_entity Sign = $sign
+block_entity MobSpawner = untagged_spawner
+block_entity Music
+block_entity Piston
+block_entity Cauldron = $inventory
+block_entity EnchantTable
+block_entity Airportal
+block_entity Control = (LastOutput text_component)
+block_entity Beacon
+block_entity Skull = (custom_name text_component)
+block_entity DLDetector
+block_entity Hopper = $inventory
+block_entity Comparator
+block_entity FlowerPot = (Item int | item_name)
+block_entity Banner = (CustomName text_component)
+block_entity Structure
+block_entity EndGateway
+type level = (CustomBossEvents {(Name text_component)}) & lightweight_level
+type lightweight_level = any
+type player = (Inventory [item_stack], EnderItems [item_stack])
+type chunk = (Level! (Entities [entity_tree], TileEntities [block_entity | any], TileTicks [(i! block_name)]))
+type block_entity = (components data_components) & choice id string block_entities
+type entity_tree = (Riding entity_tree) & entity
+type entity_name = id
+type entity = entity_equipment & (CustomName string) & choice id string entities
+type item_stack = hook item_names_99 (id int | item_name, tag $item_tag)
+type options = any
+type block_name = int | id
+type item_name = id
+type stats = any
+type saved_data/command_storage = any
+type saved_data/custom_boss_events = (data {(Name text_component)})
+type saved_data/ender_dragon_fight = any
+type saved_data/game_rules = any
+type saved_data/tickets = any
+type saved_data/map_data = (data (banners [(Name text_component)]))
+type saved_data/idcounts = any
+type saved_data/raids = any
+type saved_data/random_sequences = any
+type saved_data/scheduled_events = any
+type saved_data/scoreboard = (data (Objectives [objective], Teams [team], PlayerScores [(display text_component)]))
+type saved_data/stopwatches = any
+type saved_data/structure_feature_indices = (data (Features {structure_feature}))
+type saved_data/wandering_trader = any
+type saved_data/weather = any
+type saved_data/world_border = any
+type saved_data/world_clocks = any
+type saved_data/world_gen_settings = (data! world_gen_settings)
+type debug_profile = any
+type structure_feature = any
+type objective = any
+type team = (MemberNamePrefix text_component, MemberNameSuffix text_component, DisplayName text_component)
+type untagged_spawner = any
+type poi_chunk = any
+type world_gen_settings = any
+type entity_chunk = (Entities [entity_tree])
+type data_components = any
+type villager_trade = (buy item_stack, buyB item_stack, sell item_stack)
+type particle = string
+type text_component = string
+type structure = (entities [(nbt entity_tree)], blocks [(nbt block_entity)], palette [block_state], palettes [[block_state]])
+type block_state = any
+type flat_block_state = any
+type entity_equipment = (Equipment [item_stack])
+
+schema 100
+type entity_equipment = (ArmorItems [item_stack], HandItems [item_stack], body_armor_item item_stack, saddle item_stack)
+
+schema 102
+type item_stack = hook item_names_99 (id item_name, tag $item_tag)
+
+schema 106
+type untagged_spawner = (SpawnPotentials [(Entity! entity_tree)], SpawnData entity_tree)
+
+schema 107
+remove entity Minecart
+
+schema 135
+type player = (RootVehicle (Entity entity_tree), ender_pearls [entity_tree], Inventory [item_stack], EnderItems [item_stack])
+type entity_tree = (Passengers [entity_tree]) & entity
+
+schema 143
+remove entity TippedArrow
+
+schema 501
+entity PolarBear
+
+schema 700
+entity ElderGuardian
+
+schema 701
+entity WitherSkeleton
+entity Stray
+
+schema 702
+entity ZombieVillager = (Offers (Recipes [villager_trade]))
+entity Husk
+
+schema 703
+remove entity EntityHorse
+entity Horse = (ArmorItem item_stack, SaddleItem item_stack)
+entity Donkey = (Items [item_stack], SaddleItem item_stack)
+entity Mule = (Items [item_stack], SaddleItem item_stack)
+entity ZombieHorse = (SaddleItem item_stack)
+entity SkeletonHorse = (SaddleItem item_stack)
+
+schema 704
+rename block_entity Airportal to minecraft:end_portal
+rename block_entity Banner to minecraft:banner
+rename block_entity Beacon to minecraft:beacon
+rename block_entity Cauldron to minecraft:brewing_stand
+rename block_entity Chest to minecraft:chest
+rename block_entity Comparator to minecraft:comparator
+rename block_entity Control to minecraft:command_block
+rename block_entity DLDetector to minecraft:daylight_detector
+rename block_entity Dropper to minecraft:dropper
+rename block_entity EnchantTable to minecraft:enchanting_table
+rename block_entity EndGateway to minecraft:end_gateway
+rename block_entity EnderChest to minecraft:ender_chest
+rename block_entity FlowerPot to minecraft:flower_pot
+rename block_entity Furnace to minecraft:furnace
+rename block_entity Hopper to minecraft:hopper
+rename block_entity MobSpawner to minecraft:mob_spawner
+rename block_entity Music to minecraft:noteblock
+rename block_entity Piston to minecraft:piston
+rename block_entity RecordPlayer to minecraft:jukebox
+rename block_entity Sign to minecraft:sign
+rename block_entity Skull to minecraft:skull
+rename block_entity Structure to minecraft:structure_block
+rename block_entity Trap to minecraft:dispenser
+type block_entity = (components data_components) & choice id id block_entities
+type item_stack = hook item_names_704 (id item_name, tag $item_tag)
+
+schema 705
+clear entities
+entity minecraft:area_effect_cloud = (Particle particle)
+entity minecraft:armor_stand
+entity minecraft:arrow = $throwable
+entity minecraft:bat
+entity minecraft:blaze
+entity minecraft:boat
+entity minecraft:cave_spider
+entity minecraft:chest_minecart = (DisplayTile block_name, Items [item_stack])
+entity minecraft:chicken
+entity minecraft:commandblock_minecart = (DisplayTile block_name, LastOutput text_component)
+entity minecraft:cow
+entity minecraft:creeper
+entity minecraft:donkey = (Items [item_stack], SaddleItem item_stack)
+entity minecraft:dragon_fireball
+entity minecraft:egg = $throwable
+entity minecraft:elder_guardian
+entity minecraft:ender_crystal
+entity minecraft:ender_dragon
+entity minecraft:enderman = (carried block_name)
+entity minecraft:endermite
+entity minecraft:ender_pearl = $throwable
+entity minecraft:eye_of_ender_signal
+entity minecraft:falling_block = (Block block_name, TileEntityData block_entity)
+entity minecraft:fireball = $throwable
+entity minecraft:fireworks_rocket = (FireworksItem item_stack)
+entity minecraft:furnace_minecart = $minecart
+entity minecraft:ghast
+entity minecraft:giant
+entity minecraft:guardian
+entity minecraft:hopper_minecart = (DisplayTile block_name, Items [item_stack])
+entity minecraft:horse = (ArmorItem item_stack, SaddleItem item_stack)
+entity minecraft:husk
+entity minecraft:item = (Item item_stack)
+entity minecraft:item_frame = (Item item_stack)
+entity minecraft:leash_knot
+entity minecraft:magma_cube
+entity minecraft:minecart = $minecart
+entity minecraft:mooshroom
+entity minecraft:mule = (Items [item_stack], SaddleItem item_stack)
+entity minecraft:ocelot
+entity minecraft:painting
+entity minecraft:parrot
+entity minecraft:pig
+entity minecraft:polar_bear
+entity minecraft:potion = (Potion item_stack, inTile block_name)
+entity minecraft:rabbit
+entity minecraft:sheep
+entity minecraft:shulker
+entity minecraft:shulker_bullet
+entity minecraft:silverfish
+entity minecraft:skeleton
+entity minecraft:skeleton_horse = (SaddleItem item_stack)
+entity minecraft:slime
+entity minecraft:small_fireball = $throwable
+entity minecraft:snowball = $throwable
+entity minecraft:snowman
+entity minecraft:spawner_minecart = $minecart & untagged_spawner
+entity minecraft:spectral_arrow = $throwable
+entity minecraft:spider
+entity minecraft:squid
+entity minecraft:stray
+entity minecraft:tnt
+entity minecraft:tnt_minecart = $minecart
+entity minecraft:villager = (Inventory [item_stack], Offers (Recipes [villager_trade]))
+entity minecraft:villager_golem
+entity minecraft:witch
+entity minecraft:wither
+entity minecraft:wither_skeleton
+entity minecraft:wither_skull = $throwable
+entity minecraft:wolf
+entity minecraft:xp_bottle = $throwable
+entity minecraft:xp_orb
+entity minecraft:zombie
+entity minecraft:zombie_horse = (SaddleItem item_stack)
+entity minecraft:zombie_pigman
+entity minecraft:zombie_villager = (Offers (Recipes [villager_trade]))
+entity minecraft:evocation_fangs
+entity minecraft:evocation_illager
+entity minecraft:illusion_illager
+entity minecraft:llama = (Items [item_stack], SaddleItem item_stack, DecorItem item_stack)
+entity minecraft:llama_spit
+entity minecraft:vex
+entity minecraft:vindication_illager
+type entity = entity_equipment & (CustomName string) & choice id id entities
+type item_stack = hook item_names_705 (id item_name, tag $item_tag)
+
+schema 808
+block_entity minecraft:shulker_box = $inventory
+
+schema 1022
+type recipe = id
+type player = (RootVehicle (Entity entity_tree), ender_pearls [entity_tree], Inventory [item_stack], EnderItems [item_stack], ShoulderEntityLeft entity_tree, ShoulderEntityRight entity_tree, recipeBook (recipes [recipe], toBeDisplayed [recipe]))
+type hotbar = {[item_stack]}
+
+schema 1125
+block_entity minecraft:bed
+type advancements = (minecraft:adventure/adventuring_time (criteria {biome = string}), minecraft:adventure/kill_a_mob (criteria {entity_name = string}), minecraft:adventure/kill_all_mobs (criteria {entity_name = string}), minecraft:husbandry/bred_all_animals (criteria {entity_name = string}))
+type biome = id
+type entity_name = id
+
+schema 1451
+block_entity minecraft:trapped_chest = $inventory
+
+schema 1451.1
+type chunk = (Level! (Entities [entity_tree], TileEntities [block_entity | any], TileTicks [(i! block_name)], Sections [(Palette [block_state])]))
+
+schema 1451.2
+block_entity minecraft:piston = (blockState block_state)
+
+schema 1451.3
+entity minecraft:egg
+entity minecraft:ender_pearl
+entity minecraft:fireball
+entity minecraft:potion = (Potion item_stack)
+entity minecraft:small_fireball
+entity minecraft:snowball
+entity minecraft:wither_skull
+entity minecraft:xp_bottle
+entity minecraft:arrow = (inBlockState block_state)
+entity minecraft:enderman = (carriedBlockState block_state)
+entity minecraft:falling_block = (BlockState block_state, TileEntityData block_entity)
+entity minecraft:spectral_arrow = (inBlockState block_state)
+entity minecraft:chest_minecart = (DisplayState block_state, Items [item_stack])
+entity minecraft:commandblock_minecart = (DisplayState block_state, LastOutput text_component)
+entity minecraft:furnace_minecart = (DisplayState block_state)
+entity minecraft:hopper_minecart = (DisplayState block_state, Items [item_stack])
+entity minecraft:minecart = (DisplayState block_state)
+entity minecraft:spawner_minecart = (DisplayState block_state) & untagged_spawner
+entity minecraft:tnt_minecart = (DisplayState block_state)
+
+schema 1451.4
+type block_name = id
+
+schema 1451.5
+remove block_entity minecraft:flower_pot
+remove block_entity minecraft:noteblock
+
+schema 1451.6
+let item_stats = {item_name = int}
+type stats = (stats (minecraft:mined {block_name = int}, minecraft:crafted $item_stats, minecraft:used $item_stats, minecraft:broken $item_stats, minecraft:picked_up $item_stats, minecraft:dropped $item_stats, minecraft:killed {entity_name = int}, minecraft:killed_by {entity_name = int}, minecraft:custom {id = int}))
+type objective = hook objective (CriteriaType choice type string {minecraft:mined (id block_name), minecraft:crafted (id item_name), minecraft:used (id item_name), minecraft:broken (id item_name), minecraft:picked_up (id item_name), minecraft:dropped (id item_name), minecraft:killed (id entity_name), minecraft:killed_by (id entity_name), minecraft:custom (id id), _special (id string)}, DisplayName text_component)
+
+schema 1458
+let nameable = (CustomName text_component)
+let nameable_inventory = (Items [item_stack], CustomName text_component)
+type entity = entity_equipment & (CustomName text_component) & choice id id entities
+block_entity minecraft:beacon = $nameable
+block_entity minecraft:banner = $nameable
+block_entity minecraft:brewing_stand = $nameable_inventory
+block_entity minecraft:chest = $nameable_inventory
+block_entity minecraft:trapped_chest = $nameable_inventory
+block_entity minecraft:dispenser = $nameable_inventory
+block_entity minecraft:dropper = $nameable_inventory
+block_entity minecraft:enchanting_table = $nameable
+block_entity minecraft:furnace = $nameable_inventory
+block_entity minecraft:hopper = $nameable_inventory
+block_entity minecraft:shulker_box = $nameable_inventory
+
+schema 1460
+clear entities
+entity minecraft:area_effect_cloud = (Particle particle)
+entity minecraft:armor_stand
+entity minecraft:arrow = (inBlockState block_state)
+entity minecraft:bat
+entity minecraft:blaze
+entity minecraft:boat
+entity minecraft:cave_spider
+entity minecraft:chest_minecart = (DisplayState block_state, Items [item_stack])
+entity minecraft:chicken
+entity minecraft:commandblock_minecart = (DisplayState block_state, LastOutput text_component)
+entity minecraft:cow
+entity minecraft:creeper
+entity minecraft:donkey = (Items [item_stack], SaddleItem item_stack)
+entity minecraft:dragon_fireball
+entity minecraft:egg
+entity minecraft:elder_guardian
+entity minecraft:ender_crystal
+entity minecraft:ender_dragon
+entity minecraft:enderman = (carriedBlockState block_state)
+entity minecraft:endermite
+entity minecraft:ender_pearl
+entity minecraft:evocation_fangs
+entity minecraft:evocation_illager
+entity minecraft:eye_of_ender_signal
+entity minecraft:falling_block = (BlockState block_state, TileEntityData block_entity)
+entity minecraft:fireball
+entity minecraft:fireworks_rocket = (FireworksItem item_stack)
+entity minecraft:furnace_minecart = (DisplayState block_state)
+entity minecraft:ghast
+entity minecraft:giant
+entity minecraft:guardian
+entity minecraft:hopper_minecart = (DisplayState block_state, Items [item_stack])
+entity minecraft:horse = (ArmorItem item_stack, SaddleItem item_stack)
+entity minecraft:husk
+entity minecraft:illusion_illager
+entity minecraft:item = (Item item_stack)
+entity minecraft:item_frame = (Item item_stack)
+entity minecraft:leash_knot
+entity minecraft:llama = (Items [item_stack], SaddleItem item_stack, DecorItem item_stack)
+entity minecraft:llama_spit
+entity minecraft:magma_cube
+entity minecraft:minecart = (DisplayState block_state)
+entity minecraft:mooshroom
+entity minecraft:mule = (Items [item_stack], SaddleItem item_stack)
+entity minecraft:ocelot
+entity minecraft:painting
+entity minecraft:parrot
+entity minecraft:pig
+entity minecraft:polar_bear
+entity minecraft:potion = (Potion item_stack)
+entity minecraft:rabbit
+entity minecraft:sheep
+entity minecraft:shulker
+entity minecraft:shulker_bullet
+entity minecraft:silverfish
+entity minecraft:skeleton
+entity minecraft:skeleton_horse = (SaddleItem item_stack)
+entity minecraft:slime
+entity minecraft:small_fireball
+entity minecraft:snowball
+entity minecraft:snowman
+entity minecraft:spawner_minecart = (DisplayState block_state) & untagged_spawner
+entity minecraft:spectral_arrow = (inBlockState block_state)
+entity minecraft:spider
+entity minecraft:squid
+entity minecraft:stray
+entity minecraft:tnt
+entity minecraft:tnt_minecart = (DisplayState block_state)
+entity minecraft:vex
+entity minecraft:villager = (Inventory [item_stack], Offers (Recipes [villager_trade]))
+entity minecraft:villager_golem
+entity minecraft:vindication_illager
+entity minecraft:witch
+entity minecraft:wither
+entity minecraft:wither_skeleton
+entity minecraft:wither_skull
+entity minecraft:wolf
+entity minecraft:xp_bottle
+entity minecraft:xp_orb
+entity minecraft:zombie
+entity minecraft:zombie_horse = (SaddleItem item_stack)
+entity minecraft:zombie_pigman
+entity minecraft:zombie_villager = (Offers (Recipes [villager_trade]))
+clear block_entities
+block_entity minecraft:furnace = $nameable_inventory
+block_entity minecraft:chest = $nameable_inventory
+block_entity minecraft:trapped_chest = $nameable_inventory
+block_entity minecraft:ender_chest
+block_entity minecraft:jukebox = (RecordItem item_stack)
+block_entity minecraft:dispenser = $nameable_inventory
+block_entity minecraft:dropper = $nameable_inventory
+block_entity minecraft:sign = $sign
+block_entity minecraft:mob_spawner = untagged_spawner
+block_entity minecraft:piston = (blockState block_state)
+block_entity minecraft:brewing_stand = $nameable_inventory
+block_entity minecraft:enchanting_table = $nameable
+block_entity minecraft:end_portal
+block_entity minecraft:beacon = $nameable
+block_entity minecraft:skull = (custom_name text_component)
+block_entity minecraft:daylight_detector
+block_entity minecraft:hopper = $nameable_inventory
+block_entity minecraft:comparator
+block_entity minecraft:banner = $nameable
+block_entity minecraft:structure_block
+block_entity minecraft:end_gateway
+block_entity minecraft:command_block = (LastOutput text_component)
+block_entity minecraft:shulker_box = $nameable_inventory
+block_entity minecraft:bed
+
+schema 1466
+type chunk = (Level! (Entities [entity_tree], TileEntities [block_entity | any], TileTicks [(i! block_name)], Sections [(Palette [block_state])], Structures (Starts {structure_feature})))
+block_entity DUMMY
+
+schema 1470
+entity minecraft:turtle
+entity minecraft:cod_mob
+entity minecraft:tropical_fish
+entity minecraft:salmon_mob
+entity minecraft:puffer_fish
+entity minecraft:phantom
+entity minecraft:dolphin
+entity minecraft:drowned
+entity minecraft:trident = (inBlockState block_state, Trident item_stack)
+
+schema 1481
+block_entity minecraft:conduit
+
+schema 1483
+rename entity minecraft:puffer_fish to minecraft:pufferfish
+
+schema 1486
+rename entity minecraft:cod_mob to minecraft:cod
+rename entity minecraft:salmon_mob to minecraft:salmon
+
+schema 1488
+block_entity minecraft:command_block = (CustomName text_component, LastOutput text_component)
+
+schema 1510
+rename entity minecraft:commandblock_minecart to minecraft:command_block_minecart
+rename entity minecraft:ender_crystal to minecraft:end_crystal
+rename entity minecraft:snowman to minecraft:snow_golem
+rename entity minecraft:evocation_illager to minecraft:evoker
+rename entity minecraft:evocation_fangs to minecraft:evoker_fangs
+rename entity minecraft:illusion_illager to minecraft:illusioner
+rename entity minecraft:vindication_illager to minecraft:vindicator
+rename entity minecraft:villager_golem to minecraft:iron_golem
+rename entity minecraft:xp_orb to minecraft:experience_orb
+rename entity minecraft:xp_bottle to minecraft:experience_bottle
+rename entity minecraft:eye_of_ender_signal to minecraft:eye_of_ender
+rename entity minecraft:fireworks_rocket to minecraft:firework_rocket
+
+schema 1800
+entity minecraft:panda
+entity minecraft:pillager = (Inventory [item_stack])
+
+schema 1801
+entity minecraft:illager_beast
+
+schema 1904
+entity minecraft:cat
+
+schema 1906
+block_entity minecraft:barrel = $nameable_inventory
+block_entity minecraft:smoker = $nameable_inventory
+block_entity minecraft:blast_furnace = $nameable_inventory
+block_entity minecraft:lectern = (Book item_stack)
+block_entity minecraft:bell
+
+schema 1909
+block_entity minecraft:jigsaw = (final_state flat_block_state)
+
+schema 1920
+block_entity minecraft:campfire = $inventory
+
+schema 1928
+remove entity minecraft:illager_beast
+entity minecraft:ravager
+
+schema 1929
+entity minecraft:wandering_trader = (Inventory [item_stack], Offers (Recipes [villager_trade]))
+entity minecraft:trader_llama = (Items [item_stack], SaddleItem item_stack, DecorItem item_stack)
+
+schema 1931
+entity minecraft:fox
+
+schema 2100
+entity minecraft:bee
+entity minecraft:bee_stinger
+block_entity minecraft:beehive = (Bees [(EntityData entity_tree)])
+
+schema 2501
+let furnace = (Items [item_stack], CustomName text_component, RecipesUsed {recipe = int})
+block_entity minecraft:furnace = $furnace
+block_entity minecraft:smoker = $furnace
+block_entity minecraft:blast_furnace = $furnace
+
+schema 2502
+entity minecraft:hoglin
+
+schema 2505
+entity minecraft:piglin = (Inventory [item_stack])
+
+schema 2509
+remove entity minecraft:zombie_pigman
+entity minecraft:zombified_piglin
+
+schema 2511.1
+entity minecraft:potion = (Item item_stack)
+
+schema 2519
+entity minecraft:strider
+
+schema 2522
+entity minecraft:zoglin
+
+schema 2551
+type world_gen_settings = (dimensions! {id = (generator! choice type string {minecraft:debug any, minecraft:flat (settings (biome biome, layers [(block block_name)])), minecraft:noise (biome_source choice type string {minecraft:fixed (biome! biome), minecraft:multi_noise [(biome! biome)], minecraft:checkerboard (biomes! [biome]), minecraft:vanilla_layered any, minecraft:the_end any}, settings string | (default_block block_name, default_fluid block_name))})})
+
+schema 2568
+entity minecraft:piglin_brute
+
+schema 2571
+entity minecraft:goat
+
+schema 2684
+let listener = (listener (event (game_event game_event_name)))
+type game_event_name = id
+block_entity minecraft:sculk_sensor = $listener
+
+schema 2686
+entity minecraft:axolotl
+
+schema 2688
+entity minecraft:glow_squid
+entity minecraft:glow_item_frame = (Item item_stack)
+
+schema 2704
+entity minecraft:goat
+
+schema 2707
+entity minecraft:marker
+
+schema 2831
+type untagged_spawner = (SpawnPotentials [(data! (entity! entity_tree))], SpawnData (entity! entity_tree))
+
+schema 2832
+type chunk = (Level! (Entities [entity_tree], TileEntities [block_entity | any], TileTicks [(i! block_name)], Sections [(biomes (palette [biome]), block_states (palette [block_state]))], Structures (Starts {structure_feature})))
+type multi_noise_biome_source_parameter_list = id
+type world_gen_settings = (dimensions! {id = (generator! choice type string {minecraft:debug any, minecraft:flat (settings (biome biome, layers [(block block_name)])), minecraft:noise (biome_source choice type string {minecraft:fixed (biome! biome), minecraft:multi_noise (preset! multi_noise_biome_source_parameter_list) | [(biome! biome)], minecraft:checkerboard (biomes! [biome]), minecraft:the_end any}, settings string | (default_block block_name, default_fluid block_name))})})
+
+schema 2842
+type chunk = (entities [entity_tree], block_entities [block_entity | any], block_ticks [(i! block_name)], sections [(biomes (palette [biome]), block_states (palette [block_state]))], structures (starts {structure_feature}))
+
+schema 3076
+block_entity minecraft:sculk_catalyst
+
+schema 3078
+entity minecraft:frog
+entity minecraft:tadpole
+block_entity minecraft:sculk_shrieker = $listener
+
+schema 3081
+entity minecraft:warden = $listener
+
+schema 3082
+entity minecraft:chest_boat = $inventory
+
+schema 3083
+entity minecraft:allay = (Inventory [item_stack], listener (event (game_event game_event_name)))
+
+schema 3202
+block_entity minecraft:hanging_sign = $sign
+
+schema 3203
+entity minecraft:camel
+
+schema 3204
+block_entity minecraft:chiseled_bookshelf = $inventory
+
+schema 3325
+entity minecraft:item_display = (item item_stack)
+entity minecraft:block_display = (block_state block_state)
+entity minecraft:text_display = (text text_component)
+
+schema 3326
+entity minecraft:sniffer
+
+schema 3327
+block_entity minecraft:decorated_pot = (shards [item_name], item item_stack)
+block_entity minecraft:suspicious_sand = (item item_stack)
+
+schema 3328
+entity minecraft:interaction
+
+schema 3438
+rename block_entity minecraft:suspicious_sand to minecraft:brushable_block
+block_entity minecraft:calibrated_sculk_sensor
+
+schema 3439
+let sign_sides = (front_text (messages [text_component], filtered_messages [text_component]), back_text (messages [text_component], filtered_messages [text_component]))
+block_entity minecraft:sign = $sign_sides
+
+schema 3439.1
+block_entity minecraft:hanging_sign = $sign_sides
+
+schema 3448
+block_entity minecraft:decorated_pot = (sherds [item_name], item item_stack)
+
+schema 3682
+block_entity minecraft:crafter = $nameable_inventory
+
+schema 3683
+entity minecraft:tnt = (block_state block_state)
+
+schema 3685
+let arrow = (inBlockState block_state, item item_stack)
+entity minecraft:trident = $arrow
+entity minecraft:spectral_arrow = $arrow
+entity minecraft:arrow = $arrow
+
+schema 3689
+entity minecraft:breeze
+entity minecraft:wind_charge
+entity minecraft:breeze_wind_charge
+block_entity minecraft:trial_spawner = (spawn_potentials [(data! (entity! entity_tree))], spawn_data (entity! entity_tree))
+
+schema 3799
+entity minecraft:armadillo
+
+schema 3807
+block_entity minecraft:vault = (config (key_item item_stack), server_data (items_to_eject [item_stack]), shared_data (display_item item_stack))
+
+schema 3808
+entity minecraft:horse = (SaddleItem item_stack)
+
+schema 3808.1
+entity minecraft:llama = (Items [item_stack], SaddleItem item_stack)
+
+schema 3808.2
+entity minecraft:trader_llama = (Items [item_stack], SaddleItem item_stack)
+
+schema 3813
+type saved_data/map_data = (data (banners [(name text_component)]))
+
+schema 3816
+entity minecraft:bogged
+
+schema 3818
+block_entity minecraft:beehive = (bees [(entity_data entity_tree)])
+
+schema 3818.3
+let block_predicates = (predicates [(blocks block_name | [block_name])])
+type data_components = (minecraft:bees [(entity_data entity_tree)], minecraft:block_entity_data block_entity, minecraft:bundle_contents [item_stack], minecraft:can_break $block_predicates, minecraft:can_place_on $block_predicates, minecraft:charged_projectiles [item_stack], minecraft:container [(item item_stack)], minecraft:entity_data entity_tree, minecraft:pot_decorations [item_name], minecraft:food (using_converts_to item_stack), minecraft:custom_name text_component, minecraft:item_name text_component, minecraft:lore [text_component], minecraft:written_book_content (pages [(raw text_component, filtered text_component) | text_component]))
+
+schema 3818.4
+type particle = (item item_stack, block_state block_state)
+
+schema 3818.5
+type item_stack = hook plain_item_id (id item_name, components data_components)
+
+schema 3825
+entity minecraft:ominous_item_spawner = (item item_stack)
+
+schema 3938
+entity minecraft:spectral_arrow = (inBlockState block_state, item item_stack, weapon item_stack)
+entity minecraft:arrow = (inBlockState block_state, item item_stack, weapon item_stack)
+
+schema 4059
+type data_components = (minecraft:bees [(entity_data entity_tree)], minecraft:block_entity_data block_entity, minecraft:bundle_contents [item_stack], minecraft:can_break $block_predicates, minecraft:can_place_on $block_predicates, minecraft:charged_projectiles [item_stack], minecraft:container [(item item_stack)], minecraft:entity_data entity_tree, minecraft:pot_decorations [item_name], minecraft:custom_name text_component, minecraft:item_name text_component, minecraft:lore [text_component], minecraft:written_book_content (pages [(raw text_component, filtered text_component) | text_component]), minecraft:use_remainder item_stack, minecraft:equippable (allowed_entities entity_name | [entity_name]), minecraft:sulfur_cube_content item_stack)
+
+schema 4067
+remove entity minecraft:boat
+remove entity minecraft:chest_boat
+entity minecraft:oak_boat
+entity minecraft:spruce_boat
+entity minecraft:birch_boat
+entity minecraft:jungle_boat
+entity minecraft:acacia_boat
+entity minecraft:cherry_boat
+entity minecraft:dark_oak_boat
+entity minecraft:mangrove_boat
+entity minecraft:bamboo_raft
+entity minecraft:oak_chest_boat = $inventory
+entity minecraft:spruce_chest_boat = $inventory
+entity minecraft:birch_chest_boat = $inventory
+entity minecraft:jungle_chest_boat = $inventory
+entity minecraft:acacia_chest_boat = $inventory
+entity minecraft:cherry_chest_boat = $inventory
+entity minecraft:dark_oak_chest_boat = $inventory
+entity minecraft:mangrove_chest_boat = $inventory
+entity minecraft:bamboo_chest_raft = $inventory
+
+schema 4070
+entity minecraft:pale_oak_boat
+entity minecraft:pale_oak_chest_boat = $inventory
+
+schema 4071
+entity minecraft:creaking
+entity minecraft:creaking_transient
+block_entity minecraft:creaking_heart
+
+schema 4290
+type text_component = string | [text_component] | (extra [text_component], separator text_component, hoverEvent choice action string {show_text (contents text_component), show_item (contents item_stack | item_name), show_entity (type entity_name, name text_component)})
+
+schema 4292
+type text_component = string | [text_component] | (extra [text_component], separator text_component, hover_event choice action string {show_text (value text_component), show_item item_stack, show_entity (id entity_name, name text_component)})
+
+schema 4300
+entity minecraft:llama = $inventory
+entity minecraft:trader_llama = $inventory
+entity minecraft:donkey = $inventory
+entity minecraft:mule = $inventory
+entity minecraft:horse
+entity minecraft:skeleton_horse
+entity minecraft:zombie_horse
+
+schema 4301
+type entity_equipment = (equipment (mainhand item_stack, offhand item_stack, feet item_stack, legs item_stack, chest item_stack, head item_stack, body item_stack, saddle item_stack))
+
+schema 4302
+block_entity minecraft:test_block
+block_entity minecraft:test_instance_block = (data (error_message text_component), errors [(text text_component)])
+
+schema 4306
+remove entity minecraft:potion
+entity minecraft:splash_potion = (Item item_stack)
+entity minecraft:lingering_potion = (Item item_stack)
+
+schema 4307
+let block_predicate = (blocks block_name | [block_name])
+let adventure_predicate = $block_predicate | [$block_predicate]
+type data_components = (minecraft:bees [(entity_data entity_tree)], minecraft:block_entity_data block_entity, minecraft:bundle_contents [item_stack], minecraft:can_break $adventure_predicate, minecraft:can_place_on $adventure_predicate, minecraft:charged_projectiles [item_stack], minecraft:container [(item item_stack)], minecraft:entity_data entity_tree, minecraft:pot_decorations [item_name], minecraft:custom_name text_component, minecraft:item_name text_component, minecraft:lore [text_component], minecraft:written_book_content (pages [(raw text_component, filtered text_component) | text_component]), minecraft:use_remainder item_stack, minecraft:equippable (allowed_entities entity_name | [entity_name]), minecraft:sulfur_cube_content item_stack)
+
+schema 4312
+type player = entity_equipment & (RootVehicle (Entity entity_tree), ender_pearls [entity_tree], Inventory [item_stack], EnderItems [item_stack], ShoulderEntityLeft entity_tree, ShoulderEntityRight entity_tree, recipeBook (recipes [recipe], toBeDisplayed [recipe]))
+
+schema 4420
+entity minecraft:area_effect_cloud = (custom_particle particle)
+
+schema 4421
+entity minecraft:happy_ghast
+
+schema 4531
+entity minecraft:copper_golem
+
+schema 4532
+block_entity minecraft:copper_golem_statue
+
+schema 4533
+block_entity minecraft:shelf = $inventory
+
+schema 4543
+entity minecraft:mannequin
+
+schema 4648
+entity minecraft:nautilus
+entity minecraft:zombie_nautilus
+
+schema 4656
+entity minecraft:camel_husk
+entity minecraft:parched
+
+schema 4771
+type level = lightweight_level
+
+schema 4881
+entity minecraft:sulfur_cube
+block_entity minecraft:potent_sulfur
+
+schema 4885
+remove block_entity minecraft:bed
+
+schema 4996
+let pot_sides = (back item_stack, left item_stack, right item_stack, front item_stack)
+type data_components = (minecraft:bees [(entity_data entity_tree)], minecraft:block_entity_data block_entity, minecraft:bundle_contents [item_stack], minecraft:can_break $block_predicates, minecraft:can_place_on $block_predicates, minecraft:charged_projectiles [item_stack], minecraft:container [(item item_stack)], minecraft:entity_data entity_tree, minecraft:pot_decorations $pot_sides, minecraft:custom_name text_component, minecraft:item_name text_component, minecraft:lore [text_component], minecraft:written_book_content (pages [(raw text_component, filtered text_component) | text_component]), minecraft:use_remainder item_stack, minecraft:equippable (allowed_entities entity_name | [entity_name]), minecraft:sulfur_cube_content item_stack)
+
+schema 4996.1
+block_entity minecraft:decorated_pot = (sherds $pot_sides, item item_stack)
+
+schema 4997
+entity minecraft:poplar_boat
+entity minecraft:poplar_chest_boat = $inventory
+
+schema 5000
+entity minecraft:cushion

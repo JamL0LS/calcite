@@ -1,0 +1,95 @@
+use super::{Body, Physique, Place};
+use crate::physics::Aabb;
+use crate::world::Level;
+use crate::world::fluids::FluidContact;
+
+const MARGIN: f64 = 0.001;
+const WATER_PUSH: f64 = 0.014;
+const LAVA_PUSH: f64 = 0.002_333_333_333_333_333_5;
+const FAST_LAVA_PUSH: f64 = 0.007;
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum Pushing {
+    Entity,
+    Player,
+    None,
+}
+
+#[derive(Clone, Copy)]
+pub struct Wading {
+    pub cover: Option<Aabb>,
+    pub pushing: Pushing,
+    pub first_tick: bool,
+    pub in_water: bool,
+}
+
+#[derive(Clone, Default)]
+pub struct Waded {
+    pub contact: FluidContact,
+    pub in_water: bool,
+    pub splashed: Option<[f64; 3]>,
+}
+
+fn covered(mut area: Aabb, cover: Option<Aabb>) -> Option<Aabb> {
+    let Some(cover) = cover else {
+        return Some(area);
+    };
+    if cover.max[1] >= area.max[1] {
+        return None;
+    }
+    area.min[1] = area.min[1].max(cover.max[1]);
+    Some(area)
+}
+
+impl Body {
+    pub fn wade(&mut self, level: &Level, area: Aabb, eye_height: f32, wading: &Wading) -> Waded {
+        let [x, y, z] = self.position;
+        let eye = [x, y + f64::from(eye_height), z];
+        let contact = match covered(area.deflate(MARGIN), wading.cover) {
+            Some(covered) => level.fluid_contact((&covered, area.min[1]), eye, wading.pushing != Pushing::None),
+            None => FluidContact::default(),
+        };
+        let in_water = contact.is_in(true);
+        let splashed = (in_water && !wading.in_water && !wading.first_tick).then_some(self.delta);
+        if in_water {
+            self.reset_fall();
+        }
+        if wading.pushing != Pushing::None {
+            let player = wading.pushing == Pushing::Player;
+            if in_water && let Some(impulse) = contact.impulse(true, self.delta, WATER_PUSH, player) {
+                self.delta = [0, 1, 2].map(|axis| self.delta[axis] + impulse[axis]);
+            }
+            let lava_push = if level.dimension_flag(calcite_data::env_ids::FAST_LAVA) { FAST_LAVA_PUSH } else { LAVA_PUSH };
+            if contact.is_in(false) && let Some(impulse) = contact.impulse(false, self.delta, lava_push, player) {
+                self.delta = [0, 1, 2].map(|axis| self.delta[axis] + impulse[axis]);
+            }
+        }
+        Waded { contact, in_water, splashed }
+    }
+
+    pub fn start_wading(&mut self, wading: Wading) {
+        self.wading = Some(wading);
+        self.waded = None;
+    }
+
+    pub fn finish_wading(&mut self) -> Option<Option<Waded>> {
+        self.wading.take().map(|_| self.waded.take())
+    }
+
+    pub(super) fn wade_while_moving(&mut self, place: &Place) {
+        let Some(wading) = self.wading.filter(|wading| !wading.in_water) else {
+            return;
+        };
+        let level = &place.world.levels[place.level];
+        let mut waded = self.wade(level, self.area(place.size), place.size.eye_height, &wading);
+        if let Some(earlier) = self.waded.take() {
+            waded.splashed = waded.splashed.or(earlier.splashed);
+        }
+        self.wading = Some(Wading { in_water: waded.in_water, ..wading });
+        self.waded = Some(waded);
+    }
+
+    pub(super) fn wet(&self, physique: &Physique) -> bool {
+        physique.immersion.in_water || self.waded.as_ref().is_some_and(|waded| waded.in_water)
+    }
+}

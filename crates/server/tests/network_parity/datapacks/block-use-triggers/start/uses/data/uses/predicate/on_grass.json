@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:location_check",
+  "offsetY": -1,
+  "predicate": {
+    "block": { "blocks": "minecraft:grass_block" },
+    "position": { "y": { "min": -61.5, "max": -60 } },
+    "dimension": "minecraft:overworld",
+    "can_see_sky": false,
+    "light": { "light": { "min": 0 } }
+  }
+}

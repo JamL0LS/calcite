@@ -1,0 +1,29 @@
+{
+  "parent": "custom:root",
+  "criteria": {
+    "quick": {
+      "trigger": "minecraft:effects_changed",
+      "conditions": {
+        "effects": {
+          "minecraft:speed": {
+            "amplifier": {
+              "min": 1
+            }
+          }
+        },
+        "source": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "entity_type": "minecraft:player"
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": "minecraft:sugar",
+    "title": "Quickened",
+    "description": "Gets speed from a player"
+  }
+}

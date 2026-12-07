@@ -1,0 +1,22 @@
+{"description": {"translate": "enchantment.enchanttest.zapper", "fallback": "Zapper"}, "supported_items": "#minecraft:enchantable/sharp_weapon", "primary_items": ["minecraft:diamond_sword", "minecraft:iron_sword"], "weight": 3, "max_level": 4, "min_cost": {"base": 5, "per_level_above_first": 7}, "max_cost": {"base": 25, "per_level_above_first": 7}, "anvil_cost": 2, "slots": ["mainhand"], "exclusive_set": "#minecraft:exclusive_set/damage",
+ "effects": {
+  "minecraft:damage": [{"effect": {"type": "minecraft:add", "value": {"type": "minecraft:linear", "base": 1.5, "per_level_above_first": 0.5}}, "requirements": {"type": "minecraft:entity_properties", "entity": "this", "predicate": {"entity_type": "#minecraft:undead", "flags": {"is_on_fire": true}, "location": {"position": {"y": {"min": 0}}, "light": {"light": {"max": 7}}, "block": {"blocks": "minecraft:stone", "state": {"axis": "y", "level": {"min": "1"}}, "nbt": "{a:1b}"}}, "equipment": {"mainhand": {"items": "minecraft:stick", "count": {"min": 1, "max": 3}}}, "effects": {"minecraft:speed": {"amplifier": 1, "visible": true}}, "movement": {"speed": 0.5}, "distance": {"horizontal": {"max": 8.0}}, "nbt": "{ Tags : [ 'zap' ] , Health:20f}", "team": "red", "slots": {"armor.head": {"items": "#minecraft:head_armor"}}, "periodic_tick": 5, "type_specific/player": {"level": {"min": 2}, "gamemode": ["survival"], "stats": [{"type": "minecraft:mined", "stat": "minecraft:stone", "value": 3}, {"type": "minecraft:custom", "stat": "minecraft:jump"}], "recipes": {"minecraft:stick": true}, "advancements": {"minecraft:story/root": true, "minecraft:story/mine_stone": {"get_stone": false}}, "input": {"jump": true}}}}}],
+  "minecraft:post_attack": [{"enchanted": "attacker", "affected": "victim", "effect": {"type": "minecraft:all_of", "effects": [
+    {"type": "minecraft:apply_mob_effect", "to_apply": "minecraft:slowness", "min_duration": 1, "max_duration": {"type": "minecraft:lookup", "values": [2, 4], "fallback": {"type": "minecraft:exponent", "base": 2, "power": {"type": "minecraft:levels_squared", "added": 1}}}, "min_amplifier": 0, "max_amplifier": {"type": "minecraft:clamped", "value": 3, "min": 0, "max": 2}},
+    {"type": "minecraft:play_sound", "sound": ["minecraft:entity.generic.hurt", {"sound_id": "enchanttest:zap", "range": 8}], "volume": 1, "pitch": {"type": "minecraft:uniform", "min_inclusive": 0.5, "max_exclusive": 1.5}},
+    {"type": "minecraft:run_function", "function": "enchanttest:zap"},
+    {"type": "minecraft:set_block_properties", "properties": {"lit": "true"}, "offset": [0, -1, 0], "trigger_game_event": "minecraft:block_change"},
+    {"type": "minecraft:summon_entity", "entity": ["minecraft:lightning_bolt"], "join_team": true}]},
+   "requirements": {"type": "minecraft:all_of", "terms": [
+    {"type": "minecraft:random_chance", "chance": {"type": "minecraft:enchantment_level", "amount": {"type": "minecraft:fraction", "numerator": 1, "denominator": 4}}},
+    {"type": "minecraft:weather_check", "thundering": true},
+    {"type": "minecraft:time_check", "clock": "minecraft:overworld", "period": 24000, "value": {"min": 0, "max": 12000}},
+    {"type": "minecraft:int_value_check", "value": {"type": "minecraft:add", "inputs": [1, {"type": "minecraft:score", "target": "this", "score": "kills"}]}, "test": 3},
+    {"type": "minecraft:float_value_check", "value": {"type": "minecraft:mul", "inputs": [2.5, {"type": "minecraft:enchantment_level", "amount": 1}]}, "test": {"min": 1.0}},
+    {"type": "minecraft:entity_scores", "entity": "attacker", "scores": {"kills": {"min": 1}}},
+    {"type": "minecraft:damage_source_properties", "predicate": {"tags": [{"id": "#minecraft:is_fire", "expected": false}], "is_direct": true, "source_entity": {"entity_type": "minecraft:player"}}},
+    {"type": "minecraft:location_check", "offsetY": -1, "predicate": {"biomes": "#minecraft:is_overworld", "dimension": "minecraft:overworld", "can_see_sky": true, "fluid": {"fluids": "minecraft:water"}}},
+    {"type": "minecraft:random_chance_with_enchanted_bonus", "unenchanted_chance": 0.1, "enchanted_chance": 0.5, "enchantment": "enchanttest:zapper"},
+    {"type": "minecraft:environment_attribute_check", "attribute": "minecraft:gameplay/can_start_raid", "value": true}]}}]
+ }
+}

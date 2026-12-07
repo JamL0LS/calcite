@@ -1,0 +1,297 @@
+# Projectile flights on TickShell, run by ProjectileParity.java and game/entities/projectile/parity.rs.
+# A scenario lays blocks, starts the level, then throws one projectile with a fixed entity random.
+# target x1 y1 z1 x2 y2 z2 adds a pickable box; owner i makes box i the thrower.
+
+scenario arc overworld
+fill -20 -61 -20 40 -61 40 minecraft:stone
+start
+snowball 0.5 -58.5 0.5 42
+shoot -30 -45 1.5 1.0
+tick 80
+end
+
+scenario water overworld
+fill -20 -64 -20 30 -61 30 minecraft:stone
+fill -10 -62 -10 20 -55 20 minecraft:water
+start
+snowball 0.5 -50 0.5 7
+shoot 40 -120 1.5 1.0
+tick 60
+end
+
+scenario target overworld
+fill -20 -61 -20 30 -61 30 minecraft:stone
+start
+target 4.7 -60 -0.3 5.3 -58 0.3
+target 8.7 -60 -0.3 9.3 -58 0.3
+snowball 0.5 -58.5 0 3
+shoot 0 -90 1.5 0.0
+tick 30
+end
+
+scenario owner overworld
+fill -20 -61 -20 30 -61 30 minecraft:stone
+start
+target 0.2 -60 -0.3 0.8 -58.2 0.3
+target 3.7 -60 -0.3 4.3 -58 0.3
+snowball 0.5 -58.5 0 11
+owner 0
+shoot 0 -90 1.5 1.0
+tick 30
+end
+
+scenario inside overworld
+fill -20 -61 -20 30 -61 30 minecraft:stone
+start
+target 0.2 -60 -0.3 0.8 -58.2 0.3
+snowball 0.5 -58.5 0 5
+shoot 10 -90 0.5 1.0
+tick 30
+end
+
+scenario wall overworld
+fill -20 -61 -20 30 -61 30 minecraft:stone
+fill 6 -60 -5 6 -50 5 minecraft:oak_fence
+fill 9 -60 -5 9 -50 5 minecraft:glass
+start
+snowball 0.5 -58.5 0.5 9
+nogravity
+shoot 0 -80 2.0 1.0
+tick 20
+end
+
+scenario border overworld
+fill -20 -61 -20 30 -61 30 minecraft:stone
+border 0 0 12
+start
+snowball 0.5 -55 0.5 13
+shoot -10 -60 1.5 1.0
+tick 40
+end
+
+scenario below_world overworld
+start
+snowball 0.5 -100 0.5 21
+shoot 80 0 1.5 1.0
+tick 40
+end
+
+scenario egg_miss overworld
+fill -20 -61 -20 30 -61 30 minecraft:stone
+start
+egg 0.5 -58.5 0.5 3
+shoot 10 -90 1.5 1.0
+tick 40
+end
+
+scenario egg_chick overworld
+fill -20 -61 -20 30 -61 30 minecraft:stone
+start
+egg 0.5 -58.5 0.5 7
+shoot 10 -90 1.5 1.0
+tick 40
+end
+
+scenario egg_brood overworld
+fill -20 -61 -20 30 -61 30 minecraft:stone
+fill 3 -60 -2 3 -57 2 minecraft:stone
+start
+target 1.7 -60 0.2 2.3 -58 0.8
+egg 0.5 -58.5 0.5 41
+shoot 0 -90 1.5 1.0
+tick 20
+end
+
+scenario egg_wedged overworld
+fill -20 -61 -20 30 -61 30 minecraft:stone
+fill 3 -60 -2 3 -57 2 minecraft:stone
+fill 2 -58 -2 2 -58 2 minecraft:stone
+start
+egg 0.5 -59.7 0.5 497
+shoot 0 -90 1.5 0.0
+tick 20
+end
+
+scenario pearl_arc overworld
+fill -20 -61 -20 40 -61 40 minecraft:stone
+start
+pearl 0.5 -58.5 0.5 17
+shoot -30 -45 1.5 1.0
+tick 80
+end
+
+scenario pearl_owner overworld
+fill -20 -61 -20 30 -61 30 minecraft:stone
+fill 7 -60 -5 7 -50 5 minecraft:stone
+start
+target 0.2 -60 -0.3 0.8 -58.2 0.3
+pearl 0.5 -58.5 0 23
+owner 0
+shoot -5 -90 1.5 1.0
+tick 30
+end
+
+scenario pearl_hit overworld
+fill -20 -61 -20 30 -61 30 minecraft:stone
+start
+target 0.2 -60 -0.3 0.8 -58.2 0.3
+target 4.7 -60 -0.3 5.3 -58 0.3
+pearl 0.5 -58.5 0 29
+owner 0
+shoot 0 -90 1.5 0.0
+tick 30
+end
+
+scenario bottle_floor overworld
+fill -20 -61 -20 30 -61 30 minecraft:stone
+start
+bottle 0.5 -58.5 0.5 31
+shoot -20 -90 0.7 1.0
+tick 40
+end
+
+scenario bottle_wall overworld
+fill -20 -61 -20 30 -61 30 minecraft:stone
+fill 3 -60 -5 3 -50 5 minecraft:stone
+start
+bottle 0.5 -58.5 0.5 37
+shoot -20 -90 0.7 1.0
+tick 40
+end
+
+scenario bottle_ceiling overworld
+fill -20 -61 -20 30 -61 30 minecraft:stone
+fill -5 -56 -5 5 -56 5 minecraft:stone
+start
+bottle 0.5 -58.5 0.5 43
+shoot -80 -90 0.7 0.0
+tick 40
+end
+
+scenario bottle_target overworld
+fill -20 -61 -20 30 -61 30 minecraft:stone
+start
+target 2.2 -60 -0.3 2.8 -58 0.3
+bottle 0.5 -58.5 0 47
+shoot 0 -90 0.7 0.0
+tick 40
+end
+
+scenario splash_floor overworld
+fill -20 -61 -20 30 -61 30 minecraft:stone
+start
+splash 0.5 -58.5 0.5 53
+shoot -20 -90 0.5 1.0
+tick 40
+end
+
+scenario splash_target overworld
+fill -20 -61 -20 30 -61 30 minecraft:stone
+start
+target 1.7 -60 -0.3 2.3 -58 0.3
+splash 0.5 -58.5 0 59
+shoot 0 -90 0.5 0.0
+tick 40
+end
+
+scenario lingering_floor overworld
+fill -20 -61 -20 30 -61 30 minecraft:stone
+start
+lingering 0.5 -58.5 0.5 61
+shoot -20 -45 0.5 1.0
+tick 40
+end
+
+scenario wind_wall overworld
+fill -20 -61 -20 30 -61 30 minecraft:stone
+fill 8 -60 -5 8 -55 5 minecraft:stone
+start
+wind 0.5 -58.5 0.5 11
+shoot -10 -80 1.5 1.0
+tick 20
+end
+
+scenario wind_floor overworld
+fill -20 -61 -20 30 -61 30 minecraft:stone
+start
+wind 0.5 -55 0.5 12
+shoot 35 30 1.5 1.0
+tick 20
+end
+
+scenario wind_target overworld
+fill -20 -61 -20 30 -61 30 minecraft:stone
+start
+target 4.7 -60 -0.3 5.3 -57 0.3
+wind 0.5 -58.5 0 13
+shoot 0 -90 1.5 0.0
+tick 20
+end
+
+scenario wind_accelerates overworld
+fill -20 -61 -20 30 -61 30 minecraft:stone
+start
+wind 0.5 -58 0.5 14
+acceleration 0.1
+motion 0.05 0.01 -0.02
+tick 30
+end
+
+scenario wind_escape overworld
+start
+wind 0.5 345.5 0.5 15
+motion 0.3 1.0 0.2
+tick 10
+end
+
+scenario arrow_arc overworld
+fill -20 -61 -20 40 -61 40 minecraft:stone
+start
+arrow 0.5 -58.5 0.5 21
+shoot -20 -45 1.5 1.0
+tick 60
+end
+
+scenario arrow_wall overworld
+fill -20 -61 -20 30 -61 30 minecraft:stone
+fill 8 -60 -5 8 -55 5 minecraft:oak_planks
+start
+arrow 0.5 -58.5 0.5 22
+shoot -5 -90 2.0 1.0
+tick 30
+end
+
+scenario arrow_water overworld
+fill -20 -64 -20 30 -61 30 minecraft:stone
+fill -10 -62 -10 20 -55 20 minecraft:water
+start
+arrow 0.5 -50 0.5 23
+shoot 40 -120 3.0 1.0
+tick 50
+end
+
+scenario arrow_despawn overworld
+fill -20 -61 -20 30 -61 30 minecraft:stone
+start
+arrow 0.5 -58 0.5 25
+shoot 90 0 1.0 0.0
+tick 1230
+end
+
+scenario arrow_border overworld
+fill -20 -61 -20 30 -61 30 minecraft:stone
+border 0 0 10
+start
+arrow 0.5 -58.5 0.5 26
+shoot -10 -80 2.0 0.0
+tick 30
+end
+
+scenario arrow_border_straight overworld
+fill -20 -61 -20 30 -61 30 minecraft:stone
+border 0 0 10
+start
+arrow 0.5 -58.5 0.5 27
+shoot 0 0 2.0 0.0
+tick 30
+end

@@ -1,0 +1,51 @@
+{
+  "description": "Matcher",
+  "supported_items": "#minecraft:enchantable/mining",
+  "weight": 1,
+  "max_level": 1,
+  "min_cost": {"base": 1, "per_level_above_first": 0},
+  "max_cost": {"base": 2, "per_level_above_first": 0},
+  "anvil_cost": 1,
+  "slots": ["mainhand"],
+  "effects": {
+    "minecraft:block_experience": [
+      {
+        "effect": {"type": "minecraft:add", "value": 1},
+        "requirements": {
+          "type": "minecraft:match_tool",
+          "predicate": {
+            "predicates": {
+              "minecraft:damage": {"durability": {"min": 3, "max": 3}, "damage": 4},
+              "minecraft:enchantments": [{"enchantments": ["minecraft:sharpness"], "levels": {"min": 1}}, {"levels": 2}, {"enchantments": "#minecraft:curse"}],
+              "minecraft:stored_enchantments": [],
+              "minecraft:potion_contents": {
+                "potions": ["minecraft:swiftness", "minecraft:healing"],
+                "effects": {"contains": [{"minecraft:speed": {"amplifier": 1, "ambient": false}}], "count": [{"test": {}, "count": {"max": 2}}], "size": 1}
+              },
+              "minecraft:custom_data": {"kept": 1, "also": "yes"},
+              "minecraft:container": {
+                "items": {
+                  "contains": [{"items": "minecraft:stone", "count": 2, "predicates": {"minecraft:damage": {"damage": {"min": 1, "max": 1}}, "minecraft:unbreakable": {}}}],
+                  "size": {"min": 1, "max": 9}
+                }
+              },
+              "minecraft:bundle_contents": {},
+              "minecraft:firework_explosion": {"shape": "star", "has_trail": true},
+              "minecraft:fireworks": {"explosions": {"contains": [{"shape": "burst"}]}, "flight_duration": {"min": 1, "max": 3}},
+              "minecraft:writable_book_content": {"pages": {"contains": ["one"], "size": 1}},
+              "minecraft:written_book_content": {"pages": {"contains": [{"text": "page", "color": "red"}, "plain"]}, "author": "Scribe", "generation": 0, "resolved": false},
+              "minecraft:attribute_modifiers": {
+                "modifiers": {"contains": [{"attribute": "minecraft:armor", "id": "armor", "amount": {"min": 1.5, "max": 1.5}, "operation": "add_value", "slot": "armor"}]}
+              },
+              "minecraft:trim": {"material": "minecraft:gold", "pattern": ["minecraft:coast", "minecraft:wild"]},
+              "minecraft:jukebox_playable": {"song": "minecraft:cat"},
+              "minecraft:villager/variant": ["minecraft:plains"],
+              "minecraft:unbreakable": {},
+              "minecraft:lore": {}
+            }
+          }
+        }
+      }
+    ]
+  }
+}

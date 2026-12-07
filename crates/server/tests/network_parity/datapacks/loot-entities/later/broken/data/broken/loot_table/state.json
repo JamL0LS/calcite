@@ -1,0 +1,1 @@
+{"pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "minecraft:stone"}], "condition": {"type": "minecraft:location_check", "predicate": {"block": {"state": {"age": 5}}, "fluid": {"fluids": "minecraft:lava_pool"}, "light": {"light": {"min": "x"}}}}}]}

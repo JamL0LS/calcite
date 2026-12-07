@@ -1,0 +1,5 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": ["minecraft:not_an_item"],
+  "result": "minecraft:stone"
+}

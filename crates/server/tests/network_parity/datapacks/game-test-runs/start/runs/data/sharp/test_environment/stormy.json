@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:all_of",
+  "definitions": [
+    {
+      "type": "minecraft:weather",
+      "weather": "thunder"
+    },
+    {
+      "type": "minecraft:game_rules",
+      "rules": {
+        "minecraft:keep_inventory": true
+      }
+    },
+    {
+      "type": "minecraft:function",
+      "setup": "sharp:setup",
+      "teardown": "sharp:teardown"
+    }
+  ]
+}

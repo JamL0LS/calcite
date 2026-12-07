@@ -1,0 +1,566 @@
+# The JSON-RPC management server (vanilla's net.minecraft.server.jsonrpc), described as data:
+# its tuning, the schema components rpc.discover lists, every incoming method and every
+# notification, each in vanilla's registration order, which is the order rpc.discover lists them.
+#
+# Schema text:
+#   boolean, integer, number, string   A plain type.
+#   boolean|integer                    Several types.
+#   $name                              A reference to the component called name.
+#   <schema>[]                         An array of that schema.
+#   enum:a,b,c                         A string that is one of the listed values.
+
+title = "Minecraft Server JSON-RPC"
+version = "3.1.0"
+openrpc = "1.3.2"
+jsonrpc = "2.0"
+namespace = "minecraft"
+notification-prefix = "notification/"
+reference-prefix = "#/components/schemas/"
+# ServerActivityMonitor: at most one server/activity notification this often.
+activity-seconds = 30
+io-thread-name = "Management server IO #"
+
+[[components]]
+name = "difficulty"
+schema = "enum:peaceful,easy,normal,hard"
+
+[[components]]
+name = "game_type"
+schema = "enum:survival,creative,adventure,spectator"
+
+[[components]]
+name = "player"
+properties = [["id", "string"], ["name", "string"]]
+
+[[components]]
+name = "version"
+properties = [["name", "string"], ["protocol", "integer"]]
+
+[[components]]
+name = "server_state"
+properties = [["started", "boolean"], ["players", "$player[]"], ["version", "$version"]]
+
+[[components]]
+name = "typed_game_rule"
+properties = [["key", "string"], ["value", "boolean|integer"], ["type", "enum:integer,boolean"]]
+
+[[components]]
+name = "untyped_game_rule"
+properties = [["key", "string"], ["value", "boolean|integer"]]
+
+[[components]]
+name = "message"
+properties = [["literal", "string"], ["translatable", "string"], ["translatableParams", "string[]"]]
+
+[[components]]
+name = "system_message"
+properties = [["message", "$message"], ["overlay", "boolean"], ["receivingPlayers", "$player[]"]]
+
+[[components]]
+name = "kick_player"
+properties = [["message", "$message"], ["player", "$player"]]
+
+[[components]]
+name = "operator"
+properties = [["player", "$player"], ["bypassesPlayerLimit", "boolean"], ["permissionLevel", "integer"]]
+
+[[components]]
+name = "incoming_ip_ban"
+properties = [["player", "$player"], ["ip", "string"], ["reason", "string"], ["source", "string"], ["expires", "string"]]
+
+[[components]]
+name = "ip_ban"
+properties = [["ip", "string"], ["reason", "string"], ["source", "string"], ["expires", "string"]]
+
+[[components]]
+name = "user_ban"
+properties = [["player", "$player"], ["reason", "string"], ["source", "string"], ["expires", "string"]]
+
+# Incoming methods. param and result are [name, schema]; a method without param takes none.
+[[methods]]
+name = "allowlist"
+description = "Get the allowlist"
+result = ["allowlist", "$player[]"]
+
+[[methods]]
+name = "allowlist/set"
+description = "Set the allowlist"
+param = ["players", "$player[]"]
+result = ["allowlist", "$player[]"]
+
+[[methods]]
+name = "allowlist/add"
+description = "Add players to allowlist"
+param = ["add", "$player[]"]
+result = ["allowlist", "$player[]"]
+
+[[methods]]
+name = "allowlist/remove"
+description = "Remove players from allowlist"
+param = ["remove", "$player[]"]
+result = ["allowlist", "$player[]"]
+
+[[methods]]
+name = "allowlist/clear"
+description = "Clear all players in allowlist"
+result = ["allowlist", "$player[]"]
+
+[[methods]]
+name = "bans"
+description = "Get the ban list"
+result = ["banlist", "$user_ban[]"]
+
+[[methods]]
+name = "bans/set"
+description = "Set the banlist"
+param = ["bans", "$user_ban[]"]
+result = ["banlist", "$user_ban[]"]
+
+[[methods]]
+name = "bans/add"
+description = "Add players to ban list"
+param = ["add", "$user_ban[]"]
+result = ["banlist", "$user_ban[]"]
+
+[[methods]]
+name = "bans/remove"
+description = "Remove players from ban list"
+param = ["remove", "$player[]"]
+result = ["banlist", "$user_ban[]"]
+
+[[methods]]
+name = "bans/clear"
+description = "Clear all players in ban list"
+result = ["banlist", "$user_ban[]"]
+
+[[methods]]
+name = "ip_bans"
+description = "Get the ip ban list"
+result = ["banlist", "$ip_ban[]"]
+
+[[methods]]
+name = "ip_bans/set"
+description = "Set the ip banlist"
+param = ["banlist", "$ip_ban[]"]
+result = ["banlist", "$ip_ban[]"]
+
+[[methods]]
+name = "ip_bans/add"
+description = "Add ip to ban list"
+param = ["add", "$incoming_ip_ban[]"]
+result = ["banlist", "$ip_ban[]"]
+
+[[methods]]
+name = "ip_bans/remove"
+description = "Remove ip from ban list"
+param = ["ip", "string[]"]
+result = ["banlist", "$ip_ban[]"]
+
+[[methods]]
+name = "ip_bans/clear"
+description = "Clear all ips in ban list"
+result = ["banlist", "$ip_ban[]"]
+
+[[methods]]
+name = "players"
+description = "Get all connected players"
+result = ["players", "$player[]"]
+
+[[methods]]
+name = "players/kick"
+description = "Kick players"
+param = ["kick", "$kick_player[]"]
+result = ["kicked", "$player[]"]
+
+[[methods]]
+name = "operators"
+description = "Get all oped players"
+result = ["operators", "$operator[]"]
+
+[[methods]]
+name = "operators/set"
+description = "Set all oped players"
+param = ["operators", "$operator[]"]
+result = ["operators", "$operator[]"]
+
+[[methods]]
+name = "operators/add"
+description = "Op players"
+param = ["add", "$operator[]"]
+result = ["operators", "$operator[]"]
+
+[[methods]]
+name = "operators/remove"
+description = "Deop players"
+param = ["remove", "$player[]"]
+result = ["operators", "$operator[]"]
+
+[[methods]]
+name = "operators/clear"
+description = "Deop all players"
+result = ["operators", "$operator[]"]
+
+[[methods]]
+name = "server/status"
+description = "Get server status"
+result = ["status", "$server_state"]
+
+[[methods]]
+name = "server/save"
+description = "Save server state"
+param = ["flush", "boolean"]
+result = ["saving", "boolean"]
+
+[[methods]]
+name = "server/stop"
+description = "Stop server"
+result = ["stopping", "boolean"]
+
+[[methods]]
+name = "server/system_message"
+description = "Send a system message"
+param = ["message", "$system_message"]
+result = ["sent", "boolean"]
+
+[[methods]]
+name = "serversettings/autosave"
+description = "Get whether automatic world saving is enabled on the server"
+result = ["enabled", "boolean"]
+
+[[methods]]
+name = "serversettings/autosave/set"
+description = "Enable or disable automatic world saving on the server"
+param = ["enable", "boolean"]
+result = ["enabled", "boolean"]
+
+[[methods]]
+name = "serversettings/difficulty"
+description = "Get the current difficulty level of the server"
+result = ["difficulty", "$difficulty"]
+
+[[methods]]
+name = "serversettings/difficulty/set"
+description = "Set the difficulty level of the server"
+param = ["difficulty", "$difficulty"]
+result = ["difficulty", "$difficulty"]
+
+[[methods]]
+name = "serversettings/enforce_allowlist"
+description = "Get whether allowlist enforcement is enabled (kicks players immediately when removed from allowlist)"
+result = ["enforced", "boolean"]
+
+[[methods]]
+name = "serversettings/enforce_allowlist/set"
+description = "Enable or disable allowlist enforcement (when enabled, players are kicked immediately upon removal from allowlist)"
+param = ["enforce", "boolean"]
+result = ["enforced", "boolean"]
+
+[[methods]]
+name = "serversettings/use_allowlist"
+description = "Get whether the allowlist is enabled on the server"
+result = ["used", "boolean"]
+
+[[methods]]
+name = "serversettings/use_allowlist/set"
+description = "Enable or disable the allowlist on the server (controls whether only allowlisted players can join)"
+param = ["use", "boolean"]
+result = ["used", "boolean"]
+
+[[methods]]
+name = "serversettings/max_players"
+description = "Get the maximum number of players allowed to connect to the server"
+result = ["max", "integer"]
+
+[[methods]]
+name = "serversettings/max_players/set"
+description = "Set the maximum number of players allowed to connect to the server"
+param = ["max", "integer"]
+result = ["max", "integer"]
+
+[[methods]]
+name = "serversettings/pause_when_empty_seconds"
+description = "Get the number of seconds before the game is automatically paused when no players are online"
+result = ["seconds", "integer"]
+
+[[methods]]
+name = "serversettings/pause_when_empty_seconds/set"
+description = "Set the number of seconds before the game is automatically paused when no players are online"
+param = ["seconds", "integer"]
+result = ["seconds", "integer"]
+
+[[methods]]
+name = "serversettings/player_idle_timeout"
+description = "Get the number of seconds before idle players are automatically kicked from the server"
+result = ["seconds", "integer"]
+
+[[methods]]
+name = "serversettings/player_idle_timeout/set"
+description = "Set the number of seconds before idle players are automatically kicked from the server"
+param = ["seconds", "integer"]
+result = ["seconds", "integer"]
+
+[[methods]]
+name = "serversettings/allow_flight"
+description = "Get whether flight is allowed for players in Survival mode"
+result = ["allowed", "boolean"]
+
+[[methods]]
+name = "serversettings/allow_flight/set"
+description = "Allow or disallow flight for players in Survival mode"
+param = ["allow", "boolean"]
+result = ["allowed", "boolean"]
+
+[[methods]]
+name = "serversettings/motd"
+description = "Get the server's message of the day displayed to players"
+result = ["message", "string"]
+
+[[methods]]
+name = "serversettings/motd/set"
+description = "Set the server's message of the day displayed to players"
+param = ["message", "string"]
+result = ["message", "string"]
+
+[[methods]]
+name = "serversettings/spawn_protection_radius"
+description = "Get the spawn protection radius in blocks (only operators can edit within this area)"
+result = ["radius", "integer"]
+
+[[methods]]
+name = "serversettings/spawn_protection_radius/set"
+description = "Set the spawn protection radius in blocks (only operators can edit within this area)"
+param = ["radius", "integer"]
+result = ["radius", "integer"]
+
+[[methods]]
+name = "serversettings/force_game_mode"
+description = "Get whether players are forced to use the server's default game mode"
+result = ["forced", "boolean"]
+
+[[methods]]
+name = "serversettings/force_game_mode/set"
+description = "Enable or disable forcing players to use the server's default game mode"
+param = ["force", "boolean"]
+result = ["forced", "boolean"]
+
+[[methods]]
+name = "serversettings/game_mode"
+description = "Get the server's default game mode"
+result = ["mode", "$game_type"]
+
+[[methods]]
+name = "serversettings/game_mode/set"
+description = "Set the server's default game mode"
+param = ["mode", "$game_type"]
+result = ["mode", "$game_type"]
+
+[[methods]]
+name = "serversettings/view_distance"
+description = "Get the server's view distance in chunks"
+result = ["distance", "integer"]
+
+[[methods]]
+name = "serversettings/view_distance/set"
+description = "Set the server's view distance in chunks"
+param = ["distance", "integer"]
+result = ["distance", "integer"]
+
+[[methods]]
+name = "serversettings/simulation_distance"
+description = "Get the server's simulation distance in chunks"
+result = ["distance", "integer"]
+
+[[methods]]
+name = "serversettings/simulation_distance/set"
+description = "Set the server's simulation distance in chunks"
+param = ["distance", "integer"]
+result = ["distance", "integer"]
+
+[[methods]]
+name = "serversettings/accept_transfers"
+description = "Get whether the server accepts player transfers from other servers"
+result = ["accepted", "boolean"]
+
+[[methods]]
+name = "serversettings/accept_transfers/set"
+description = "Enable or disable accepting player transfers from other servers"
+param = ["accept", "boolean"]
+result = ["accepted", "boolean"]
+
+[[methods]]
+name = "serversettings/status_heartbeat_interval"
+description = "Get the interval in seconds between server status heartbeats"
+result = ["seconds", "integer"]
+
+[[methods]]
+name = "serversettings/status_heartbeat_interval/set"
+description = "Set the interval in seconds between server status heartbeats"
+param = ["seconds", "integer"]
+result = ["seconds", "integer"]
+
+[[methods]]
+name = "serversettings/operator_user_permission_level"
+description = "Get default operator permission level"
+result = ["level", "integer"]
+
+[[methods]]
+name = "serversettings/operator_user_permission_level/set"
+description = "Set default operator permission level"
+param = ["level", "integer"]
+result = ["level", "integer"]
+
+[[methods]]
+name = "serversettings/hide_online_players"
+description = "Get whether the server hides online player information from status queries"
+result = ["hidden", "boolean"]
+
+[[methods]]
+name = "serversettings/hide_online_players/set"
+description = "Enable or disable hiding online player information from status queries"
+param = ["hide", "boolean"]
+result = ["hidden", "boolean"]
+
+[[methods]]
+name = "serversettings/status_replies"
+description = "Get whether the server responds to connection status requests"
+result = ["enabled", "boolean"]
+
+[[methods]]
+name = "serversettings/status_replies/set"
+description = "Enable or disable the server responding to connection status requests"
+param = ["enable", "boolean"]
+result = ["enabled", "boolean"]
+
+[[methods]]
+name = "serversettings/entity_broadcast_range"
+description = "Get the entity broadcast range as a percentage"
+result = ["percentage_points", "integer"]
+
+[[methods]]
+name = "serversettings/entity_broadcast_range/set"
+description = "Set the entity broadcast range as a percentage"
+param = ["percentage_points", "integer"]
+result = ["percentage_points", "integer"]
+
+[[methods]]
+name = "gamerules"
+description = "Get the available game rule keys and their current values"
+result = ["gamerules", "$typed_game_rule[]"]
+
+[[methods]]
+name = "gamerules/update"
+description = "Update game rule value"
+param = ["gamerule", "$untyped_game_rule"]
+result = ["gamerule", "$typed_game_rule"]
+
+[[methods]]
+name = "rpc.discover"
+description = ""
+result = ["result", "string"]
+discoverable = false
+main-thread = false
+before-start = true
+
+# Notifications the server sends, without an id. param is [name, schema].
+[[notifications]]
+name = "server/started"
+description = "Server started"
+
+[[notifications]]
+name = "server/stopping"
+description = "Server shutting down"
+
+[[notifications]]
+name = "server/saving"
+description = "Server save started"
+
+[[notifications]]
+name = "server/saved"
+description = "Server save completed"
+
+[[notifications]]
+name = "server/activity"
+description = "Server activity occurred. Rate limited to 1 notification per 30 seconds"
+
+[[notifications]]
+name = "world/upgrade_started"
+description = "World upgrade started"
+before-start = true
+
+[[notifications]]
+name = "world/upgrade_progress"
+description = "World upgrade progress. Rate limited to 1 notification per second"
+param = ["progress", "number"]
+before-start = true
+
+[[notifications]]
+name = "world/upgrade_finished"
+description = "World upgrade finished"
+before-start = true
+
+[[notifications]]
+name = "world/upgrade_failed"
+description = "World upgrade failed"
+param = ["reason", "string"]
+before-start = true
+
+[[notifications]]
+name = "players/joined"
+description = "Player joined"
+param = ["player", "$player"]
+
+[[notifications]]
+name = "players/left"
+description = "Player left"
+param = ["player", "$player"]
+
+[[notifications]]
+name = "operators/added"
+description = "Player was oped"
+param = ["player", "$operator"]
+
+[[notifications]]
+name = "operators/removed"
+description = "Player was deoped"
+param = ["player", "$operator"]
+
+[[notifications]]
+name = "allowlist/added"
+description = "Player was added to allowlist"
+param = ["player", "$player"]
+
+[[notifications]]
+name = "allowlist/removed"
+description = "Player was removed from allowlist"
+param = ["player", "$player"]
+
+[[notifications]]
+name = "ip_bans/added"
+description = "Ip was added to ip ban list"
+param = ["player", "$ip_ban"]
+
+[[notifications]]
+name = "ip_bans/removed"
+description = "Ip was removed from ip ban list"
+param = ["player", "string"]
+
+[[notifications]]
+name = "bans/added"
+description = "Player was added to ban list"
+param = ["player", "$user_ban"]
+
+[[notifications]]
+name = "bans/removed"
+description = "Player was removed from ban list"
+param = ["player", "$player"]
+
+[[notifications]]
+name = "gamerules/updated"
+description = "Gamerule was changed"
+param = ["gamerule", "$typed_game_rule"]
+
+[[notifications]]
+name = "server/status"
+description = "Server status heartbeat, including before the server has spun up"
+param = ["status", "$server_state"]
+before-start = true

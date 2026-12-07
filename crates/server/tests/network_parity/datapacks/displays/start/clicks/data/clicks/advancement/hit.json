@@ -1,0 +1,11 @@
+{
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:player_hurt_entity",
+      "conditions": {
+        "damage": { "dealt": 1.0, "taken": 1.0, "blocked": false, "type": { "is_direct": true } },
+        "entity": { "type": "minecraft:entity_properties", "entity": "this", "predicate": { "entity_type": "minecraft:interaction" } }
+      }
+    }
+  }
+}

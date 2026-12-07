@@ -1,0 +1,32 @@
+pub const ATTRIBUTE_COMMANDS: &[&str] = &[
+    "attribute @s minecraft:luck get",
+    "attribute @s luck get 10",
+    "attribute @s minecraft:armor base get",
+    "attribute @s minecraft:armor base set 4.5",
+    "attribute @s minecraft:armor base get 2",
+    "attribute @s minecraft:armor get",
+    "attribute @s minecraft:armor base reset",
+    "attribute @s minecraft:armor modifier add minecraft:test 2 add_value",
+    "attribute @s minecraft:armor modifier add test 3 add_value",
+    "attribute @s minecraft:armor modifier add minecraft:boost 0.5 add_multiplied_base",
+    "attribute @s minecraft:armor modifier add minecraft:total 0.25 add_multiplied_total",
+    "attribute @s minecraft:armor get",
+    "attribute @s minecraft:armor modifier value get minecraft:test",
+    "attribute @s minecraft:armor modifier value get minecraft:test 10",
+    "attribute @s minecraft:armor modifier value get minecraft:nothing",
+    "attribute @s minecraft:armor modifier remove minecraft:boost",
+    "attribute @s minecraft:armor modifier remove minecraft:boost",
+    "attribute @s minecraft:armor base set 100",
+    "attribute @s minecraft:armor get",
+    "attribute @s minecraft:spawn_reinforcements get",
+    "attribute @s minecraft:spawn_reinforcements base set 1",
+    "attribute @s minecraft:spawn_reinforcements base reset",
+    "attribute @s minecraft:nothing get",
+    "attribute Nobody minecraft:armor get",
+];
+
+pub const ATTRIBUTE_SUGGESTIONS: &[&str] = &[
+    "attribute @s minecraft:armor modifier remove ",
+    "attribute @s minecraft:arm",
+    "attribute @s armor modifier add x 1 ",
+];

@@ -1,0 +1,53 @@
+{
+  "attributes": {},
+  "carvers": "#custom:glade_carvers",
+  "downfall": 0.6,
+  "effects": {
+    "water_color": "#2a8c6e"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "minecraft:ore_diamond",
+      {
+        "feature": "minecraft:ore_iron",
+        "placement": [
+          {
+            "type": "minecraft:count",
+            "count": 30
+          },
+          {
+            "type": "minecraft:in_square"
+          },
+          {
+            "type": "minecraft:height_range",
+            "height": {
+              "type": "minecraft:uniform",
+              "min_inclusive": {
+                "absolute": 60
+              },
+              "max_inclusive": {
+                "absolute": 100
+              }
+            }
+          },
+          {
+            "type": "minecraft:biome"
+          }
+        ]
+      },
+      "custom:calcite_seams"
+    ],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": 0.6
+}

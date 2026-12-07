@@ -1,0 +1,46 @@
+# Raider gear, from vanilla's Raid, PatrollingMonster, Pillager and Vindicator.
+
+# The ominous banner a patrol leader or raid captain wears (Raid.getOminousBannerInstance):
+# item with the component patch below, one component per entry in the order vanilla's builder
+# adds them, which is the order clients receive them in.
+# A leader's head slot drops with captain-drop-chance, which is above 1 so it always drops undamaged.
+[ominous-banner]
+item = "minecraft:white_banner"
+components = [
+  '''{"minecraft:banner_patterns": [
+    {pattern: "minecraft:rhombus", color: "cyan"},
+    {pattern: "minecraft:stripe_bottom", color: "light_gray"},
+    {pattern: "minecraft:stripe_center", color: "gray"},
+    {pattern: "minecraft:border", color: "light_gray"},
+    {pattern: "minecraft:stripe_middle", color: "black"},
+    {pattern: "minecraft:half_horizontal", color: "light_gray"},
+    {pattern: "minecraft:circle", color: "light_gray"},
+    {pattern: "minecraft:border", color: "black"}
+  ]}''',
+  '''{"minecraft:tooltip_display": {hidden_components: ["minecraft:banner_patterns"]}}''',
+  '''{"minecraft:item_name": {translate: "block.minecraft.ominous_banner"}}''',
+  '''{"minecraft:rarity": "uncommon"}''',
+]
+captain-drop-chance = 2.0
+
+# The weapon each illager's populateDefaultEquipmentSlots puts in its main hand
+# (a vindicator only when it isn't in a raid).
+[weapons]
+pillager = "minecraft:crossbow"
+vindicator = "minecraft:iron_axe"
+
+# Pillager.enchantSpawnedWeapon: after the usual weapon roll, one pillager in one-in holding a
+# crossbow has it enchanted by this enchantment provider (a data pack can replace it).
+[spawn-crossbow]
+one-in = 300
+provider = "minecraft:pillager_spawn_crossbow"
+
+# Pillager.applyRaidBuffs and Vindicator.applyRaidBuffs: a raider joining a new wave rolls its own
+# random against the raid's enchant odds, then gets a fresh weapon enchanted by one of these
+# enchantment providers (VanillaEnchantmentProviders.RAID_*). A pillager keeps its spawn crossbow up to
+# wave 3; a vindicator always gets a fresh iron axe, enchanted only when the roll passes.
+[raid-buffs]
+pillager-after-easy = "minecraft:raid/pillager_post_wave_3"
+pillager-after-normal = "minecraft:raid/pillager_post_wave_5"
+vindicator = "minecraft:raid/vindicator"
+vindicator-after-normal = "minecraft:raid/vindicator_post_wave_5"

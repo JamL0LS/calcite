@@ -1,0 +1,267 @@
+use std::sync::{Arc, RwLock};
+
+use crate::biome::Biome;
+use crate::biome_manager::{BiomeMask, BiomeRegion, zoomed_quart};
+use crate::compile::Function;
+use crate::context::{Buffer, SamplerContext};
+use crate::definition::{Anchor, ConditionDef, material_conditions};
+use crate::material::MaterialSystem;
+use crate::mth::floor_f32;
+use crate::providers::Generation;
+use crate::random_state::RandomState;
+use crate::volume::Volume;
+
+const BELOW_PRELIMINARY_SURFACE: i32 = 8;
+
+pub enum Biomes<'r> {
+    Region(&'r BiomeRegion),
+    Zoomed {
+        seed: i64,
+        resolver: &'r mut dyn FnMut([i32; 3]) -> Biome,
+    },
+}
+
+impl Biomes<'_> {
+    fn biome(&mut self, x: i32, y: i32, z: i32) -> Biome {
+        match self {
+            Biomes::Region(region) => region.biome(x, y, z),
+            Biomes::Zoomed { seed, resolver } => resolver(zoomed_quart([x, y, z], *seed)),
+        }
+    }
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(super) enum BiomeAnswer {
+    Never,
+    Always,
+    Lookup,
+}
+
+#[derive(Clone, Copy)]
+struct Memo {
+    stamp: u64,
+    value: f64,
+}
+
+pub(super) struct Context<'r, 'c> {
+    pub(super) system: &'r MaterialSystem,
+    state: &'r RandomState,
+    samplers: &'r mut SamplerContext<'c>,
+    biomes: Biomes<'r>,
+    generation: Generation,
+    expected: Volume,
+    preliminary_volume: Volume,
+    preliminary: Option<Buffer>,
+    pub(super) biome_answers: Vec<BiomeAnswer>,
+    pub(super) biome_masks: Arc<[crate::biome_manager::BiomeMask]>,
+    ore_buffers: Vec<[Buffer; 2]>,
+    xz_stamp: u64,
+    y_stamp: u64,
+    pub(super) block_x: i32,
+    pub(super) block_z: i32,
+    pub(super) gradient_x: i32,
+    pub(super) gradient_z: i32,
+    pub(super) surface_depth: i32,
+    surface_secondary: Memo,
+    min_surface_level: (u64, i32),
+    pub(super) block_y: i32,
+    ore_index: Option<usize>,
+    pub(super) water_height: i32,
+    pub(super) stone_below: i32,
+    pub(super) stone_above: i32,
+    biome: Option<Biome>,
+    noises_2d: Vec<Memo>,
+    noises_3d: Vec<Memo>,
+}
+
+fn biome_masks() -> Arc<[BiomeMask]> {
+    static MASKS: RwLock<Option<(u64, Arc<[BiomeMask]>)>> = RwLock::new(None);
+    let generation = calcite_data::tag_generation();
+    if let Some((built, masks)) = &*MASKS.read().expect("the biome mask lock is never poisoned")
+        && *built == generation
+    {
+        return Arc::clone(masks);
+    }
+    let masks: Arc<[BiomeMask]> = material_conditions()
+        .iter()
+        .map(|condition| match condition {
+            ConditionDef::Biome(biomes) => BiomeMask::of(biomes.members().iter().copied()),
+            _ => BiomeMask::empty(),
+        })
+        .collect();
+    *MASKS.write().expect("the biome mask lock is never poisoned") = Some((generation, Arc::clone(&masks)));
+    masks
+}
+
+impl Drop for Context<'_, '_> {
+    fn drop(&mut self) {
+        for buffer in self.ore_buffers.drain(..).flatten().chain(self.preliminary.take()) {
+            self.samplers.give(buffer);
+        }
+    }
+}
+
+impl<'r, 'c> Context<'r, 'c> {
+    pub(super) fn new(
+        system: &'r MaterialSystem,
+        state: &'r RandomState,
+        samplers: &'r mut SamplerContext<'c>,
+        biomes: Biomes<'r>,
+        generation: Generation,
+        expected: Volume,
+    ) -> Context<'r, 'c> {
+        let possible = match &biomes {
+            Biomes::Region(region) => Some(region.possible_biomes()),
+            Biomes::Zoomed { .. } => None,
+        };
+        let biome_masks = biome_masks();
+        let biome_answers = material_conditions()
+            .iter()
+            .zip(biome_masks.iter())
+            .map(|(condition, mask)| match (condition, possible) {
+                (ConditionDef::Biome(_), Some(possible)) if !possible.intersects(mask) => BiomeAnswer::Never,
+                (ConditionDef::Biome(_), Some(possible)) if possible.is_within(mask) => BiomeAnswer::Always,
+                _ => BiomeAnswer::Lookup,
+            })
+            .collect();
+        let unset = Memo { stamp: 0, value: 0.0 };
+        let noise_count = system.condition_noises.len();
+        let mut context = Context {
+            system,
+            state,
+            samplers,
+            biomes,
+            generation,
+            expected,
+            preliminary_volume: Volume::blocks([expected.size_x, 1, expected.size_z], [expected.min_x, 0, expected.min_z]),
+            preliminary: None,
+            biome_answers,
+            biome_masks,
+            ore_buffers: Vec::new(),
+            xz_stamp: 0,
+            y_stamp: 0,
+            block_x: 0,
+            block_z: 0,
+            gradient_x: 0,
+            gradient_z: 0,
+            surface_depth: 0,
+            surface_secondary: unset,
+            min_surface_level: (0, 0),
+            block_y: 0,
+            ore_index: None,
+            water_height: 0,
+            stone_below: 0,
+            stone_above: 0,
+            biome: None,
+            noises_2d: vec![unset; noise_count],
+            noises_3d: vec![unset; noise_count],
+        };
+        for vein in &system.ore_veins {
+            let buffers = [vein.density, vein.richness].map(|function| context.prefill(function));
+            context.ore_buffers.push(buffers);
+        }
+        context
+    }
+
+    fn prefill(&mut self, function: Function) -> Buffer {
+        let mut buffer = self.samplers.take(self.expected.len());
+        self.state.sample_volume(self.samplers, function, &mut buffer, &self.expected);
+        buffer
+    }
+
+    pub(super) fn update_xz(&mut self, block_x: i32, block_z: i32, gradient_x: i32, gradient_z: i32) {
+        self.xz_stamp += 1;
+        self.y_stamp += 1;
+        self.block_x = block_x;
+        self.block_z = block_z;
+        self.gradient_x = gradient_x;
+        self.gradient_z = gradient_z;
+        self.surface_depth = self.system.surface_depth(block_x, block_z);
+    }
+
+    pub(super) fn update_y(&mut self, stone_above: i32, stone_below: i32, water_height: i32, block_y: i32) {
+        self.y_stamp += 1;
+        self.biome = None;
+        self.block_y = block_y;
+        self.ore_index = self.expected.index_of_block(self.block_x, block_y, self.block_z);
+        self.water_height = water_height;
+        self.stone_below = stone_below;
+        self.stone_above = stone_above;
+    }
+
+    pub(super) fn surface_secondary(&mut self) -> f64 {
+        if self.surface_secondary.stamp != self.xz_stamp {
+            self.surface_secondary = Memo {
+                stamp: self.xz_stamp,
+                value: self.system.surface_secondary(self.block_x, self.block_z),
+            };
+        }
+        self.surface_secondary.value
+    }
+
+    pub(super) fn biome(&mut self) -> Biome {
+        if let Some(biome) = self.biome {
+            return biome;
+        }
+        let biome = self.biomes.biome(self.block_x, self.block_y, self.block_z);
+        self.biome = Some(biome);
+        biome
+    }
+
+    pub(super) fn min_surface_level(&mut self) -> i32 {
+        if self.min_surface_level.0 != self.xz_stamp {
+            let function = self.system.preliminary_surface;
+            let level = match self.preliminary_volume.index_of_block(self.block_x, 0, self.block_z) {
+                Some(index) => {
+                    if self.preliminary.is_none() {
+                        let mut buffer = self.samplers.take(self.preliminary_volume.len());
+                        self.state.sample_volume(self.samplers, function, &mut buffer, &self.preliminary_volume);
+                        self.preliminary = Some(buffer);
+                    }
+                    self.preliminary.as_ref().expect("the buffer is filled")[index]
+                }
+                None => self.state.sample(self.samplers, function, self.block_x, 0, self.block_z),
+            };
+            let min = floor_f32(level) + self.surface_depth - BELOW_PRELIMINARY_SURFACE;
+            self.min_surface_level = (self.xz_stamp, min);
+        }
+        self.min_surface_level.1
+    }
+
+    pub(super) fn noise(&mut self, noise: u16, is_3d: bool) -> f64 {
+        let index = usize::from(noise);
+        let stamp = if is_3d { self.y_stamp } else { self.xz_stamp };
+        let memos = if is_3d { &self.noises_3d } else { &self.noises_2d };
+        if memos[index].stamp == stamp {
+            return memos[index].value;
+        }
+        let sampler = self.system.condition_noises[index]
+            .as_ref()
+            .expect("every reachable noise is prepared");
+        let y = if is_3d { f64::from(self.block_y) } else { 0.0 };
+        let value = f64::from(sampler.get(f64::from(self.block_x), y, f64::from(self.block_z)));
+        let memos = if is_3d { &mut self.noises_3d } else { &mut self.noises_2d };
+        memos[index] = Memo { stamp, value };
+        value
+    }
+
+    pub(super) fn ore_density(&mut self, vein: usize, buffer: usize) -> f32 {
+        let (x, y, z) = (self.block_x, self.block_y, self.block_z);
+        match self.ore_index {
+            Some(index) => self.ore_buffers[vein][buffer][index],
+            None => {
+                let vein = &self.system.ore_veins[vein];
+                let function = if buffer == 0 { vein.density } else { vein.richness };
+                self.state.sample(self.samplers, function, x, y, z)
+            }
+        }
+    }
+
+    pub(super) fn sample(&mut self, function: Function) -> f32 {
+        self.state.sample(self.samplers, function, self.block_x, self.block_y, self.block_z)
+    }
+
+    pub(super) fn resolve(&self, anchor: Anchor) -> i32 {
+        self.generation.resolve(anchor)
+    }
+}

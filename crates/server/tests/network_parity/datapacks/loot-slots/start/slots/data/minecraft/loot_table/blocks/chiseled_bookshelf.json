@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:slots",
+          "slot_source": {
+            "type": "minecraft:slot_range",
+            "source": "block_entity",
+            "slots": "container.*"
+          }
+        }
+      ]
+    }
+  ]
+}

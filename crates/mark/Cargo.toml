@@ -1,0 +1,12 @@
+[package]
+name = "calcite-mark"
+description = "The Calcite mark drawn from its numbers, for the window icon, the window header and the Windows executable icon"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+
+[lints]
+workspace = true

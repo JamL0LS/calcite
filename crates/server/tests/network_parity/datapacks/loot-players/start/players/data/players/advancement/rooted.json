@@ -1,0 +1,20 @@
+{
+  "parent": "players:root",
+  "criteria": {
+    "tick": {
+      "trigger": "minecraft:tick",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "nbt": "{RootVehicle:{Entity:{id:\"minecraft:minecart\"}}}"
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "players:rooted"
+  }
+}

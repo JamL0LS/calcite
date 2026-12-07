@@ -1,0 +1,28 @@
+{
+    Pos: [0.5d, -58.0d, 6.5d],
+    Rotation: [0.0f, 45.0f],
+    Dimension: "minecraft:overworld",
+    OnGround: 0b,
+    playerGameType: 1,
+    abilities: {
+        invulnerable: 1b,
+        flying: 1b,
+        mayfly: 1b,
+        instabuild: 1b,
+        mayBuild: 1b,
+        flySpeed: 0.05f,
+        walkSpeed: 0.1f
+    },
+    SelectedItemSlot: 0,
+    Inventory: [
+        {Slot: 0b, id: "minecraft:lever", count: 1},
+        {Slot: 1b, id: "minecraft:stone_button", count: 1},
+        {Slot: 2b, id: "minecraft:snow", count: 1},
+        {Slot: 3b, id: "minecraft:oak_trapdoor", count: 1},
+        {Slot: 4b, id: "minecraft:oak_fence_gate", count: 1},
+        {Slot: 5b, id: "minecraft:white_bed", count: 1},
+        {Slot: 6b, id: "minecraft:stone", count: 1},
+        {Slot: 7b, id: "minecraft:oak_planks", count: 1},
+        {Slot: 20b, id: "minecraft:glass", count: 5}
+    ]
+}

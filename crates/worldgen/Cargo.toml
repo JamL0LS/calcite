@@ -1,0 +1,34 @@
+[package]
+name = "calcite-worldgen"
+description = "Vanilla's world generation: noises, density functions, biomes, the terrain status (noise fill, material rules, carvers), structure templates and biome decoration, bit for bit"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+build = "build/main.rs"
+links = "calcite_worldgen"
+
+[dependencies]
+calcite-data.workspace = true
+calcite-datafix.workspace = true
+calcite-java.workspace = true
+calcite-math.workspace = true
+calcite-nbt.workspace = true
+calcite-snbt.workspace = true
+calcite-brigadier.workspace = true
+calcite-physics.workspace = true
+calcite-random.workspace = true
+calcite-registries.workspace = true
+sha2.workspace = true
+flate2.workspace = true
+serde.workspace = true
+toml.workspace = true
+
+[build-dependencies]
+calcite-vanilla.workspace = true
+
+[dev-dependencies]
+calcite-parity.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

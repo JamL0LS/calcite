@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:template",
+  "templates": [
+    {
+      "data": {
+        "id": "regtest:missing",
+        "rotations": [
+          "none"
+        ]
+      },
+      "weight": 1
+    }
+  ]
+}

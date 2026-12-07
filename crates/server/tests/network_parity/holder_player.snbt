@@ -1,0 +1,6 @@
+{
+    SelectedItemSlot: 2,
+    Inventory: [
+        {Slot: 0b, id: "minecraft:diamond_sword", count: 1}
+    ]
+}

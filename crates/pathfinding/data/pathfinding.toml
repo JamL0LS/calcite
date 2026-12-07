@@ -1,0 +1,149 @@
+# What vanilla 26.3 hardcodes in its path finding: the default cost of each path type, the blocks
+# and tags that WalkNodeEvaluator.getPathTypeFromState sorts into path types, and the tuning numbers
+# of the path finder, the node evaluators and PathNavigation. The crate checks every name and value
+# here when it first loads this file.
+
+# PathType: each type's default malus, the extra cost a mob pays to step on a node of that type.
+# A negative malus means mobs never path there unless they override it (Mob.setPathfindingMalus).
+[malus]
+blocked = -1.0
+open = 0.0
+walkable = 0.0
+walkable_door = 0.0
+trapdoor = 0.0
+powder_snow = -1.0
+on_top_of_powder_snow = 0.0
+fence = -1.0
+lava = -1.0
+water = 8.0
+water_border = 8.0
+rail = 0.0
+unpassable_rail = -1.0
+fire_in_neighbor = 8.0
+fire = 16.0
+damaging_in_neighbor = 8.0
+damaging = -1.0
+door_open = 0.0
+door_wood_closed = -1.0
+door_iron_closed = -1.0
+breach = 4.0
+leaves = -1.0
+sticky_honey = 8.0
+cocoa = 0.0
+damage_cautious = 0.0
+on_top_of_trapdoor = 0.0
+big_mobs_close_to_danger = 4.0
+
+# The blocks and block tags behind WalkNodeEvaluator.getPathTypeFromState, checked in this order.
+# Tags are read from the data packs in use, so a pack that changes them changes path types too.
+[blocks]
+# Thin blocks a mob can stand on but not jump onto from the side: trapdoors, lily pads, big dripleaves.
+trapdoor_tags = ["minecraft:trapdoors"]
+trapdoor_blocks = ["minecraft:lily_pad", "minecraft:big_dripleaf"]
+powder_snow = ["minecraft:powder_snow"]
+# Blocks that hurt on contact.
+damaging = ["minecraft:cactus", "minecraft:sweet_berry_bush"]
+sticky_honey = ["minecraft:honey_block"]
+cocoa = ["minecraft:cocoa"]
+# Blocks that only some mobs fear: wither roses and pointed dripstone.
+damage_cautious_blocks = ["minecraft:wither_rose"]
+damage_cautious_tags = ["minecraft:speleothems"]
+# NodeEvaluator.isBurningBlock: fire, lava, magma, lava cauldrons and lit campfires.
+burning_tags = ["minecraft:fire"]
+burning_blocks = ["minecraft:lava", "minecraft:magma_block", "minecraft:lava_cauldron"]
+campfire_tags = ["minecraft:campfires"]
+# Blocks a mob can't step over: fences and walls (closed fence gates join them by their class).
+fence_tags = ["minecraft:fences", "minecraft:walls"]
+# PathNavigation.trimPath lifts nodes inside cauldrons onto their rim.
+cauldron_tags = ["minecraft:cauldrons"]
+# FlyNodeEvaluator.getStart rises out of this block when a floating flyer starts in water.
+water = "minecraft:water"
+# Strider navigation also counts this block as a stable destination.
+lava = "minecraft:lava"
+# Frog.FrogNodeEvaluator: a node right above these blocks is open, so frogs jump onto them.
+frog_prefer_jump_to_tags = ["minecraft:frog_prefer_jump_to"]
+
+# The fluid tags path finding checks.
+[fluids]
+water = "minecraft:water"
+lava = "minecraft:lava"
+# Fluids that mobs which can float (setCanFloat) swim up through.
+floatable = "minecraft:entity_floatable"
+
+[finder]
+# PathFinder.FUDGING: how much more the distance left to the target weighs than the distance walked.
+heuristic_weight = 1.5
+
+[walk]
+# WalkNodeEvaluator.DEFAULT_MOB_JUMP_HEIGHT: the floor rise in blocks a mob can always jump.
+jump_height = 1.125
+# Mobs narrower than this can pass diagonally between two fence posts.
+post_gap_width = 0.5
+# Mobs at least this wide skip the head room check when they jump onto a block, and mobs wider
+# than it never cut a corner next to a costly node.
+wide_width = 1.0
+# The jump check's box starts this far above the floor and stops this far below the head.
+jump_floor_clearance = 0.001
+jump_head_clearance = 0.002
+
+[swim]
+# SwimNodeEvaluator.findAcceptedNode: the extra cost of a breach node with no water in it.
+dry_breach_malus = 8.0
+
+[fly]
+# FlyNodeEvaluator.findAcceptedNode: the extra cost of flying over walkable ground.
+walkable_malus = 1.0
+# Flyers whose box is smaller than this look for a start node at random around themselves.
+small_mob_size = 1.0
+# The box those small flyers search in, as its smallest size on each axis.
+start_box_size = 1.1
+# How many random start positions a small flyer tries.
+start_candidates = 10
+
+[amphibious]
+# AmphibiousNodeEvaluator.prepare: water costs nothing, while land and water borders cost extra.
+# The water malus stays set on the mob afterwards, as in vanilla.
+water_malus = 0.0
+walkable_malus = 6.0
+water_border_malus = 4.0
+# Mobs that prefer shallow water pay this much more for water nodes deeper than shallow_depth
+# blocks below the sea level.
+shallow_depth = 10
+deep_water_malus = 1.0
+
+[creaking]
+# Creaking.HomeNodeEvaluator: a node further than this squared distance from the creaking's home,
+# and no nearer to it than the creaking is, is blocked.
+max_home_distance_sqr = 1024.0
+
+[cache]
+# PathTypeCache.SIZE: the slots of the level's path type cache, a power of two.
+size = 4096
+
+[navigation]
+# PathNavigation.MAX_TIME_RECOMPUTE: ticks between two path recomputations.
+recompute_cooldown = 20
+# PathNavigation.STUCK_CHECK_INTERVAL: ticks between two stuck checks.
+stuck_check_interval = 100
+# STUCK_THRESHOLD_DISTANCE_FACTOR: the share of its expected travel a mob must cover between checks.
+stuck_distance_factor = 0.25
+# The path length a navigation searches at least, whatever the mob's follow range.
+required_path_length = 16.0
+# The path finder visits at most this many nodes per block of path length.
+nodes_per_block = 16
+# How far past the path length the navigation region reaches, for positions and for entities.
+position_radius = 8
+entity_radius = 16
+# How close a mob must come to a node before it moves on to the next one.
+waypoint_distance = 0.5
+waypoint_width = 0.75
+vertical_waypoint_distance = 1.0
+water_vertical_waypoint_distance = 0.5
+# A mob within this distance of its next node may cut the corner to the node after it.
+corner_distance = 2.0
+corner_block_distance = 0.5
+# A mob that takes more than timeout_factor times the expected ticks to reach a node gives up.
+ticks_per_second = 20.0
+timeout_factor = 3.0
+# GroundPathNavigation.getSurfaceY: how many fluid blocks a floating mob looks up through.
+surface_search_steps = 16

@@ -1,0 +1,10 @@
+{
+  "random_sequence": "custom:inner",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [ { "type": "minecraft:item", "name": "minecraft:gold_ingot" } ],
+      "modifier": [ { "type": "minecraft:set_count", "count": 3 }, "custom:named", { "type": "minecraft:set_custom_data", "tag": "{gift:1b,nested:{a:2,b:[I;1,2]}}" }, { "type": "minecraft:set_custom_data", "tag": { "nested": { "c": "x" } } } ]
+    }
+  ]
+}

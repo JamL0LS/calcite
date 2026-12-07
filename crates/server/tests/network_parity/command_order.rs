@@ -1,0 +1,152 @@
+use std::collections::VecDeque;
+
+use calcite_data::registry;
+use calcite_protocol::Reader;
+
+use super::normalize::hex;
+
+const TYPE_MASK: u8 = 3;
+const LITERAL: u8 = 1;
+const ARGUMENT: u8 = 2;
+const REDIRECT: u8 = 8;
+const SUGGESTIONS: u8 = 16;
+const HAS_MIN: u8 = 1;
+const HAS_MAX: u8 = 2;
+const MAX_NAME: usize = 32767;
+const ARGUMENT_TYPES: &str = "minecraft:command_argument_type";
+const SHUFFLED: &str = "gamerule";
+const RULE_LINE: &str = "/gamerule ";
+const RULE_CHOICES: &str = "/gamerule (";
+const STRING_TAG: u8 = 8;
+pub const RULE_ENTRY: &str = "system_chat ";
+
+struct Node {
+    flags: u8,
+    children: Vec<usize>,
+    redirect: Option<usize>,
+    name: String,
+    parser: String,
+}
+
+pub fn sorted_commands(mut reader: Reader) -> String {
+    let count = reader.varint().expect("node count") as usize;
+    let mut nodes: Vec<Node> = (0..count).map(|_| read_node(&mut reader)).collect();
+    let root = reader.varint().expect("root index") as usize;
+    let shuffled = nodes[root]
+        .children
+        .iter()
+        .copied()
+        .find(|&child| nodes[child].name == SHUFFLED);
+    if let Some(shuffled) = shuffled {
+        let mut children = std::mem::take(&mut nodes[shuffled].children);
+        children.sort_by(|&left, &right| nodes[left].name.cmp(&nodes[right].name));
+        nodes[shuffled].children = children;
+    }
+    let mut ids = vec![None; count];
+    let mut order = Vec::with_capacity(count);
+    let mut queue = VecDeque::from([root]);
+    while let Some(node) = queue.pop_front() {
+        if ids[node].is_none() {
+            ids[node] = Some(order.len());
+            order.push(node);
+            queue.extend(nodes[node].children.iter().copied());
+            queue.extend(nodes[node].redirect);
+        }
+    }
+    let id = |node: usize| ids[node].expect("every node is reachable from the root");
+    let shown: Vec<String> = order
+        .iter()
+        .map(|&node| {
+            let node = &nodes[node];
+            let children: Vec<String> = node.children.iter().map(|&child| id(child).to_string()).collect();
+            let redirect = node.redirect.map(|target| id(target).to_string()).unwrap_or_default();
+            format!("{:02x} [{}] {redirect} {} {}", node.flags, children.join(","), node.name, node.parser)
+        })
+        .collect();
+    format!("commands root {} {}", id(root), shown.join(" | "))
+}
+
+fn read_node(reader: &mut Reader) -> Node {
+    let flags = reader.u8().expect("node flags");
+    let count = reader.varint().expect("child count");
+    let children = (0..count)
+        .map(|_| reader.varint().expect("child index") as usize)
+        .collect();
+    let redirect = (flags & REDIRECT != 0).then(|| reader.varint().expect("redirect") as usize);
+    let kind = flags & TYPE_MASK;
+    let name = if kind == LITERAL || kind == ARGUMENT {
+        reader.utf(MAX_NAME).expect("node name")
+    } else {
+        String::new()
+    };
+    let mut parser = if kind == ARGUMENT { read_parser(reader) } else { String::new() };
+    if flags & SUGGESTIONS != 0 {
+        parser.push_str(&format!(" suggests {}", reader.identifier().expect("suggestions")));
+    }
+    Node {
+        flags,
+        children,
+        redirect,
+        name,
+        parser,
+    }
+}
+
+fn read_parser(reader: &mut Reader) -> String {
+    let id = reader.varint().expect("parser id") as usize;
+    let name = registry(ARGUMENT_TYPES)
+        .and_then(|types| types.name_of(id))
+        .expect("parsers come from the registry");
+    let properties = match name {
+        "brigadier:float" | "brigadier:integer" => bounds(reader, |reader| {
+            format!("{:x}", reader.i32().expect("bound"))
+        }),
+        "brigadier:double" | "brigadier:long" => bounds(reader, |reader| {
+            format!("{:x}", reader.i64().expect("bound"))
+        }),
+        "brigadier:string" => reader.varint().expect("string kind").to_string(),
+        "minecraft:entity" | "minecraft:score_holder" => reader.u8().expect("flags").to_string(),
+        "minecraft:time" => reader.i32().expect("minimum").to_string(),
+        "minecraft:resource"
+        | "minecraft:resource_key"
+        | "minecraft:resource_or_tag"
+        | "minecraft:resource_or_tag_key"
+        | "minecraft:resource_selector" => reader.identifier().expect("registry"),
+        _ => String::new(),
+    };
+    format!("{name}({properties})")
+}
+
+fn bounds(reader: &mut Reader, read: fn(&mut Reader) -> String) -> String {
+    let flags = reader.u8().expect("bound flags");
+    let min = if flags & HAS_MIN != 0 { read(reader) } else { String::new() };
+    let max = if flags & HAS_MAX != 0 { read(reader) } else { String::new() };
+    format!("{flags} {min} {max}")
+}
+
+pub fn rule_usage(packet: &[u8], mut reader: Reader) -> String {
+    if !matches!(reader.u8(), Ok(STRING_TAG)) {
+        return hex(packet);
+    }
+    let length = reader.u16().expect("string length") as usize;
+    let text = reader.bytes(length).expect("string bytes");
+    match std::str::from_utf8(text) {
+        Ok(text) if text.starts_with(RULE_LINE) => {
+            format!("{RULE_ENTRY}{} {}", sorted_rule_choices(text), hex(reader.rest()))
+        }
+        _ => hex(packet),
+    }
+}
+
+pub fn sorted_rule_choices(text: &str) -> String {
+    let Some(start) = text.find(RULE_CHOICES) else {
+        return text.to_owned();
+    };
+    let open = start + RULE_CHOICES.len();
+    let Some(inner) = text[open..].strip_suffix(')') else {
+        return text.to_owned();
+    };
+    let mut choices: Vec<&str> = inner.split('|').collect();
+    choices.sort_unstable();
+    format!("{}{})", &text[..open], choices.join("|"))
+}

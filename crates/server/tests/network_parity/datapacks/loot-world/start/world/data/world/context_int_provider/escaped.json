@@ -1,0 +1,1 @@
+{"type": "minecraft:from_float", "input": {"type": "minecraft:enchantment_level", "amount": {"type": "minecraft:lookup", "values": [1.0, 2.0, 3.0], "fallback": 1.0}}}

@@ -1,0 +1,19 @@
+{
+  "pack": {
+    "description": "Blocks files of the packs below",
+    "min_format": 121,
+    "max_format": 121
+  },
+  "filter": {
+    "block": [
+      {
+        "namespace": "^zipped$",
+        "path": "^function/extra"
+      },
+      {
+        "namespace": "tagtest",
+        "path": "entity_type/people"
+      }
+    ]
+  }
+}

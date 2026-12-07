@@ -1,0 +1,10 @@
+{
+  "pack": {
+    "description": "Bad filter block",
+    "min_format": 121,
+    "max_format": 121
+  },
+  "filter": {
+    "block": 5
+  }
+}

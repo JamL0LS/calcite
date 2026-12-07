@@ -1,0 +1,29 @@
+[package]
+name = "calcite-loot"
+description = "Vanilla's loot tables: pools, entries, item functions, conditions and number providers, rolled with vanilla's random draws"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+calcite-brigadier.workspace = true
+calcite-codec.workspace = true
+calcite-data.workspace = true
+calcite-items.workspace = true
+calcite-java.workspace = true
+calcite-math.workspace = true
+calcite-nbt.workspace = true
+calcite-physics.workspace = true
+calcite-protocol.workspace = true
+calcite-random.workspace = true
+calcite-registries.workspace = true
+calcite-snbt.workspace = true
+calcite-world.workspace = true
+serde.workspace = true
+toml.workspace = true
+
+[dev-dependencies]
+calcite-parity.workspace = true
+
+[lints]
+workspace = true

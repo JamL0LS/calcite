@@ -1,0 +1,13 @@
+{
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:enter_block",
+      "conditions": {
+        "block": "minecraft:stone",
+        "state": {
+          "lit": "true"
+        }
+      }
+    }
+  }
+}

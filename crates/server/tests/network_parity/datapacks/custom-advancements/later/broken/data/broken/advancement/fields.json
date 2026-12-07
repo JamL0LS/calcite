@@ -1,0 +1,24 @@
+{
+  "parent": 5,
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:not_an_item"
+          }
+        ],
+        "slots": {
+          "occupied": "many"
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": "minecraft:stone",
+    "title": "Fields",
+    "description": "Bad",
+    "frame": "huge"
+  }
+}

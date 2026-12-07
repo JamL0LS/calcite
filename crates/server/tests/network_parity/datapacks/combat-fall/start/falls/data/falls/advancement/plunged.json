@@ -1,0 +1,20 @@
+{
+  "criteria": {
+    "plunged": {
+      "trigger": "minecraft:fall_from_height",
+      "conditions": {
+        "distance": {
+          "y": {
+            "min": 200
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": "minecraft:anvil",
+    "title": "Plunged",
+    "description": "Never falls this far",
+    "background": "minecraft:gui/advancements/backgrounds/stone"
+  }
+}

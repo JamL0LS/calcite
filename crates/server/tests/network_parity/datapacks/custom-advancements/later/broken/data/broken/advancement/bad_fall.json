@@ -1,0 +1,17 @@
+{
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:fall_from_height",
+      "conditions": {
+        "start_position": {
+          "position": {
+            "x": {
+              "min": 3,
+              "max": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

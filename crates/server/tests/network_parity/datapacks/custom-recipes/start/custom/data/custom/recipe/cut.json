@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": ["minecraft:dirt", "minecraft:grass_block"],
+  "result": {
+    "id": "minecraft:coarse_dirt",
+    "count": 3
+  }
+}

@@ -1,0 +1,105 @@
+# What vanilla 26.3 hardcodes about placing structure pieces' blocks in the features status.
+# Every block name is checked against the block registry when the crate first loads this file.
+
+# GenerationStep.Decoration in order: a structure's step is its index here, and its pieces are
+# placed at the start of that decoration step, before the step's features.
+steps = [
+    "raw_generation",
+    "lakes",
+    "local_modifications",
+    "underground_structures",
+    "surface_structures",
+    "strongholds",
+    "underground_ores",
+    "underground_decoration",
+    "fluid_springs",
+    "vegetal_decoration",
+    "top_layer_modification",
+]
+
+# StructurePiece.SHAPE_CHECK_BLOCKS: a piece that places one of these marks it for post-processing,
+# so its shape is fixed when the chunk becomes full.
+shape_check_blocks = [
+    "minecraft:nether_brick_fence",
+    "minecraft:torch",
+    "minecraft:wall_torch",
+    "minecraft:oak_fence",
+    "minecraft:spruce_fence",
+    "minecraft:dark_oak_fence",
+    "minecraft:pale_oak_fence",
+    "minecraft:acacia_fence",
+    "minecraft:birch_fence",
+    "minecraft:jungle_fence",
+    "minecraft:ladder",
+    "minecraft:iron_bars",
+]
+
+# StructurePiece.isReplaceableByStructures: besides air and liquids, the blocks a column filled
+# downwards replaces.
+replaceable_by_structures = [
+    "minecraft:glow_lichen",
+    "minecraft:seagrass",
+    "minecraft:tall_seagrass",
+]
+
+# The loot tables legacy pieces give their chests, dispensers and suspicious blocks.
+[loot]
+buried_treasure = "minecraft:chests/buried_treasure"
+desert_pyramid = "minecraft:chests/desert_pyramid"
+desert_pyramid_archaeology = "minecraft:archaeology/desert_pyramid"
+jungle_temple = "minecraft:chests/jungle_temple"
+jungle_temple_dispenser = "minecraft:chests/jungle_temple_dispenser"
+stronghold_corridor = "minecraft:chests/stronghold_corridor"
+stronghold_crossing = "minecraft:chests/stronghold_crossing"
+stronghold_library = "minecraft:chests/stronghold_library"
+nether_bridge = "minecraft:chests/nether_bridge"
+abandoned_mineshaft = "minecraft:chests/abandoned_mineshaft"
+igloo = "minecraft:chests/igloo_chest"
+end_city = "minecraft:chests/end_city_treasure"
+woodland_mansion = "minecraft:chests/woodland_mansion"
+
+# ShipwreckPieces.MARKERS_TO_LOOT: the loot table of the chest under each data marker.
+[loot.shipwreck]
+map_chest = "minecraft:chests/shipwreck_map"
+treasure_chest = "minecraft:chests/shipwreck_treasure"
+supply_chest = "minecraft:chests/shipwreck_supply"
+
+# OceanRuinPieces: the loot of the chest under a "chest" data marker, and the processor that turns
+# up to `limit` of the ruin's sand or gravel into suspicious blocks with archaeology loot.
+[ocean_ruin]
+big_chest = "minecraft:chests/underwater_ruin_big"
+small_chest = "minecraft:chests/underwater_ruin_small"
+warm_archaeology = { candidate = "minecraft:sand", replacement = "minecraft:suspicious_sand", loot_table = "minecraft:archaeology/ocean_ruin_warm", limit = 5 }
+cold_archaeology = { candidate = "minecraft:gravel", replacement = "minecraft:suspicious_gravel", loot_table = "minecraft:archaeology/ocean_ruin_cold", limit = 5 }
+
+# RuinedPortalPiece: the odds of its replacement rules, the netherrack spread around it by
+# Manhattan distance from its center, and its netherrack drip columns, vines and leaves.
+[ruined_portal]
+gold_to_air = 0.3
+lava_to_magma = 0.2
+netherrack_to_magma = 0.07
+netherrack_by_distance = [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.9, 0.9, 0.8, 0.7, 0.6, 0.4, 0.2]
+max_y_difference = 3
+drip_length = 8
+drip_chance = 0.5
+leaves_chance = 0.5
+
+# Zombie and Drowned.finalizeSpawn at worldgen difficulty (no special multiplier): a baby's chicken
+# jockey, the weapon odds, and the zombie nautilus a grown drowned with a trident may ride.
+[drowned]
+baby_chance = 0.05
+jockey_chance = 0.05
+armed_chance = 0.9
+weapons = 16
+tridents = 10
+mount_chance = 0.5
+
+# WoodlandMansionPieces.handleDataMarker: the mob each data marker spawns (a group of allays is one
+# to allay-groups of them), and the mobs whose finalizeSpawn draws one more float for their main
+# hand's enchantment chance (Vindicator: an iron axe; no special multiplier at worldgen difficulty).
+[mansion]
+mage = "minecraft:evoker"
+warrior = "minecraft:vindicator"
+allay = "minecraft:allay"
+allay_groups = 3
+armed = ["minecraft:vindicator"]

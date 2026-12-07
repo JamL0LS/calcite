@@ -1,0 +1,22 @@
+{
+  "parent": "custom:root",
+  "criteria": {
+    "clean": {
+      "trigger": "minecraft:effects_changed",
+      "conditions": {
+        "effects": {
+          "minecraft:levitation": {
+            "duration": {
+              "max": 30
+            }
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": "minecraft:glass_bottle",
+    "title": "Cleansed",
+    "description": "Levitation nearly over"
+  }
+}

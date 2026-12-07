@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:conditional",
+  "condition": {
+    "type": "minecraft:match_block",
+    "blocks": "minecraft:furnace",
+    "nbt": "{CustomName:\"Kiln\"}"
+  },
+  "on_true": 4.0,
+  "on_false": 2.0
+}

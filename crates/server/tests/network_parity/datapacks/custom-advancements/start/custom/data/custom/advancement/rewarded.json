@@ -1,0 +1,23 @@
+{
+  "parent": "custom:root",
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": "minecraft:chest",
+    "title": "Rewarded",
+    "description": "Loot and a function"
+  },
+  "rewards": {
+    "loot": [
+      "custom:reward",
+      "custom:reward"
+    ],
+    "recipes": [
+      "minecraft:iron_block"
+    ],
+    "function": "custom:rewarded"
+  }
+}

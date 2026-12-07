@@ -1,0 +1,158 @@
+{
+    Pos: [8.5d, -60.0d, 8.5d],
+    Rotation: [90.0f, 10.0f],
+    Dimension: "minecraft:overworld",
+    playerGameType: 1,
+    previousPlayerGameType: 0,
+    abilities: {
+        invulnerable: 0b,
+        flying: 1b,
+        mayfly: 0b,
+        instabuild: 0b,
+        mayBuild: 1b,
+        flySpeed: 0.08f,
+        walkSpeed: 0.12f
+    },
+    Health: 25.0f,
+    AbsorptionAmount: 4.0f,
+    Score: 37,
+    foodLevel: 20,
+    foodSaturationLevel: 2.5f,
+    XpP: 0.25f,
+    XpLevel: 7,
+    XpTotal: 123,
+    SelectedItemSlot: 1,
+    attributes: [
+        {id: "minecraft:max_health", base: 22.0d},
+        {id: "luck", base: 1.5d, modifiers: [
+            {id: "parity:lucky", amount: 0.5d, operation: "add_multiplied_base"},
+            {id: "parity:broken", amount: 1.0d, operation: "sideways"}
+        ]},
+        {id: "minecraft:spawn_reinforcements", base: 0.5d},
+        {id: "minecraft:no_such_attribute", base: 1.0d},
+        {id: "minecraft:block_interaction_range", base: 6.0d}
+    ],
+    equipment: {
+        head: {id: "minecraft:diamond_helmet", components: {
+            "minecraft:enchantments": {"minecraft:respiration": 3}
+        }},
+        chest: {id: "minecraft:iron_chestplate", components: {
+            "minecraft:enchantments": {"minecraft:efficiency": 2}
+        }},
+        legs: {id: "minecraft:leather_leggings", components: {
+            "minecraft:damage": 999,
+            "minecraft:enchantments": {"minecraft:swift_sneak": 3}
+        }},
+        feet: {id: "minecraft:netherite_boots", components: {
+            "minecraft:enchantments": {"minecraft:depth_strider": 2}
+        }},
+        body: {id: "minecraft:diamond_horse_armor", components: {
+            "minecraft:enchantments": {"minecraft:fire_protection": 2}
+        }},
+        offhand: {id: "minecraft:golden_sword", components: {
+            "minecraft:attribute_modifiers": [
+                {type: "minecraft:luck", id: "parity:offhand_luck", amount: 2.0d, operation: "add_value", slot: "hand"},
+                {type: "minecraft:luck", id: "parity:mainhand_only", amount: 9.0d, operation: "add_value", slot: "mainhand"}
+            ]
+        }}
+    },
+    Inventory: [
+        {Slot: 0b, id: "minecraft:stone", count: 64},
+        {Slot: 1b, id: "minecraft:diamond_sword", count: 1, components: {
+            "minecraft:damage": 5,
+            "minecraft:enchantments": {"minecraft:sweeping_edge": 3},
+            "minecraft:custom_name": "Blade",
+            "minecraft:lore": ["line one", {text: "line two", color: "red"}]
+        }},
+        {Slot: 2b, id: "minecraft:potion", components: {
+            "minecraft:potion_contents": {potion: "minecraft:swiftness", custom_color: 16711680}
+        }},
+        {Slot: 3b, id: "minecraft:splash_potion", components: {"minecraft:potion_contents": "healing"}},
+        {Slot: 5b, id: "minecraft:written_book", components: {"minecraft:written_book_content": {
+            title: "Notes", author: "Parity", generation: 1,
+            pages: ["page one", {raw: "page two", filtered: "page 2"}]
+        }}},
+        {Slot: 6b, id: "minecraft:firework_rocket", count: 16, components: {"minecraft:fireworks": {
+            flight_duration: 2b, explosions: [{shape: "star", colors: [I; 16711680, 255], has_trail: 1b}]
+        }}},
+        {Slot: 7b, id: "minecraft:leather_helmet", components: {
+            "minecraft:dyed_color": [1.0f, 0.5f, 0.0f],
+            "minecraft:trim": {material: "minecraft:gold", pattern: "minecraft:coast"}
+        }},
+        {Slot: 8b, id: "minecraft:shulker_box", components: {"minecraft:container": [
+            {slot: 0, item: {id: "minecraft:diamond", count: 3}},
+            {slot: 2, item: "minecraft:apple"}
+        ]}},
+        {Slot: 9b, id: "minecraft:bundle", components: {"minecraft:bundle_contents": [{id: "minecraft:arrow", count: 5}]}},
+        {Slot: 10b, id: "minecraft:filled_map", components: {"minecraft:map_decorations": {
+            house: {type: "minecraft:mansion", x: 10.0d, z: -4.0d, rotation: 180.0f},
+            target: {type: "minecraft:target_x", x: 1.5d, z: 2.5d, rotation: 0.0f}
+        }}},
+        {Slot: 11b, id: "minecraft:stick", components: {
+            "minecraft:custom_data": {foo: 1, bar: "x", nested: {a: 1b, list: [1, 2, 3]}},
+            "minecraft:rarity": "epic",
+            "minecraft:max_stack_size": 500
+        }},
+        {Slot: 12b, id: "minecraft:white_banner", components: {"minecraft:banner_patterns": [
+            {pattern: "minecraft:stripe_top", color: "red"},
+            {pattern: "minecraft:border", color: "blue"}
+        ]}},
+        {Slot: 13b, id: "minecraft:enchanted_book", components: {"minecraft:stored_enchantments": {protection: 2}}},
+        {Slot: 14b, id: "minecraft:crossbow", components: {"minecraft:charged_projectiles": [{id: "minecraft:arrow"}]}},
+        {Slot: 15b, id: "minecraft:dirt", count: 500},
+        {Slot: 16b, id: "minecraft:no_such_item"},
+        {Slot: 17b, id: "minecraft:gold_ingot", count: 2},
+        {Slot: 17b, id: "minecraft:iron_ingot", count: 3},
+        {Slot: 40b, id: "minecraft:emerald"},
+        {Slot: 18b, id: "minecraft:apple", components: {"!minecraft:food": {}}},
+        {Slot: 19b, id: "minecraft:diamond_pickaxe", components: {
+            "minecraft:damage": 12,
+            "minecraft:repair_cost": 3,
+            "minecraft:custom_name": {translate: "item.minecraft.diamond", color: "aqua", bold: 1b},
+            "minecraft:rarity": "rare",
+            "minecraft:enchantment_glint_override": 0b,
+            "minecraft:unbreakable": {},
+            "minecraft:custom_model_data": {floats: [1.5f], strings: ["a"], colors: [16711680, [0.0f, 1.0f, 0.0f]]},
+            "minecraft:tooltip_display": {hidden_components: ["minecraft:damage", "unbreakable", "minecraft:damage"]},
+            "minecraft:tool": {rules: [
+                {blocks: "#minecraft:mineable/pickaxe", speed: 8.0f, correct_for_drops: 1b},
+                {blocks: ["minecraft:stone", "dirt"], speed: 2.0f}
+            ], damage_per_block: 2}
+        }},
+        {Slot: 20b, id: "minecraft:stick", components: {"minecraft:attribute_modifiers": [
+            {type: "minecraft:attack_damage", id: "parity:extra", amount: 2.5d, operation: "add_value", slot: "mainhand"},
+            {type: "armor", id: "parity:hidden", amount: 1.0d, operation: "add_multiplied_total", display: {type: "hidden"}},
+            {type: "minecraft:luck", id: "parity:shown", amount: 1, operation: "add_value", display: {type: "override", value: "Lucky"}}
+        ]}},
+        {Slot: 21b, id: "minecraft:stick", components: {
+            "minecraft:equippable": {slot: "head", equip_sound: "minecraft:item.armor.equip_gold", asset_id: "minecraft:gold"},
+            "minecraft:consumable": {consume_seconds: 0.8f, animation: "drink", on_consume_effects: [
+                {type: "minecraft:apply_effects", effects: [{id: "minecraft:speed", duration: 200, amplifier: 1b}]},
+                {type: "play_sound", sound: {sound_id: "minecraft:custom.sound", range: 8.0f}}
+            ]}
+        }},
+        {Slot: 22b, id: "minecraft:suspicious_stew", components: {"minecraft:suspicious_stew_effects": [
+            {id: "minecraft:night_vision", duration: 100},
+            {id: "minecraft:jump_boost"}
+        ]}},
+        {Slot: 23b, id: "minecraft:tropical_fish_bucket", components: {
+            "minecraft:tropical_fish/pattern": "betty",
+            "minecraft:tropical_fish/base_color": "lime",
+            "minecraft:bucket_entity_data": {Health: 3.0f, NoAI: 1b}
+        }},
+        {Slot: 24b, id: "minecraft:goat_horn", components: {"minecraft:instrument": "minecraft:sing_goat_horn"}},
+        {Slot: 25b, id: "minecraft:compass", components: {"minecraft:lodestone_tracker": {
+            target: {dimension: "minecraft:overworld", pos: [I; 10, 64, -20]}, tracked: 0b
+        }}},
+        {Slot: 26b, id: "minecraft:firework_star", components: {"minecraft:firework_explosion": {
+            shape: "burst", colors: [I; 255], fade_colors: [I; 65280], has_twinkle: 1b
+        }}},
+        {Slot: 27b, id: "minecraft:oak_sign", components: {"minecraft:block_entity_data": {id: "minecraft:sign", is_waxed: 1b}}},
+        {Slot: 28b, id: "minecraft:stick", components: {
+            "minecraft:enchantments": {"minecraft:unbreaking": 1},
+            "minecraft:can_break": {blocks: "minecraft:stone"},
+            "minecraft:can_place_on": [{blocks: "#minecraft:logs", state: {axis: "y"}}]
+        }},
+        {Slot: 29b, id: "minecraft:netherite_hoe"}
+    ]
+}

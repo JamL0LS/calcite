@@ -1,0 +1,27 @@
+{
+  "criteria": {
+    "dropped": {
+      "trigger": "minecraft:fall_from_height",
+      "conditions": {
+        "start_position": {
+          "position": {
+            "y": {
+              "min": -60
+            }
+          }
+        },
+        "distance": {
+          "y": {
+            "min": 2
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": "minecraft:feather",
+    "title": "Dropped",
+    "description": "Falls two blocks",
+    "background": "minecraft:gui/advancements/backgrounds/stone"
+  }
+}

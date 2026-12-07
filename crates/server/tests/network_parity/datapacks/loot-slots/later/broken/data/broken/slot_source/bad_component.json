@@ -1,0 +1,5 @@
+{
+  "type": "minecraft:contents",
+  "component": "minecraft:damage",
+  "slot_source": "slots:hotbar"
+}

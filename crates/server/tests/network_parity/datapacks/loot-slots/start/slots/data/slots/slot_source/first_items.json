@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:filtered",
+  "item_filter": {
+    "count": {
+      "min": 1
+    }
+  },
+  "slot_source": {
+    "type": "minecraft:limit_slots",
+    "limit": 3,
+    "slot_source": {
+      "type": "minecraft:slot_range",
+      "source": "this",
+      "slots": "container.*"
+    }
+  }
+}

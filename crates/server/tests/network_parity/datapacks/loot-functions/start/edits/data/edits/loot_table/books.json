@@ -1,0 +1,39 @@
+{
+  "random_sequence": "edits:books",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "modifier": [ { "type": "minecraft:set_book_cover", "title": "Hi", "author": "Me", "generation": 1 } ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:writable_book",
+          "modifier": [
+            { "type": "minecraft:set_writable_book_pages", "pages": [ "a", "b" ], "mode": "replace_all" },
+            { "type": "minecraft:set_writable_book_pages", "pages": [ { "raw": "c", "filtered": "d" } ], "mode": "insert", "offset": 1 },
+            { "type": "minecraft:set_writable_book_pages", "pages": [ "e" ], "mode": "insert", "offset": 9 }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:chest",
+          "modifier": [ { "type": "minecraft:set_loot_table", "loot_table_id": "minecraft:chests/simple_dungeon", "seed": 42 } ]
+        }
+      ]
+    }
+  ]
+}

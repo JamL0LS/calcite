@@ -1,0 +1,17 @@
+{
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:crafter_recipe_crafted",
+      "conditions": {
+        "recipes": [
+          "minecraft:sugar_from_honey_bottle"
+        ],
+        "ingredients": [
+          {
+            "items": "minecraft:honey_bottle"
+          }
+        ]
+      }
+    }
+  }
+}

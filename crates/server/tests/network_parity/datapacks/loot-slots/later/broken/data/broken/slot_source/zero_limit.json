@@ -1,0 +1,5 @@
+{
+  "type": "minecraft:limit_slots",
+  "limit": 0,
+  "slot_source": "slots:hotbar"
+}

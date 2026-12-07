@@ -1,0 +1,12 @@
+{
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "display": {
+    "icon": "minecraft:stone",
+    "title": "No background",
+    "description": "Root"
+  }
+}

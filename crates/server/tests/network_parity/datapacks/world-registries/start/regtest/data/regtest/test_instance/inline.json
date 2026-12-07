@@ -1,0 +1,1 @@
+{"type": "minecraft:function", "function": "regtest:always_pass", "environment": {"type": "minecraft:difficulty", "difficulty": "hard"}, "structure": "regtest:check", "max_ticks": 1, "setup_ticks": 2, "max_attempts": 3, "required_successes": 2, "sky_access": true, "manual_only": true}

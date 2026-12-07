@@ -1,0 +1,15 @@
+[package]
+name = "calcite-bot"
+description = "A scripted client that talks to a server and records the bytes it gets back, for parity tests and benchmarks"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+getrandom.workspace = true
+calcite-protocol.workspace = true
+calcite-data.workspace = true
+rsa.workspace = true
+
+[lints]
+workspace = true

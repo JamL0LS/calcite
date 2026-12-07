@@ -1,0 +1,20 @@
+{
+    Pos: [15.5d, -60.0d, 0.5d],
+    Rotation: [0.0f, 0.0f],
+    Dimension: "minecraft:overworld",
+    OnGround: 1b,
+    XpP: 0.5f,
+    XpLevel: 5,
+    XpTotal: 60,
+    SelectedItemSlot: 0,
+    Inventory: [
+        {Slot: 0b, id: "minecraft:iron_sword", count: 1},
+        {Slot: 3b, id: "minecraft:bread", count: 7},
+        {Slot: 8b, id: "minecraft:iron_pickaxe", count: 1, components: {"minecraft:enchantments": {"minecraft:vanishing_curse": 1}}},
+        {Slot: 20b, id: "minecraft:oak_log", count: 12}
+    ],
+    equipment: {
+        head: {id: "minecraft:iron_helmet", count: 1},
+        offhand: {id: "minecraft:torch", count: 16}
+    }
+}

@@ -1,0 +1,44 @@
+{
+  "random_sequence": "edits:decorations",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:white_banner",
+          "modifier": [
+            { "type": "minecraft:set_banner_pattern", "patterns": [ { "pattern": "minecraft:stripe_bottom", "color": "red" } ], "append": false },
+            { "type": "minecraft:set_banner_pattern", "patterns": [ { "pattern": "minecraft:cross", "color": "blue" } ], "append": true }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:firework_rocket",
+          "modifier": [
+            { "type": "minecraft:set_fireworks", "explosions": { "values": [ { "shape": "star", "colors": [ 16711680 ] } ], "mode": "append" }, "flight_duration": 2 },
+            { "type": "minecraft:set_fireworks", "explosions": { "values": [ { "shape": "creeper", "has_trail": true } ], "mode": "insert" } }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:firework_star",
+          "modifier": [
+            { "type": "minecraft:set_firework_explosion", "colors": [ 255 ], "trail": true },
+            { "type": "minecraft:set_firework_explosion", "shape": "burst", "fade_colors": [ 65280, 16711935 ], "twinkle": true }
+          ]
+        }
+      ]
+    }
+  ]
+}

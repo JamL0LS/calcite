@@ -1,0 +1,17 @@
+{
+  "temperature": 0.8,
+  "downfall": 0.4,
+  "has_precipitation": true,
+  "effects": {
+    "water_color": "#3f76e4"
+  },
+  "carvers": [],
+  "features": [],
+  "attributes": {
+    "minecraft:gameplay/water_evaporates": true,
+    "minecraft:visual/cloud_height": {
+      "modifier": "add",
+      "argument": -92.33
+    }
+  }
+}

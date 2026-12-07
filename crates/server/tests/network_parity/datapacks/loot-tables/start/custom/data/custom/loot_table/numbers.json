@@ -1,0 +1,107 @@
+{
+  "random_sequence": "custom:numbers",
+  "pools": [
+    {
+      "rolls": { "type": "minecraft:add", "inputs": [ 1, { "type": "minecraft:uniform", "min": 0, "max": { "type": "minecraft:constant", "value": 2 } } ] },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:stone",
+          "modifier": { "type": "minecraft:set_count", "count": { "type": "minecraft:mul", "inputs": [ 2, { "type": "minecraft:pow", "base": 2, "exponent": { "type": "minecraft:uniform", "min": 1, "max": 3 } } ] } }
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        { "type": "minecraft:item", "name": "minecraft:dirt", "modifier": { "type": "minecraft:set_count", "count": { "type": "minecraft:div", "left": 7, "right": 0 }, "add": true } },
+        { "type": "minecraft:item", "name": "minecraft:sand", "modifier": { "type": "minecraft:set_count", "count": { "type": "minecraft:floor_div", "left": -7, "right": 2 }, "add": true } }
+      ]
+    },
+    {
+      "rolls": 4,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gravel",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:weighted_list",
+              "distribution": [
+                { "data": { "type": "minecraft:floor_mod", "left": -7, "right": 3 }, "weight": 2 },
+                { "data": { "type": "minecraft:abs", "input": { "type": "minecraft:sub", "left": 3, "right": 9 } }, "weight": 1 },
+                { "data": { "type": "minecraft:avg", "inputs": [ 4, 9, 20 ] }, "weight": 1 },
+                { "data": { "type": "minecraft:mod", "left": -7, "right": 3 }, "weight": 1 },
+                { "data": "custom:triple", "weight": 1 }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rolls": 3,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond_sword",
+          "modifier": {
+            "type": "minecraft:set_damage",
+            "damage": {
+              "type": "minecraft:div",
+              "left": { "type": "minecraft:add", "inputs": [ { "type": "minecraft:uniform", "min": 0.0, "max": 0.5 }, { "type": "minecraft:sqrt", "input": 0.04 } ] },
+              "right": { "type": "minecraft:max", "inputs": [ 1.0, { "type": "minecraft:pow", "base": 2.0, "exponent": 0.5 } ] }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:coal",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:from_float",
+              "input": {
+                "type": "minecraft:add",
+                "inputs": [
+                  { "type": "minecraft:round", "input": { "type": "minecraft:mul", "inputs": [ 2.5, { "type": "minecraft:cos", "input": 0.0 } ] } },
+                  { "type": "minecraft:floor", "input": { "type": "minecraft:length", "inputs": [ 3.0, 4.0 ] } },
+                  { "type": "minecraft:truncate", "input": -1.7 },
+                  { "type": "minecraft:ceil", "input": { "type": "minecraft:mod", "left": 7.5, "right": 2.0 } },
+                  { "type": "minecraft:negate", "input": { "type": "minecraft:abs", "input": -1.0 } },
+                  { "type": "minecraft:min", "inputs": [ 9.0, { "type": "minecraft:from_int", "input": 3 } ] }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "rolls": 2,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:emerald",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:number_dispatcher",
+              "cases": [
+                { "condition": { "type": "minecraft:random_chance", "chance": { "type": "minecraft:uniform", "min": 0.2, "max": 0.6 } }, "value": 5 },
+                { "condition": "custom:never", "value": 6 }
+              ],
+              "default": { "type": "minecraft:conditional", "condition": { "type": "minecraft:inverted", "term": { "type": "minecraft:survives_explosion" } }, "on_true": 9 }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:redstone",
+          "modifier": { "type": "minecraft:set_count", "count": { "type": "minecraft:binomial", "n": { "type": "minecraft:add", "inputs": [ 5, 5 ] }, "p": { "type": "minecraft:div", "left": 1.0, "right": 3.0 } } }
+        }
+      ]
+    }
+  ]
+}

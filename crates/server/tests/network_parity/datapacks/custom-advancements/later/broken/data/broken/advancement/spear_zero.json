@@ -1,0 +1,10 @@
+{
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:spear_mobs",
+      "conditions": {
+        "count": 0
+      }
+    }
+  }
+}

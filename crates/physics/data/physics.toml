@@ -1,0 +1,29 @@
+# What vanilla 26.3 hardcodes in its block shapes and ray casts, beyond the shapes the build
+# extracts from the vanilla jar. The crate checks every name here when it first loads this file.
+
+[powder_snow]
+# PowderSnowBlock.getCollisionShape: an entity that has fallen further than this sinks onto the
+# lower falling shape instead of standing on top.
+falling_distance = 2.5
+
+[piston]
+# PistonMovingBlockEntity: the blocks that count as a piston base (PistonBaseBlock), the head a
+# moving source piston shows, and the moving block itself.
+bases = ["minecraft:piston", "minecraft:sticky_piston"]
+head = "minecraft:piston_head"
+moving = "minecraft:moving_piston"
+# A retracting source piston's head is short once its progress passes this.
+short_progress = 0.25
+
+[clip]
+# ClipContext.Block.FALLDAMAGE_RESETTING: the tag of blocks that always reset fall damage, and the
+# portals that do so for players (the nether portal only while players_nether_portal_default_delay
+# is 0).
+fall_damage_resetting = "minecraft:fall_damage_resetting"
+end_portals = ["minecraft:end_gateway", "minecraft:end_portal"]
+nether_portal = "minecraft:nether_portal"
+
+[fluids]
+# The fluid tags behind ClipContext.Fluid.WATER and the strider's canStandOnFluid.
+water = "minecraft:water"
+lava = "minecraft:lava"

@@ -1,0 +1,49 @@
+{
+  "type": "minecraft:chest",
+  "random_sequence": "custom:tagged",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        { "type": "minecraft:item", "name": "minecraft:apple", "conditions": [ { "type": "minecraft:any_of", "terms": "#custom:mixed" } ], "modifier": { "type": "minecraft:set_count", "count": { "type": "minecraft:add", "inputs": "#custom:counts" } } }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        { "type": "minecraft:item", "name": "minecraft:bread", "conditions": [ { "type": "minecraft:all_of", "terms": "#custom:mixed" } ] },
+        { "type": "minecraft:item", "name": "minecraft:carrot", "conditions": [ { "type": "minecraft:all_of", "terms": "#custom:sure" } ] }
+      ]
+    },
+    {
+      "rolls": { "type": "minecraft:max", "inputs": "#custom:counts" },
+      "entries": [ { "type": "minecraft:item", "name": "minecraft:stick", "modifier": "#custom:names" } ]
+    },
+    {
+      "rolls": 4,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:emerald",
+          "conditions": [ { "type": "minecraft:random_chance", "chance": { "type": "minecraft:avg", "inputs": "#custom:chances" } } ],
+          "modifier": { "type": "minecraft:set_count", "count": { "type": "minecraft:from_float", "input": { "type": "minecraft:enchantment_level", "amount": { "type": "minecraft:linear", "base": 3, "per_level_above_first": 2 } } } }
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        { "type": "minecraft:item", "name": "minecraft:raw_iron", "modifier": [ { "type": "minecraft:set_count", "count": 5 }, { "type": "minecraft:furnace_smelt", "use_input_count": false } ] },
+        { "type": "minecraft:item", "name": "minecraft:raw_gold", "modifier": [ { "type": "minecraft:set_count", "count": 5 }, { "type": "minecraft:furnace_smelt" } ] }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [ { "type": "minecraft:item", "name": "minecraft:stick", "modifier": { "type": "minecraft:furnace_smelt" } } ]
+    },
+    {
+      "rolls": 2,
+      "entries": [ { "type": "minecraft:item", "name": "minecraft:book", "modifier": { "type": "minecraft:enchant_with_levels", "levels": 30, "options": [ "minecraft:unbreaking" ] } } ]
+    }
+  ]
+}

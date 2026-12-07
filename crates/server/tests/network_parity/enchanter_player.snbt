@@ -1,0 +1,20 @@
+{
+    Pos: [8.5d, -60.0d, 11.5d],
+    Rotation: [180.0f, 30.0f],
+    Dimension: "minecraft:overworld",
+    OnGround: 1b,
+    playerGameType: 0,
+    XpP: 0.25f,
+    XpLevel: 4,
+    XpTotal: 40,
+    XpSeed: 1000005,
+    SelectedItemSlot: 0,
+    Inventory: [
+        {Slot: 0b, id: "minecraft:stone", count: 1},
+        {Slot: 9b, id: "minecraft:lapis_lazuli", count: 1},
+        {Slot: 10b, id: "minecraft:diamond_pickaxe", count: 1},
+        {Slot: 11b, id: "minecraft:book", count: 3},
+        {Slot: 12b, id: "minecraft:stick", count: 1},
+        {Slot: 13b, id: "minecraft:iron_sword", count: 1, components: {"minecraft:enchantments": {"minecraft:sharpness": 1}}}
+    ]
+}

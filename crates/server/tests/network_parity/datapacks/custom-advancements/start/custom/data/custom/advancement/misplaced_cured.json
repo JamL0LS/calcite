@@ -1,0 +1,18 @@
+{
+  "criteria": {
+    "cured": {
+      "trigger": "minecraft:cured_zombie_villager",
+      "conditions": {
+        "zombie": {
+          "type": "minecraft:damage_source_properties",
+          "predicate": {}
+        },
+        "villager": {
+          "type": "minecraft:entity_properties",
+          "entity": "attacker",
+          "predicate": {}
+        }
+      }
+    }
+  }
+}

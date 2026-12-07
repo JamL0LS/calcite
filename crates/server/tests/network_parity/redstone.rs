@@ -1,0 +1,31 @@
+pub const LAMPS: &[&str] = &[
+    "setblock 70 -60 40 redstone_lamp",
+    "setblock 71 -60 40 redstone_block",
+    "setblock 71 -60 40 air",
+    "setblock 70 -60 42 redstone_lamp[lit=true]",
+    "setblock 70 -61 42 stone",
+    "setblock 73 -60 40 redstone_lamp",
+    "setblock 72 -60 40 lever[face=floor,powered=true]",
+    "setblock 76 -60 40 redstone_lamp",
+    "setblock 77 -60 40 stone",
+    "setblock 78 -60 40 lever[face=wall,facing=east,powered=true]",
+    "setblock 76 -61 40 stone",
+    "setblock 80 -60 40 redstone_lamp",
+    "setblock 80 -59 40 redstone_block strict",
+    "setblock 80 -61 40 stone",
+    "setblock 82 -60 40 redstone_lamp[lit=true]",
+    "setblock 83 -60 40 redstone_block",
+    "setblock 82 -61 40 stone",
+    "setblock 83 -60 40 air",
+    "fill 70 -60 46 74 -60 46 redstone_lamp",
+    "fill 70 -59 46 74 -59 46 redstone_block",
+    "fill 70 -59 46 74 -59 46 air",
+];
+
+pub const FROZEN: &[&str] = &[
+    "tick freeze",
+    "setblock 70 -60 50 redstone_lamp",
+    "setblock 71 -60 50 redstone_block",
+    "setblock 71 -60 50 air",
+    "clone 70 -60 50 70 -60 50 72 -60 50",
+];

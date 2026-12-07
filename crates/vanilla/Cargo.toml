@@ -1,0 +1,12 @@
+[package]
+name = "calcite-vanilla"
+description = "Locates the local vanilla reference built by tools/vanilla.sh"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+toml.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,16 @@
+{
+  "criteria": {
+    "used": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            { "type": "minecraft:match_block", "blocks": "minecraft:grass_block", "state": { "snowy": { "max": "false" } } },
+            { "type": "minecraft:match_tool", "predicate": { "count": { "min": 2 } } }
+          ]
+        }
+      }
+    }
+  }
+}

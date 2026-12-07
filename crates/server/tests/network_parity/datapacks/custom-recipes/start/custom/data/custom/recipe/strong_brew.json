@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:brewing",
+  "input": {
+    "item": "minecraft:potion",
+    "potion_contents": {
+      "effects": {
+        "contains": [
+          {
+            "minecraft:strength": {
+              "amplifier": {
+                "min": 1
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "output": {
+    "id": "minecraft:diamond"
+  },
+  "reagent": {
+    "item": "minecraft:stick"
+  }
+}

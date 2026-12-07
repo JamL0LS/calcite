@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "function": "minecraft:always_pass",
+  "max_ticks": 1,
+  "structure": "sharp:missing"
+}

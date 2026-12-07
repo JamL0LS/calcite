@@ -1,0 +1,6 @@
+{
+    Pos: [4.5d, -60.0d, 0.5d],
+    Rotation: [-90.0f, 0.0f],
+    Dimension: "minecraft:overworld",
+    OnGround: 1b
+}

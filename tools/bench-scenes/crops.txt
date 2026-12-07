@@ -1,0 +1,5 @@
+# A 128 by 128 wheat field with random ticks a hundred times faster than normal.
+area 0 0 127 127
+gamerule random_tick_speed 100
+fill 0 -61 0 127 -61 127 farmland
+fill 0 -60 0 127 -60 127 wheat

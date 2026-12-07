@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_transmute",
+  "input": "minecraft:white_wool",
+  "material": "minecraft:gold_ingot",
+  "material_count": {"min": 1, "max": 2},
+  "add_material_count_to_result": true,
+  "result": {
+    "components": {
+      "minecraft:custom_name": "Gilded"
+    }
+  }
+}

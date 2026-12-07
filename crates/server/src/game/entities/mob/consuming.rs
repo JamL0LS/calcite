@@ -1,0 +1,174 @@
+use calcite_items::{ConsumeListener, EquipmentSlot, ItemStack, SoundRef};
+use calcite_random::RandomSource;
+
+use super::using::{flags, is_using, set_flags, stop_using, used_hand};
+use super::{MobKind, add_effect, mob_mut, set_item_slot};
+use crate::game::entities::data::SILENT;
+use crate::game::entities::entity::Entity;
+use crate::game::entities::game_event;
+use crate::game::entities::projectile::brew;
+use crate::game::entities::tick::Effect;
+use crate::game::play::EffectInstance;
+use crate::game::play::body::Footstep;
+use crate::game::play::vibrations::ITEM_INTERACT_FINISH;
+use crate::game::sounds::NEUTRAL;
+use calcite_data::effect_ids::BAD_OMEN;
+use crate::game::play::item_use::{KineticTick, use_duration, uses_on_release};
+
+const TICK_PARTICLES: i32 = 5;
+const FINISH_PARTICLES: i32 = 16;
+const PARTICLE_DRAWS: i32 = 4;
+const QUIET_EAT: f32 = 0.5;
+const EAT_PITCH_SPREAD: f32 = 0.2;
+const DRINK_VOLUME: f32 = 0.5;
+const DRINK_PITCH_MIN: f32 = 0.9;
+const FOOD_PITCH_SPREAD: f32 = 0.4;
+const OMEN_DURATION: i32 = 120000;
+const SOUND_EVENTS: &str = "minecraft:sound_event";
+const DRINK_EVENT: &str = "minecraft:drink";
+const EAT_EVENT: &str = "minecraft:eat";
+
+fn consume_sound(kind: &MobKind, stack: &ItemStack, own: SoundRef<'_>) -> Option<u32> {
+    if let MobKind::Trader(_) = kind {
+        return Some(super::wandering_trader::consume_sound(stack));
+    }
+    registered(own)
+}
+
+fn registered(sound: SoundRef<'_>) -> Option<u32> {
+    match sound {
+        SoundRef::Registered(id) => Some(id),
+        SoundRef::Direct(name, _) => calcite_data::registry(SOUND_EVENTS)?.id_of(name).map(|id| id as u32),
+    }
+}
+
+fn apply_consume_listeners(entity: &mut Entity, used: &ItemStack, sound: SoundRef<'_>, effects: &mut Vec<Effect>) {
+    for listener in used.consume_listeners() {
+        match listener {
+            ConsumeListener::Food => {
+                let pitch = entity.random.triangle_f32(1.0, FOOD_PITCH_SPREAD);
+                if let Some(sound) = registered(sound) {
+                    effects.push(Effect::Sound(Footstep { sound, volume: 1.0, pitch, position: entity.body.position }, NEUTRAL));
+                }
+            }
+            ConsumeListener::Potion => {
+                for instance in brew(used.potion_contents()).effects {
+                    add_effect(entity, instance, effects);
+                }
+            }
+            ConsumeListener::Stew => {
+                for entry in used.suspicious_stew_effects().unwrap_or_default() {
+                    add_effect(entity, EffectInstance::new(entry.effect as usize, entry.duration, 0, false, true), effects);
+                }
+            }
+            ConsumeListener::OminousBottle => {
+                let amplifier = used.ominous_bottle_amplifier().unwrap_or_default();
+                let mut omen = EffectInstance::new(BAD_OMEN, OMEN_DURATION, amplifier, false, false);
+                omen.show_icon = true;
+                add_effect(entity, omen, effects);
+            }
+        }
+    }
+}
+
+fn emit_consume_effects(entity: &mut Entity, stack: &ItemStack, particles: i32, effects: &mut Vec<Effect>) {
+    let Some(consumable) = stack.consumable() else {
+        return;
+    };
+    let random = &mut entity.random;
+    let eat_volume = if random.next_boolean() { QUIET_EAT } else { 1.0 };
+    let eat_pitch = random.triangle_f32(1.0, EAT_PITCH_SPREAD);
+    let drink_pitch = random.next_float() * (1.0 - DRINK_PITCH_MIN) + DRINK_PITCH_MIN;
+    let (volume, pitch) = if consumable.drinks() { (DRINK_VOLUME, drink_pitch) } else { (eat_volume, eat_pitch) };
+    if consumable.has_consume_particles {
+        for _ in 0..particles * PARTICLE_DRAWS {
+            random.next_float();
+        }
+    }
+    if entity.data.boolean(SILENT) {
+        return;
+    }
+    let mob = mob_mut(&mut entity.behavior);
+    let Some(sound) = consume_sound(&mob.kind, stack, consumable.sound) else {
+        return;
+    };
+    effects.push(Effect::Sound(Footstep { sound, volume, pitch, position: entity.body.position }, mob.sound_source()));
+}
+
+pub(super) fn finish_using(entity: &mut Entity, stack: &mut ItemStack, effects: &mut Vec<Effect>) -> ItemStack {
+    let before = stack.clone();
+    let Some(consumable) = before.consumable() else {
+        return stack.clone();
+    };
+    emit_consume_effects(entity, &before, FINISH_PARTICLES, effects);
+    apply_consume_listeners(entity, &before, consumable.sound, effects);
+    for effect in consumable.consume_effects() {
+        super::totem::apply_consume_effect(entity, effect, effects);
+    }
+    let drinks = consumable.drinks();
+    effects.push(game_event(entity, if drinks { DRINK_EVENT } else { EAT_EVENT }));
+    stack.consume(1, false);
+    match before.use_remainder() {
+        Some(remainder) if stack.is_empty() => remainder,
+        _ => stack.clone(),
+    }
+}
+
+pub fn tick_item_use(entity: &mut Entity, effects: &mut Vec<Effect>) -> Option<KineticTick> {
+    let current = flags(&entity.data);
+    if !is_using(current) {
+        return None;
+    }
+    let slot = used_hand(current);
+    let mob = mob_mut(&mut entity.behavior);
+    let held = mob.equipment.get(slot).cloned().filter(|held| !held.is_empty());
+    let Some(held) = held.filter(|held| mob.living.using.as_ref().is_some_and(|use_of| use_of.item.item == held.item)) else {
+        let mut cleared = current;
+        let vibrates = stop_using(&mut mob.living.using, &mut cleared);
+        set_flags(&mut entity.data, cleared);
+        finished_using(entity, vibrates, effects);
+        return None;
+    };
+    let remaining = mob.living.using.as_ref().map_or(0, |use_of| use_of.remaining);
+    if held.consumable().is_some_and(|consumable| consumable.should_emit_particles_and_sounds(remaining)) {
+        emit_consume_effects(entity, &held, TICK_PARTICLES, effects);
+    }
+    let charge = held.is_kinetic_weapon().then(|| KineticTick { ticks_used: use_duration(&held) - remaining, slot });
+    if charge.is_none() {
+        effects.extend(super::raider::crossbow_use_tick(entity, slot, remaining));
+    }
+    let mob = mob_mut(&mut entity.behavior);
+    let use_of = mob.living.using.as_mut()?;
+    use_of.item = held.clone();
+    use_of.remaining = remaining - 1;
+    if use_of.remaining != 0 || uses_on_release(&held) {
+        return charge;
+    }
+    complete_using(entity, slot, held, effects);
+    charge
+}
+
+fn complete_using(entity: &mut Entity, slot: EquipmentSlot, held: ItemStack, effects: &mut Vec<Effect>) {
+    let mut used = held.clone();
+    let result = finish_using(entity, &mut used, effects);
+    match used.is_empty() && !result.is_empty() {
+        true => set_item_slot(entity, slot, Some(result), effects),
+        false => {
+            mob_mut(&mut entity.behavior).equipment.set(slot, Some(result));
+        }
+    }
+    let mob = mob_mut(&mut entity.behavior);
+    if let Some(use_of) = mob.living.using.as_mut() {
+        use_of.item = used;
+    }
+    let mut current = flags(&entity.data);
+    let vibrates = stop_using(&mut mob.living.using, &mut current);
+    set_flags(&mut entity.data, current);
+    finished_using(entity, vibrates, effects);
+}
+
+pub(super) fn finished_using(entity: &Entity, vibrates: bool, effects: &mut Vec<Effect>) {
+    if vibrates {
+        effects.push(game_event(entity, ITEM_INTERACT_FINISH));
+    }
+}

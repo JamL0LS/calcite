@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:entity_properties",
+  "entity": "this",
+  "predicate": {
+    "type_specific/player": {
+      "recipes": {
+        "minecraft:oak_planks": true,
+        "stick": false
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "worn": {
+      "trigger": "minecraft:item_durability_changed",
+      "conditions": {
+        "item": {
+          "items": "minecraft:flint_and_steel"
+        },
+        "durability": {
+          "min": 1
+        },
+        "delta": {
+          "max": -1
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": "minecraft:flint_and_steel",
+    "title": "Worn",
+    "description": "Wears a lighter",
+    "background": "minecraft:gui/advancements/backgrounds/stone"
+  }
+}

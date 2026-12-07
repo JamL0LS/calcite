@@ -1,0 +1,249 @@
+use calcite_nbt::{Compound, Tag};
+use calcite_random::RandomSource;
+
+use crate::biome::Biome;
+use crate::seeding::AnyRandom;
+use crate::template::Template;
+use crate::template::classes::is_mob;
+use crate::template::geometry::{Mirror, Rotation, offset, transform};
+use crate::template::hanging;
+use crate::template::level::TemplateLevel;
+use crate::template::place::{PlaceSettings, Spawning};
+
+const FULL_TURN: f32 = 360.0;
+const HALF_TURN: f32 = 180.0;
+
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct Conditions {
+    pub difficulty: u8,
+    pub clock_time: i64,
+    pub moon_brightness: f32,
+    pub game_time: i64,
+    pub spawning_monsters: bool,
+    pub dimension: crate::names::NameId,
+}
+
+pub struct Site {
+    pub biome: Biome,
+    pub inhabited_time: i64,
+    pub structures: Vec<usize>,
+    pub generating: bool,
+    pub conditions: Conditions,
+}
+
+pub trait Bystanders {
+    fn unridden(&self, kind: usize, area: [[f64; 3]; 2]) -> Option<i32>;
+
+    fn join(&self, spawned: SpawnedEntity) -> Option<SpawnedEntity> {
+        Some(spawned)
+    }
+}
+
+pub struct Nobody;
+
+impl Bystanders for Nobody {
+    fn unridden(&self, _: usize, _: [[f64; 3]; 2]) -> Option<i32> {
+        None
+    }
+}
+
+pub type FinalizeEntity = fn(&mut SpawnedEntity, &Site, &mut AnyRandom, &dyn Bystanders);
+
+#[derive(Clone, Copy)]
+pub struct Finalize {
+    entity: FinalizeEntity,
+    conditions: Conditions,
+    structure: Option<usize>,
+}
+
+impl Finalize {
+    pub fn new(entity: FinalizeEntity) -> Finalize {
+        Finalize { entity, conditions: Conditions::default(), structure: None }
+    }
+
+    pub fn under(self, conditions: Conditions) -> Finalize {
+        Finalize { conditions, ..self }
+    }
+
+    pub fn within(self, structure: usize) -> Finalize {
+        Finalize { structure: Some(structure), ..self }
+    }
+
+    pub fn run<L: TemplateLevel>(&self, spawned: &mut SpawnedEntity, (level, random): (&mut L, &mut L::Random)) {
+        let pos = spawned.position.map(|value| value.floor() as i32);
+        let structures = self.structure.into_iter().chain(level.structures_standing_at(pos)).collect();
+        let site = Site {
+            biome: level.biome(pos),
+            inhabited_time: level.inhabited_time(pos),
+            structures,
+            generating: self.structure.is_some(),
+            conditions: self.conditions,
+        };
+        level.with_bystanders(random, |level_random, bystanders| (self.entity)(spawned, &site, level_random, bystanders));
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct SpawnedEntity {
+    pub kind: &'static str,
+    pub position: [f64; 3],
+    pub loot_table: Option<(String, i64)>,
+    pub tag: Compound,
+    pub vehicle: Option<i32>,
+    pub rider_first: bool,
+    pub constructed: bool,
+}
+
+impl SpawnedEntity {
+    pub fn new(kind: &'static str, position: [f64; 3], loot_table: Option<(&str, i64)>) -> SpawnedEntity {
+        let mut tag = Compound::new();
+        tag.insert("id".to_owned(), Tag::String(kind.to_owned()));
+        tag.insert("Pos".to_owned(), doubles(position));
+        if let Some((table, seed)) = loot_table {
+            tag.insert("LootTable".to_owned(), Tag::String(table.to_owned()));
+            tag.insert("LootTableSeed".to_owned(), Tag::Long(seed));
+        }
+        SpawnedEntity { kind, position, loot_table: loot_table.map(|(table, seed)| (table.to_owned(), seed)), tag, vehicle: None, rider_first: false, constructed: false }
+    }
+}
+
+pub fn finalize_spawn(level_random: &mut AnyRandom) {
+    level_random.next_double();
+    level_random.next_double();
+    level_random.next_float();
+}
+
+pub fn draw_finalize(_: &mut SpawnedEntity, _: &Site, level_random: &mut AnyRandom, _: &dyn Bystanders) {
+    finalize_spawn(level_random);
+}
+
+fn doubles(values: [f64; 3]) -> Tag {
+    Tag::List(values.iter().map(|&value| Tag::Double(value)).collect())
+}
+
+fn wrap_degrees(degrees: f32) -> f32 {
+    let mut wrapped = degrees % FULL_TURN;
+    if wrapped >= HALF_TURN {
+        wrapped -= FULL_TURN;
+    }
+    if wrapped < -HALF_TURN {
+        wrapped += FULL_TURN;
+    }
+    wrapped
+}
+
+fn placed_yaw(yaw: f32, mirror: Mirror, rotation: Rotation) -> f32 {
+    let angle = wrap_degrees(yaw);
+    let rotated = match rotation {
+        Rotation::Clockwise180 => angle + HALF_TURN,
+        Rotation::CounterClockwise90 => angle + 270.0,
+        Rotation::Clockwise90 => angle + 90.0,
+        Rotation::None => angle,
+    };
+    let mirrored = match mirror {
+        Mirror::FrontBack => -angle,
+        Mirror::LeftRight => HALF_TURN - angle,
+        Mirror::None => angle,
+    };
+    rotated + (mirrored - yaw)
+}
+
+fn rotation_tag(tag: &Compound) -> [f32; 2] {
+    let Some(Tag::List(values)) = tag.get("Rotation") else {
+        return [0.0; 2];
+    };
+    match values.as_slice() {
+        [Tag::Float(yaw), Tag::Float(pitch)] => [*yaw % FULL_TURN, *pitch % FULL_TURN],
+        _ => [0.0; 2],
+    }
+}
+
+fn transform_vec([x, y, z]: [f64; 3], mirror: Mirror, rotation: Rotation, [pivot_x, _, pivot_z]: [i32; 3]) -> [f64; 3] {
+    let (x, z) = match mirror {
+        Mirror::LeftRight => (x, 1.0 - z),
+        Mirror::FrontBack => (1.0 - x, z),
+        Mirror::None => (x, z),
+    };
+    match rotation {
+        Rotation::CounterClockwise90 => [f64::from(pivot_x - pivot_z) + z, y, f64::from(pivot_x + pivot_z + 1) - x],
+        Rotation::Clockwise90 => [f64::from(pivot_x + pivot_z + 1) - z, y, f64::from(pivot_z - pivot_x) + x],
+        Rotation::Clockwise180 => [f64::from(pivot_x + pivot_x + 1) - x, y, f64::from(pivot_z + pivot_z + 1) - z],
+        Rotation::None => [x, y, z],
+    }
+}
+
+pub fn placed_entity(
+    template_tag: &Compound,
+    relative: [f64; 3],
+    relative_block: [i32; 3],
+    origin: [i32; 3],
+    (mirror, rotation, pivot): (Mirror, Rotation, [i32; 3]),
+) -> Option<([f64; 3], Compound)> {
+    template_tag.string("id")?;
+    let kind = entity_kind(template_tag).unwrap_or_default();
+    let block_pos = offset(transform(relative_block, mirror, rotation, pivot), origin);
+    let [x, y, z] = transform_vec(relative, mirror, rotation, pivot);
+    let position = [x + f64::from(origin[0]), y + f64::from(origin[1]), z + f64::from(origin[2])];
+    Some((position, placed_tag(kind, template_tag, position, block_pos, (mirror, rotation))))
+}
+
+fn entity_kind(template_tag: &Compound) -> Option<&'static str> {
+    let types = calcite_data::registry("minecraft:entity_type").expect("entity types are a registry");
+    template_tag.string("id").and_then(|kind| types.id_of(kind)).and_then(|id| types.name_of(id))
+}
+
+fn placed_tag(kind: &str, template_tag: &Compound, position: [f64; 3], block_pos: [i32; 3], (mirror, rotation): (Mirror, Rotation)) -> Compound {
+    let mut tag = template_tag.clone();
+    tag.insert("Pos".to_owned(), doubles(position));
+    tag.remove("UUID");
+    tag.remove("Passengers");
+    let [yaw, pitch] = rotation_tag(&tag);
+    let yaw = match hanging::turn(kind, &mut tag, mirror, rotation) {
+        Some(yaw) => {
+            if tag.get("block_pos").is_some() {
+                tag.insert("block_pos".to_owned(), Tag::IntArray(position.map(|value| value.floor() as i32).to_vec()));
+            }
+            yaw
+        }
+        None => {
+            if tag.get("block_pos").is_some() {
+                tag.insert("block_pos".to_owned(), Tag::IntArray(block_pos.to_vec()));
+            }
+            placed_yaw(yaw, mirror, rotation)
+        }
+    };
+    tag.insert("Rotation".to_owned(), Tag::List(vec![Tag::Float(yaw), Tag::Float(pitch)]));
+    tag
+}
+
+pub fn place<L: TemplateLevel>(
+    template: &Template,
+    position: [i32; 3],
+    settings: &PlaceSettings,
+    (level, random): (&mut L, &mut L::Random),
+    mut spawning: Option<&mut Spawning>,
+) {
+    for entity in &template.entities {
+        let block_pos = offset(transform(entity.block_pos, settings.mirror, settings.rotation, settings.pivot), position);
+        if !settings.is_inside(block_pos) {
+            continue;
+        }
+        let template_tag = template.tag(entity.tag);
+        let Some(kind) = entity_kind(template_tag) else {
+            level.skip_entity(template_tag.string("id").unwrap_or("[invalid]"));
+            continue;
+        };
+        let [x, y, z] = transform_vec(entity.pos, settings.mirror, settings.rotation, settings.pivot);
+        let spawned_at = [x + f64::from(position[0]), y + f64::from(position[1]), z + f64::from(position[2])];
+        let loot_table = template_tag.string("LootTable").map(|table| (table.to_owned(), template_tag.long("LootTableSeed").unwrap_or(0)));
+        let mut spawned = SpawnedEntity { kind, position: spawned_at, loot_table, tag: placed_tag(kind, template_tag, spawned_at, block_pos, (settings.mirror, settings.rotation)), vehicle: None, rider_first: false, constructed: false };
+        let Some(spawning) = spawning.as_deref_mut() else {
+            level.add_template_entity(spawned);
+            continue;
+        };
+        if settings.finalize_entities && is_mob(kind) {
+            spawning.finalize.run(&mut spawned, (level, random));
+        }
+        spawning.entities.extend(level.join(spawned));
+    }
+}

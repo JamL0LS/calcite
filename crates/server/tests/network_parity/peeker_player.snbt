@@ -1,0 +1,23 @@
+{
+    Pos: [0.5d, -58.0d, 5.5d],
+    Rotation: [180.0f, 30.0f],
+    Dimension: "minecraft:overworld",
+    OnGround: 0b,
+    playerGameType: 1,
+    abilities: {
+        invulnerable: 1b,
+        flying: 1b,
+        mayfly: 1b,
+        instabuild: 1b,
+        mayBuild: 1b,
+        flySpeed: 0.05f,
+        walkSpeed: 0.1f
+    },
+    SelectedItemSlot: 0,
+    Inventory: [
+        {Slot: 0b, id: "minecraft:gold_ingot", count: 5}
+    ],
+    EnderItems: [
+        {Slot: 4b, id: "minecraft:emerald", count: 2}
+    ]
+}

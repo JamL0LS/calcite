@@ -1,0 +1,100 @@
+use crate::context::SamplerContext;
+use crate::sampler::volume::fill_column;
+use crate::sampler::{NodeId, Program};
+use crate::volume::Volume;
+
+impl Program {
+    pub(crate) fn slice_x(&self, ctx: &mut SamplerContext, input: NodeId, slice: i32, out: &mut [f32], volume: &Volume) {
+        if volume.size_x == 1 && volume.min_x == slice {
+            return self.sample_volume(ctx, input, out, volume);
+        }
+        let sliced = Volume {
+            size_x: 1,
+            min_x: slice,
+            ..*volume
+        };
+        let mut values = ctx.take(sliced.len());
+        self.sample_volume(ctx, input, &mut values, &sliced);
+        let mut index = 0;
+        for z in 0..volume.size_z {
+            for _ in 0..volume.size_x {
+                for y in 0..volume.size_y {
+                    out[index] = values[sliced.index(0, y, z)];
+                    index += 1;
+                }
+            }
+        }
+        ctx.give(values);
+    }
+
+    pub(crate) fn slice_y(&self, ctx: &mut SamplerContext, input: NodeId, slice: i32, out: &mut [f32], volume: &Volume) {
+        if volume.size_y == 1 && volume.min_y == slice {
+            return self.sample_volume(ctx, input, out, volume);
+        }
+        let sliced = Volume {
+            size_y: 1,
+            min_y: slice,
+            ..*volume
+        };
+        let mut values = ctx.take(sliced.len());
+        self.sample_volume(ctx, input, &mut values, &sliced);
+        for z in 0..volume.size_z {
+            for x in 0..volume.size_x {
+                fill_column(out, volume, x, z, values[sliced.index(x, 0, z)]);
+            }
+        }
+        ctx.give(values);
+    }
+
+    pub(crate) fn slice_z(&self, ctx: &mut SamplerContext, input: NodeId, slice: i32, out: &mut [f32], volume: &Volume) {
+        if volume.size_z == 1 && volume.min_z == slice {
+            return self.sample_volume(ctx, input, out, volume);
+        }
+        let sliced = Volume {
+            size_z: 1,
+            min_z: slice,
+            ..*volume
+        };
+        let mut values = ctx.take(sliced.len());
+        self.sample_volume(ctx, input, &mut values, &sliced);
+        let mut index = 0;
+        for _ in 0..volume.size_z {
+            for x in 0..volume.size_x {
+                for y in 0..volume.size_y {
+                    out[index] = values[sliced.index(x, y, 0)];
+                    index += 1;
+                }
+            }
+        }
+        ctx.give(values);
+    }
+
+    pub(crate) fn slice_xz(
+        &self,
+        ctx: &mut SamplerContext,
+        input: NodeId,
+        [slice_x, slice_z]: [i32; 2],
+        out: &mut [f32],
+        volume: &Volume,
+    ) {
+        if volume.size_x == 1 && volume.size_z == 1 && volume.min_x == slice_x && volume.min_z == slice_z {
+            return self.sample_volume(ctx, input, out, volume);
+        }
+        let sliced = Volume {
+            size_x: 1,
+            size_z: 1,
+            min_x: slice_x,
+            min_z: slice_z,
+            ..*volume
+        };
+        let mut values = ctx.take(sliced.len());
+        self.sample_volume(ctx, input, &mut values, &sliced);
+        let column = volume.size_y as usize;
+        for (y, value) in values.iter().enumerate() {
+            for start in (0..out.len()).step_by(column) {
+                out[start + y] = *value;
+            }
+        }
+        ctx.give(values);
+    }
+}

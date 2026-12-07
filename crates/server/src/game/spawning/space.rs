@@ -1,0 +1,105 @@
+use calcite_data::{BlockState, Direction};
+use calcite_lighting::LightLayer;
+use calcite_physics::SupportType;
+use calcite_random::{LegacyRandom, RandomSource};
+use calcite_world::HeightmapKind;
+use calcite_worldgen::feature::LevelReader;
+
+use super::rules::is_thundering;
+use crate::physics::{Aabb, Fluids, contains_any_liquid_in, no_collision_in};
+use crate::world::interaction::within_bounds;
+use crate::world::{Level, LightReader};
+
+pub trait SpawnView: LightReader {
+    fn block(&self, pos: [i32; 3]) -> BlockState;
+    fn face_sturdy_up(&self, pos: [i32; 3]) -> bool;
+    fn redstone_conductor(&self, pos: [i32; 3]) -> bool;
+    fn collision_shape_full_block(&self, state: BlockState, pos: [i32; 3]) -> bool;
+    fn brightness(&self, layer: LightLayer, pos: [i32; 3]) -> i32;
+    fn height(&self, kind: HeightmapKind, x: i32, z: i32) -> i32;
+    fn biome_id(&self, pos: [i32; 3]) -> Option<u32>;
+    fn sea_level(&self) -> i32;
+    fn min_y(&self) -> i32;
+    fn thundering(&self) -> bool;
+    fn surface_slime_chance(&self, pos: [i32; 3]) -> f32;
+    fn seed(&self) -> i64;
+    fn inside_border(&self, x: f64, z: f64) -> bool;
+    fn no_collision(&self, area: Aabb) -> bool;
+    fn contains_any_liquid(&self, area: &Aabb) -> bool;
+}
+
+pub trait SpawnSpace: SpawnView {
+    type Random: RandomSource;
+
+    fn random(&mut self) -> &mut Self::Random;
+}
+
+impl SpawnView for Level {
+    fn block(&self, pos: [i32; 3]) -> BlockState {
+        Level::block(self, pos)
+    }
+
+    fn face_sturdy_up(&self, pos: [i32; 3]) -> bool {
+        LevelReader::face_sturdy(self, Level::block(self, pos), pos, Direction::Up, SupportType::Full)
+    }
+
+    fn redstone_conductor(&self, pos: [i32; 3]) -> bool {
+        LevelReader::redstone_conductor(self, Level::block(self, pos), pos)
+    }
+
+    fn collision_shape_full_block(&self, state: BlockState, pos: [i32; 3]) -> bool {
+        LevelReader::collision_shape_full_block(self, state, pos)
+    }
+
+    fn brightness(&self, layer: LightLayer, pos: [i32; 3]) -> i32 {
+        Level::brightness(self, layer, pos)
+    }
+
+    fn height(&self, kind: HeightmapKind, x: i32, z: i32) -> i32 {
+        Level::height(self, kind, x, z)
+    }
+
+    fn biome_id(&self, pos: [i32; 3]) -> Option<u32> {
+        Level::biome_id(self, pos)
+    }
+
+    fn sea_level(&self) -> i32 {
+        self.sea_level
+    }
+
+    fn min_y(&self) -> i32 {
+        Level::min_y(self)
+    }
+
+    fn thundering(&self) -> bool {
+        is_thundering(self)
+    }
+
+    fn surface_slime_chance(&self, pos: [i32; 3]) -> f32 {
+        self.block_attribute(calcite_data::env_ids::SURFACE_SLIME_SPAWN_CHANCE, pos).float()
+    }
+
+    fn seed(&self) -> i64 {
+        self.world_seed
+    }
+
+    fn inside_border(&self, x: f64, z: f64) -> bool {
+        within_bounds(&self.border, x, z)
+    }
+
+    fn no_collision(&self, area: Aabb) -> bool {
+        no_collision_in(self, area, Fluids::Pass)
+    }
+
+    fn contains_any_liquid(&self, area: &Aabb) -> bool {
+        contains_any_liquid_in(self, area)
+    }
+}
+
+impl SpawnSpace for Level {
+    type Random = LegacyRandom;
+
+    fn random(&mut self) -> &mut LegacyRandom {
+        &mut self.random
+    }
+}

@@ -1,0 +1,23 @@
+{
+  "random_sequence": "edits:names",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:stick",
+          "modifier": [
+            { "type": "minecraft:set_name", "name": { "text": "Gift", "color": "gold", "bold": true }, "target": "item_name" },
+            { "type": "minecraft:set_name", "name": [ "Plain ", { "translate": "item.minecraft.stick" } ] },
+            { "type": "minecraft:set_name", "target": "custom_name" },
+            { "type": "minecraft:set_lore", "lore": [ "first", { "translate": "item.minecraft.diamond", "italic": false } ], "mode": "append" },
+            { "type": "minecraft:set_lore", "lore": [ { "score": { "name": "nobody", "objective": "none" } } ], "mode": "insert", "offset": 1 },
+            { "type": "minecraft:set_lore", "lore": [ "third" ], "mode": "replace_section", "offset": 0, "size": 1 },
+            { "type": "minecraft:set_lore", "lore": [ "overflow" ], "mode": "insert", "offset": 7 }
+          ]
+        }
+      ]
+    }
+  ]
+}

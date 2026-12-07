@@ -1,0 +1,1 @@
+{"pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "minecraft:stone"}], "condition": {"type": "minecraft:entity_properties", "entity": "this", "predicate": {"periodic_tick": 0, "effects": {"minecraft:nope": {}}, "flags": {"is_on_ground": "yes"}}}}]}

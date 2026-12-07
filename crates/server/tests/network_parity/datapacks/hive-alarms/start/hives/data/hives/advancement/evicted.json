@@ -1,0 +1,17 @@
+{
+  "criteria": {
+    "evicted": {
+      "trigger": "minecraft:bee_nest_destroyed",
+      "conditions": {
+        "block": "minecraft:beehive",
+        "num_bees_inside": 0
+      }
+    }
+  },
+  "display": {
+    "icon": "minecraft:honeycomb",
+    "title": "Evicted",
+    "description": "Destroys a hive and lets the bees out",
+    "background": "minecraft:gui/advancements/backgrounds/stone"
+  }
+}

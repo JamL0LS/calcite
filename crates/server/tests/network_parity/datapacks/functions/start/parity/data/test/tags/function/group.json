@@ -1,0 +1,3 @@
+{
+  "values": ["test:hello", "test:seven", "#test:inner", "test:hello"]
+}

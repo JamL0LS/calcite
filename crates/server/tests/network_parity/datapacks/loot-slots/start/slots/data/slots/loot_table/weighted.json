@@ -1,0 +1,19 @@
+{
+  "random_sequence": "slots:weighted",
+  "pools": [
+    {
+      "rolls": 3,
+      "entries": [
+        {
+          "type": "minecraft:slots",
+          "weight": 3,
+          "slot_source": "slots:hotbar"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:stick"
+        }
+      ]
+    }
+  ]
+}

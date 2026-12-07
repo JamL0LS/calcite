@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:brewed_potion",
+      "conditions": {
+        "potion": {
+          "potions": [
+            "minecraft:swiftness",
+            "minecraft:strong_swiftness"
+          ]
+        }
+      }
+    }
+  }
+}

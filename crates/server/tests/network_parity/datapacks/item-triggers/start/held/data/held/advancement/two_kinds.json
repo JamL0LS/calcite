@@ -1,0 +1,8 @@
+{
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [{ "items": "minecraft:dirt" }, { "items": "minecraft:stone", "count": { "min": 2 } }] }
+    }
+  }
+}

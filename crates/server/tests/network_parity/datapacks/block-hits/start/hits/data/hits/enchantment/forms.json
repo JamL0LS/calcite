@@ -1,0 +1,35 @@
+{
+  "description": "Forms",
+  "supported_items": "#minecraft:enchantable/mining",
+  "weight": 1,
+  "max_level": 3,
+  "min_cost": {"base": 1, "per_level_above_first": 0},
+  "max_cost": {"base": 50, "per_level_above_first": 0},
+  "anvil_cost": 1,
+  "slots": ["mainhand"],
+  "effects": {
+    "minecraft:hit_block": [
+      {"effect": {"type": "minecraft:apply_mob_effect", "to_apply": ["minecraft:speed", "minecraft:speed"], "min_duration": 30, "max_duration": 30, "min_amplifier": 1, "max_amplifier": 1}},
+      {"effect": {"type": "minecraft:apply_mob_effect", "to_apply": "#hits:buffs", "min_duration": 30, "max_duration": 30, "min_amplifier": 0, "max_amplifier": 0}},
+      {"effect": {"type": "minecraft:summon_entity", "entity": "#hits:markers", "join_team": true}},
+      {"effect": {"type": "minecraft:run_function", "function": "hits:mark"}},
+      {"effect": {"type": "minecraft:run_function", "function": "hits:absent"}},
+      {"effect": {"type": "minecraft:set_block_properties", "properties": {"open": "true", "bogus": "x", "facing": "sideways"}, "offset": [0, 1, 0], "trigger_game_event": "minecraft:block_change"}},
+      {"effect": {"type": "minecraft:apply_mob_effect", "to_apply": "minecraft:jump_boost", "min_duration": 30, "max_duration": 30, "min_amplifier": 0, "max_amplifier": 0},
+       "requirements": {"type": "minecraft:location_check", "offsetY": 1, "predicate": {"block": {"blocks": "minecraft:barrel"}}}},
+      {"effect": {"type": "minecraft:apply_mob_effect", "to_apply": "minecraft:slow_falling", "min_duration": 30, "max_duration": 30, "min_amplifier": 0, "max_amplifier": 0},
+       "requirements": {"type": "minecraft:match_block", "block": "minecraft:stone"}},
+      {"effect": {"type": "minecraft:apply_mob_effect", "to_apply": "minecraft:water_breathing", "min_duration": 30, "max_duration": 30, "min_amplifier": 0, "max_amplifier": 0},
+       "requirements": {"type": "minecraft:all_of", "terms": [
+         {"type": "minecraft:entity_scores", "entity": "this", "scores": {"hits": {"min": 1}}},
+         {"type": "minecraft:entity_properties", "entity": "this", "predicate": {"flags": {"is_sneaking": false}, "equipment": {"mainhand": {"items": "minecraft:wooden_pickaxe"}}}},
+         {"type": "minecraft:random_chance", "chance": 1.0},
+         {"type": "minecraft:inverted", "term": {"type": "minecraft:weather_check", "raining": true}},
+         {"type": "minecraft:any_of", "terms": [
+           {"type": "minecraft:weather_check", "raining": true},
+           {"type": "minecraft:float_value_check", "value": {"type": "minecraft:enchantment_level", "amount": {"type": "minecraft:lookup", "values": [4, 5], "fallback": 9}}, "test": {"min": 5, "max": 5}}]}]}},
+      {"effect": {"type": "minecraft:apply_mob_effect", "to_apply": "minecraft:night_vision", "min_duration": 30, "max_duration": 30, "min_amplifier": 0, "max_amplifier": 0},
+       "requirements": {"type": "minecraft:weather_check"}}
+    ]
+  }
+}

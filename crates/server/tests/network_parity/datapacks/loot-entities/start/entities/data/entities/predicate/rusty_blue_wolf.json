@@ -1,0 +1,1 @@
+{"type": "minecraft:entity_properties", "entity": "this", "predicate": {"components": {"minecraft:wolf/variant": "minecraft:rusty", "minecraft:wolf/sound_variant": "minecraft:big", "minecraft:wolf/collar": "blue"}}}

@@ -1,0 +1,28 @@
+{
+    Pos: [5.5d, -58.0d, 0.5d],
+    Rotation: [90.0f, 45.0f],
+    Dimension: "minecraft:overworld",
+    OnGround: 0b,
+    playerGameType: 1,
+    abilities: {
+        invulnerable: 1b,
+        flying: 1b,
+        mayfly: 1b,
+        instabuild: 1b,
+        mayBuild: 1b,
+        flySpeed: 0.05f,
+        walkSpeed: 0.1f
+    },
+    SelectedItemSlot: 0,
+    Inventory: [
+        {Slot: 0b, id: "minecraft:coarse_dirt", count: 1},
+        {Slot: 1b, id: "minecraft:rooted_dirt", count: 1},
+        {Slot: 2b, id: "minecraft:oak_log", count: 1},
+        {Slot: 3b, id: "minecraft:oxidized_copper", count: 1},
+        {Slot: 4b, id: "minecraft:waxed_copper_block", count: 1},
+        {Slot: 5b, id: "minecraft:copper_block", count: 1},
+        {Slot: 6b, id: "minecraft:birch_log", count: 1},
+        {Slot: 7b, id: "minecraft:iron_axe", count: 1},
+        {Slot: 8b, id: "minecraft:honeycomb", count: 1}
+    ]
+}

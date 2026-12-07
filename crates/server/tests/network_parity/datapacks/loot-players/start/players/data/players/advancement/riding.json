@@ -1,0 +1,22 @@
+{
+  "parent": "players:root",
+  "criteria": {
+    "tick": {
+      "trigger": "minecraft:tick",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "vehicle": {
+              "entity_type": "minecraft:minecart"
+            }
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "players:riding"
+  }
+}

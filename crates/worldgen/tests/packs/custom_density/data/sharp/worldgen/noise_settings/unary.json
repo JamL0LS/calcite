@@ -1,0 +1,82 @@
+{
+  "sea_level": 63,
+  "disable_mob_generation": false,
+  "legacy_random_source": false,
+  "noise": {
+    "min_y": -64,
+    "height": 384
+  },
+  "default_block": "minecraft:stone",
+  "default_fluid": "minecraft:water",
+  "material_rule": "minecraft:overworld",
+  "spawn_target": [],
+  "noise_router": {
+    "temperature": {
+      "type": "minecraft:sqrt",
+      "input": {
+        "type": "minecraft:abs",
+        "input": "minecraft:overworld/continents"
+      }
+    },
+    "vegetation": {
+      "type": "minecraft:reciprocal",
+      "input": {
+        "type": "minecraft:add",
+        "left": "minecraft:overworld/erosion",
+        "right": 2.5
+      }
+    },
+    "continents": {
+      "type": "minecraft:log",
+      "input": {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:abs",
+          "input": "minecraft:overworld/ridges"
+        },
+        "right": 0.25
+      }
+    },
+    "erosion": {
+      "type": "minecraft:sign",
+      "input": "minecraft:overworld/ridges"
+    },
+    "depth": {
+      "type": "minecraft:floor",
+      "input": {
+        "type": "minecraft:mul",
+        "left": "minecraft:overworld/continents",
+        "right": 10
+      }
+    },
+    "ridges": {
+      "type": "minecraft:round",
+      "input": {
+        "type": "minecraft:mul",
+        "left": "minecraft:overworld/erosion",
+        "right": 7
+      },
+      "multiple": 0.5
+    },
+    "chunk_surface_level": {
+      "type": "minecraft:ceil",
+      "input": {
+        "type": "minecraft:mul",
+        "left": "minecraft:overworld/continents",
+        "right": 13
+      },
+      "multiple": {
+        "type": "minecraft:abs",
+        "input": "minecraft:overworld/depth"
+      }
+    },
+    "final_density": {
+      "type": "minecraft:truncate",
+      "input": {
+        "type": "minecraft:mul",
+        "left": "sharp:doubled_ridges",
+        "right": 1.85
+      }
+    }
+  }
+}

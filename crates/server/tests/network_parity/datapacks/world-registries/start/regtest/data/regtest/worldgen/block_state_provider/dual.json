@@ -1,0 +1,1 @@
+{"type": "minecraft:dual_noise", "seed": -3, "noise": {"base_octave": 0, "base_amplitude": 2.0}, "scale": 1.0, "states": ["minecraft:poppy"], "variety": [2, 2], "slow_noise": {"base_octave": -4, "normalize": false}, "slow_scale": 0.25}

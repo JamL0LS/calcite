@@ -1,0 +1,8 @@
+{
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:used_totem",
+      "conditions": { "item": { "items": "minecraft:totem_of_undying", "count": { "min": 2 } } }
+    }
+  }
+}

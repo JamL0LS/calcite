@@ -1,0 +1,21 @@
+{
+    Pos: [14.5d, -60.0d, 11.5d],
+    Rotation: [180.0f, 30.0f],
+    Dimension: "minecraft:overworld",
+    OnGround: 1b,
+    playerGameType: 1,
+    abilities: {
+        invulnerable: 1b,
+        flying: 0b,
+        mayfly: 1b,
+        instabuild: 1b,
+        mayBuild: 1b,
+        flySpeed: 0.05f,
+        walkSpeed: 0.1f
+    },
+    XpSeed: 1000003,
+    SelectedItemSlot: 0,
+    Inventory: [
+        {Slot: 9b, id: "minecraft:book", count: 1}
+    ]
+}

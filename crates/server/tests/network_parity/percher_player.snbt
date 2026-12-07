@@ -1,0 +1,8 @@
+{
+    Pos: [4.5d, -60.0d, 4.5d],
+    Rotation: [0.0f, 0.0f],
+    Dimension: "minecraft:overworld",
+    OnGround: 1b,
+    ShoulderEntityLeft: {id: "minecraft:parrot", UUID: [I; 9, 9, 5, 7], Owner: "Polly", Variant: 3, Silent: 1b, NoAI: 1b, Tags: ["shouldered"], Rotation: [0.0f, 0.0f], Health: 6.0f},
+    ShoulderEntityRight: {id: "minecraft:cat", UUID: [I; 9, 9, 5, 8], Silent: 1b, NoAI: 1b, Tags: ["companion"]}
+}

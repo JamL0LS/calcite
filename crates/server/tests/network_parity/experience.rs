@@ -1,0 +1,18 @@
+pub const EXPERIENCE_COMMANDS: &[&str] = &[
+    "xp set @s 0 levels",
+    "xp set @s 0 points",
+    "xp add @s 5 levels",
+    "xp add @s 5 levels",
+    "xp query @s levels",
+    "xp add @s 10",
+    "xp query @s points",
+    "xp set @s 26 points",
+    "xp set @s 27 points",
+    "xp set @s -1 points",
+    "xp add @s -100 levels",
+    "xp add @s 50",
+    "experience query @s levels",
+    "xp add Nobody 5",
+    "xp query @a points",
+    "xp add @a 1 levels",
+];

@@ -1,0 +1,36 @@
+{
+  "parent": "custom:root",
+  "criteria": {
+    "tagged": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipes": "#custom:sticks"
+      }
+    },
+    "inline": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipes": [
+          {
+            "type": "minecraft:crafting_shapeless",
+            "ingredients": [
+              "minecraft:stick"
+            ],
+            "result": {
+              "id": "minecraft:stick",
+              "count": 2
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tagged"
+    ],
+    [
+      "inline"
+    ]
+  ]
+}

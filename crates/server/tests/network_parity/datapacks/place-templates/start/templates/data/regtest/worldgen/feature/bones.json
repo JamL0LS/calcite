@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:fossil",
+  "fossil_structures": [
+    "regtest:cube"
+  ],
+  "overlay_structures": [
+    "regtest:cube"
+  ],
+  "fossil_processors": {
+    "processors": []
+  },
+  "overlay_processors": {
+    "processors": [
+      {
+        "processor_type": "minecraft:block_ignore",
+        "blocks": [
+          "minecraft:bone_block"
+        ]
+      }
+    ]
+  },
+  "max_empty_corners_allowed": 4
+}

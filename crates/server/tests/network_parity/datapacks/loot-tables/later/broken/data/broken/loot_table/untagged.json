@@ -1,0 +1,1 @@
+{ "pools": [ { "rolls": { "type": "minecraft:add", "inputs": "#broken:none" }, "entries": [] } ] }

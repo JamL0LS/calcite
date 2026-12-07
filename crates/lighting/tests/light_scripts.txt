@@ -1,0 +1,1820 @@
+# Flat ground: torches, glowstone and sea lanterns across chunk and section borders, a dug shaft, floating blocks
+dimension flat -64 384 sky
+chunks -1 -1 1 1
+fill -16 -64 -16 31 -64 31 minecraft:bedrock
+fill -16 -63 -16 31 -2 31 minecraft:stone
+fill -16 -1 -16 31 0 31 minecraft:dirt
+fill -16 1 -16 31 1 31 minecraft:grass_block
+light -1 -1 1 1
+set 3 2 4 minecraft:torch
+run
+set 15 5 0 minecraft:glowstone
+set 16 5 -1 minecraft:sea_lantern
+run
+set 3 2 4 minecraft:air
+run
+fill 4 -20 4 4 1 4 minecraft:air
+run
+set 4 1 4 minecraft:stone
+run
+fill 0 15 0 3 16 3 minecraft:stone
+run
+set 0 17 0 minecraft:torch
+run
+fill 0 15 0 3 16 3 minecraft:air
+run
+set 0 17 0 minecraft:air
+run
+fill -16 -10 -16 31 -10 31 minecraft:glowstone
+run
+fill -16 -10 -16 31 -10 31 minecraft:stone
+run
+fill -12 30 -12 27 30 27 minecraft:stone
+run
+fill -12 30 -12 27 30 27 minecraft:air
+run
+# Caves and overhangs with emitters of several levels
+dimension caves -64 384 sky
+chunks -1 -1 1 1
+fill -16 -64 -16 31 40 31 minecraft:stone
+fill -10 -30 -10 25 -20 25 minecraft:air
+fill -5 -40 -5 5 -31 5 minecraft:air
+fill 0 -20 0 2 40 2 minecraft:air
+fill -16 60 -16 10 62 10 minecraft:stone
+fill 12 50 -16 31 51 31 minecraft:stone
+fill -8 -30 -8 -6 -30 -6 minecraft:lava
+set 20 -25 20 minecraft:torch
+set 10 -29 10 minecraft:glowstone
+set 12 -29 12 minecraft:redstone_torch
+set 14 -29 14 minecraft:soul_torch
+set -3 -35 -3 minecraft:sea_lantern
+set 8 -29 8 minecraft:furnace[lit=true]
+set 6 -29 6 minecraft:candle[candles=4,lit=true]
+set 7 -29 7 minecraft:jack_o_lantern
+set 5 -29 5 minecraft:light[level=9]
+set 4 -29 4 minecraft:end_rod
+set 3 -29 3 minecraft:beacon
+set 2 -29 2 minecraft:magma_block
+set 1 -29 1 minecraft:sea_pickle[pickles=3,waterlogged=true]
+set 24 -21 24 minecraft:shroomlight
+set -9 -21 -9 minecraft:crying_obsidian
+light -1 -1 1 1
+fill -8 -30 -8 -6 -30 -6 minecraft:air
+run
+set 1 40 1 minecraft:stone
+run
+fill -2 60 -2 0 62 0 minecraft:air
+run
+set -1 -25 -1 minecraft:glowstone
+run
+set -1 -25 -1 minecraft:air
+run
+fill 5 -19 5 9 40 9 minecraft:air
+run
+set 10 -29 10 minecraft:stone
+set 12 -29 12 minecraft:air
+set 5 -29 5 minecraft:light[level=15]
+run
+fill 12 50 -16 31 51 31 minecraft:air
+run
+# Every stair orientation between a light and a dark cell on each axis, both ways, and under the sky
+dimension stairs -64 384 sky
+chunks -1 -1 1 1
+fill -16 -64 -16 31 63 31 minecraft:stone
+fill -15 10 -16 -12 10 -16 minecraft:air
+set -16 10 -16 minecraft:glowstone
+set -14 10 -16 minecraft:oak_stairs[facing=north,half=bottom,shape=straight]
+fill -16 12 -16 -13 12 -16 minecraft:air
+set -12 12 -16 minecraft:glowstone
+set -14 12 -16 minecraft:oak_stairs[facing=north,half=bottom,shape=straight]
+fill -16 20 -15 -16 20 -12 minecraft:air
+set -16 20 -16 minecraft:glowstone
+set -16 20 -14 minecraft:oak_stairs[facing=north,half=bottom,shape=straight]
+fill -16 22 -16 -16 22 -13 minecraft:air
+set -16 22 -12 minecraft:glowstone
+set -16 22 -14 minecraft:oak_stairs[facing=north,half=bottom,shape=straight]
+fill -15 31 -15 -15 34 -15 minecraft:air
+set -15 30 -15 minecraft:glowstone
+set -15 32 -15 minecraft:oak_stairs[facing=north,half=bottom,shape=straight]
+fill -15 40 -15 -15 43 -15 minecraft:air
+set -15 44 -15 minecraft:glowstone
+set -15 42 -15 minecraft:oak_stairs[facing=north,half=bottom,shape=straight]
+fill -14 45 -14 -14 63 -14 minecraft:air
+set -14 49 -14 minecraft:oak_stairs[facing=north,half=bottom,shape=straight]
+fill -9 10 -16 -6 10 -16 minecraft:air
+set -10 10 -16 minecraft:glowstone
+set -8 10 -16 minecraft:oak_stairs[facing=north,half=bottom,shape=inner_left]
+fill -10 12 -16 -7 12 -16 minecraft:air
+set -6 12 -16 minecraft:glowstone
+set -8 12 -16 minecraft:oak_stairs[facing=north,half=bottom,shape=inner_left]
+fill -10 20 -15 -10 20 -12 minecraft:air
+set -10 20 -16 minecraft:glowstone
+set -10 20 -14 minecraft:oak_stairs[facing=north,half=bottom,shape=inner_left]
+fill -10 22 -16 -10 22 -13 minecraft:air
+set -10 22 -12 minecraft:glowstone
+set -10 22 -14 minecraft:oak_stairs[facing=north,half=bottom,shape=inner_left]
+fill -9 31 -15 -9 34 -15 minecraft:air
+set -9 30 -15 minecraft:glowstone
+set -9 32 -15 minecraft:oak_stairs[facing=north,half=bottom,shape=inner_left]
+fill -9 40 -15 -9 43 -15 minecraft:air
+set -9 44 -15 minecraft:glowstone
+set -9 42 -15 minecraft:oak_stairs[facing=north,half=bottom,shape=inner_left]
+fill -8 45 -14 -8 63 -14 minecraft:air
+set -8 49 -14 minecraft:oak_stairs[facing=north,half=bottom,shape=inner_left]
+fill -3 10 -16 0 10 -16 minecraft:air
+set -4 10 -16 minecraft:glowstone
+set -2 10 -16 minecraft:oak_stairs[facing=north,half=bottom,shape=inner_right]
+fill -4 12 -16 -1 12 -16 minecraft:air
+set 0 12 -16 minecraft:glowstone
+set -2 12 -16 minecraft:oak_stairs[facing=north,half=bottom,shape=inner_right]
+fill -4 20 -15 -4 20 -12 minecraft:air
+set -4 20 -16 minecraft:glowstone
+set -4 20 -14 minecraft:oak_stairs[facing=north,half=bottom,shape=inner_right]
+fill -4 22 -16 -4 22 -13 minecraft:air
+set -4 22 -12 minecraft:glowstone
+set -4 22 -14 minecraft:oak_stairs[facing=north,half=bottom,shape=inner_right]
+fill -3 31 -15 -3 34 -15 minecraft:air
+set -3 30 -15 minecraft:glowstone
+set -3 32 -15 minecraft:oak_stairs[facing=north,half=bottom,shape=inner_right]
+fill -3 40 -15 -3 43 -15 minecraft:air
+set -3 44 -15 minecraft:glowstone
+set -3 42 -15 minecraft:oak_stairs[facing=north,half=bottom,shape=inner_right]
+fill -2 45 -14 -2 63 -14 minecraft:air
+set -2 49 -14 minecraft:oak_stairs[facing=north,half=bottom,shape=inner_right]
+fill 3 10 -16 6 10 -16 minecraft:air
+set 2 10 -16 minecraft:glowstone
+set 4 10 -16 minecraft:oak_stairs[facing=north,half=bottom,shape=outer_left]
+fill 2 12 -16 5 12 -16 minecraft:air
+set 6 12 -16 minecraft:glowstone
+set 4 12 -16 minecraft:oak_stairs[facing=north,half=bottom,shape=outer_left]
+fill 2 20 -15 2 20 -12 minecraft:air
+set 2 20 -16 minecraft:glowstone
+set 2 20 -14 minecraft:oak_stairs[facing=north,half=bottom,shape=outer_left]
+fill 2 22 -16 2 22 -13 minecraft:air
+set 2 22 -12 minecraft:glowstone
+set 2 22 -14 minecraft:oak_stairs[facing=north,half=bottom,shape=outer_left]
+fill 3 31 -15 3 34 -15 minecraft:air
+set 3 30 -15 minecraft:glowstone
+set 3 32 -15 minecraft:oak_stairs[facing=north,half=bottom,shape=outer_left]
+fill 3 40 -15 3 43 -15 minecraft:air
+set 3 44 -15 minecraft:glowstone
+set 3 42 -15 minecraft:oak_stairs[facing=north,half=bottom,shape=outer_left]
+fill 4 45 -14 4 63 -14 minecraft:air
+set 4 49 -14 minecraft:oak_stairs[facing=north,half=bottom,shape=outer_left]
+fill 9 10 -16 12 10 -16 minecraft:air
+set 8 10 -16 minecraft:glowstone
+set 10 10 -16 minecraft:oak_stairs[facing=north,half=bottom,shape=outer_right]
+fill 8 12 -16 11 12 -16 minecraft:air
+set 12 12 -16 minecraft:glowstone
+set 10 12 -16 minecraft:oak_stairs[facing=north,half=bottom,shape=outer_right]
+fill 8 20 -15 8 20 -12 minecraft:air
+set 8 20 -16 minecraft:glowstone
+set 8 20 -14 minecraft:oak_stairs[facing=north,half=bottom,shape=outer_right]
+fill 8 22 -16 8 22 -13 minecraft:air
+set 8 22 -12 minecraft:glowstone
+set 8 22 -14 minecraft:oak_stairs[facing=north,half=bottom,shape=outer_right]
+fill 9 31 -15 9 34 -15 minecraft:air
+set 9 30 -15 minecraft:glowstone
+set 9 32 -15 minecraft:oak_stairs[facing=north,half=bottom,shape=outer_right]
+fill 9 40 -15 9 43 -15 minecraft:air
+set 9 44 -15 minecraft:glowstone
+set 9 42 -15 minecraft:oak_stairs[facing=north,half=bottom,shape=outer_right]
+fill 10 45 -14 10 63 -14 minecraft:air
+set 10 49 -14 minecraft:oak_stairs[facing=north,half=bottom,shape=outer_right]
+fill 15 10 -16 18 10 -16 minecraft:air
+set 14 10 -16 minecraft:glowstone
+set 16 10 -16 minecraft:oak_stairs[facing=north,half=top,shape=straight]
+fill 14 12 -16 17 12 -16 minecraft:air
+set 18 12 -16 minecraft:glowstone
+set 16 12 -16 minecraft:oak_stairs[facing=north,half=top,shape=straight]
+fill 14 20 -15 14 20 -12 minecraft:air
+set 14 20 -16 minecraft:glowstone
+set 14 20 -14 minecraft:oak_stairs[facing=north,half=top,shape=straight]
+fill 14 22 -16 14 22 -13 minecraft:air
+set 14 22 -12 minecraft:glowstone
+set 14 22 -14 minecraft:oak_stairs[facing=north,half=top,shape=straight]
+fill 15 31 -15 15 34 -15 minecraft:air
+set 15 30 -15 minecraft:glowstone
+set 15 32 -15 minecraft:oak_stairs[facing=north,half=top,shape=straight]
+fill 15 40 -15 15 43 -15 minecraft:air
+set 15 44 -15 minecraft:glowstone
+set 15 42 -15 minecraft:oak_stairs[facing=north,half=top,shape=straight]
+fill 16 45 -14 16 63 -14 minecraft:air
+set 16 49 -14 minecraft:oak_stairs[facing=north,half=top,shape=straight]
+fill 21 10 -16 24 10 -16 minecraft:air
+set 20 10 -16 minecraft:glowstone
+set 22 10 -16 minecraft:oak_stairs[facing=north,half=top,shape=inner_left]
+fill 20 12 -16 23 12 -16 minecraft:air
+set 24 12 -16 minecraft:glowstone
+set 22 12 -16 minecraft:oak_stairs[facing=north,half=top,shape=inner_left]
+fill 20 20 -15 20 20 -12 minecraft:air
+set 20 20 -16 minecraft:glowstone
+set 20 20 -14 minecraft:oak_stairs[facing=north,half=top,shape=inner_left]
+fill 20 22 -16 20 22 -13 minecraft:air
+set 20 22 -12 minecraft:glowstone
+set 20 22 -14 minecraft:oak_stairs[facing=north,half=top,shape=inner_left]
+fill 21 31 -15 21 34 -15 minecraft:air
+set 21 30 -15 minecraft:glowstone
+set 21 32 -15 minecraft:oak_stairs[facing=north,half=top,shape=inner_left]
+fill 21 40 -15 21 43 -15 minecraft:air
+set 21 44 -15 minecraft:glowstone
+set 21 42 -15 minecraft:oak_stairs[facing=north,half=top,shape=inner_left]
+fill 22 45 -14 22 63 -14 minecraft:air
+set 22 49 -14 minecraft:oak_stairs[facing=north,half=top,shape=inner_left]
+fill 27 10 -16 30 10 -16 minecraft:air
+set 26 10 -16 minecraft:glowstone
+set 28 10 -16 minecraft:oak_stairs[facing=north,half=top,shape=inner_right]
+fill 26 12 -16 29 12 -16 minecraft:air
+set 30 12 -16 minecraft:glowstone
+set 28 12 -16 minecraft:oak_stairs[facing=north,half=top,shape=inner_right]
+fill 26 20 -15 26 20 -12 minecraft:air
+set 26 20 -16 minecraft:glowstone
+set 26 20 -14 minecraft:oak_stairs[facing=north,half=top,shape=inner_right]
+fill 26 22 -16 26 22 -13 minecraft:air
+set 26 22 -12 minecraft:glowstone
+set 26 22 -14 minecraft:oak_stairs[facing=north,half=top,shape=inner_right]
+fill 27 31 -15 27 34 -15 minecraft:air
+set 27 30 -15 minecraft:glowstone
+set 27 32 -15 minecraft:oak_stairs[facing=north,half=top,shape=inner_right]
+fill 27 40 -15 27 43 -15 minecraft:air
+set 27 44 -15 minecraft:glowstone
+set 27 42 -15 minecraft:oak_stairs[facing=north,half=top,shape=inner_right]
+fill 28 45 -14 28 63 -14 minecraft:air
+set 28 49 -14 minecraft:oak_stairs[facing=north,half=top,shape=inner_right]
+fill -15 10 -10 -12 10 -10 minecraft:air
+set -16 10 -10 minecraft:glowstone
+set -14 10 -10 minecraft:oak_stairs[facing=north,half=top,shape=outer_left]
+fill -16 12 -10 -13 12 -10 minecraft:air
+set -12 12 -10 minecraft:glowstone
+set -14 12 -10 minecraft:oak_stairs[facing=north,half=top,shape=outer_left]
+fill -16 20 -9 -16 20 -6 minecraft:air
+set -16 20 -10 minecraft:glowstone
+set -16 20 -8 minecraft:oak_stairs[facing=north,half=top,shape=outer_left]
+fill -16 22 -10 -16 22 -7 minecraft:air
+set -16 22 -6 minecraft:glowstone
+set -16 22 -8 minecraft:oak_stairs[facing=north,half=top,shape=outer_left]
+fill -15 31 -9 -15 34 -9 minecraft:air
+set -15 30 -9 minecraft:glowstone
+set -15 32 -9 minecraft:oak_stairs[facing=north,half=top,shape=outer_left]
+fill -15 40 -9 -15 43 -9 minecraft:air
+set -15 44 -9 minecraft:glowstone
+set -15 42 -9 minecraft:oak_stairs[facing=north,half=top,shape=outer_left]
+fill -14 45 -8 -14 63 -8 minecraft:air
+set -14 49 -8 minecraft:oak_stairs[facing=north,half=top,shape=outer_left]
+fill -9 10 -10 -6 10 -10 minecraft:air
+set -10 10 -10 minecraft:glowstone
+set -8 10 -10 minecraft:oak_stairs[facing=north,half=top,shape=outer_right]
+fill -10 12 -10 -7 12 -10 minecraft:air
+set -6 12 -10 minecraft:glowstone
+set -8 12 -10 minecraft:oak_stairs[facing=north,half=top,shape=outer_right]
+fill -10 20 -9 -10 20 -6 minecraft:air
+set -10 20 -10 minecraft:glowstone
+set -10 20 -8 minecraft:oak_stairs[facing=north,half=top,shape=outer_right]
+fill -10 22 -10 -10 22 -7 minecraft:air
+set -10 22 -6 minecraft:glowstone
+set -10 22 -8 minecraft:oak_stairs[facing=north,half=top,shape=outer_right]
+fill -9 31 -9 -9 34 -9 minecraft:air
+set -9 30 -9 minecraft:glowstone
+set -9 32 -9 minecraft:oak_stairs[facing=north,half=top,shape=outer_right]
+fill -9 40 -9 -9 43 -9 minecraft:air
+set -9 44 -9 minecraft:glowstone
+set -9 42 -9 minecraft:oak_stairs[facing=north,half=top,shape=outer_right]
+fill -8 45 -8 -8 63 -8 minecraft:air
+set -8 49 -8 minecraft:oak_stairs[facing=north,half=top,shape=outer_right]
+fill -3 10 -10 0 10 -10 minecraft:air
+set -4 10 -10 minecraft:glowstone
+set -2 10 -10 minecraft:oak_stairs[facing=south,half=bottom,shape=straight]
+fill -4 12 -10 -1 12 -10 minecraft:air
+set 0 12 -10 minecraft:glowstone
+set -2 12 -10 minecraft:oak_stairs[facing=south,half=bottom,shape=straight]
+fill -4 20 -9 -4 20 -6 minecraft:air
+set -4 20 -10 minecraft:glowstone
+set -4 20 -8 minecraft:oak_stairs[facing=south,half=bottom,shape=straight]
+fill -4 22 -10 -4 22 -7 minecraft:air
+set -4 22 -6 minecraft:glowstone
+set -4 22 -8 minecraft:oak_stairs[facing=south,half=bottom,shape=straight]
+fill -3 31 -9 -3 34 -9 minecraft:air
+set -3 30 -9 minecraft:glowstone
+set -3 32 -9 minecraft:oak_stairs[facing=south,half=bottom,shape=straight]
+fill -3 40 -9 -3 43 -9 minecraft:air
+set -3 44 -9 minecraft:glowstone
+set -3 42 -9 minecraft:oak_stairs[facing=south,half=bottom,shape=straight]
+fill -2 45 -8 -2 63 -8 minecraft:air
+set -2 49 -8 minecraft:oak_stairs[facing=south,half=bottom,shape=straight]
+fill 3 10 -10 6 10 -10 minecraft:air
+set 2 10 -10 minecraft:glowstone
+set 4 10 -10 minecraft:oak_stairs[facing=south,half=bottom,shape=inner_left]
+fill 2 12 -10 5 12 -10 minecraft:air
+set 6 12 -10 minecraft:glowstone
+set 4 12 -10 minecraft:oak_stairs[facing=south,half=bottom,shape=inner_left]
+fill 2 20 -9 2 20 -6 minecraft:air
+set 2 20 -10 minecraft:glowstone
+set 2 20 -8 minecraft:oak_stairs[facing=south,half=bottom,shape=inner_left]
+fill 2 22 -10 2 22 -7 minecraft:air
+set 2 22 -6 minecraft:glowstone
+set 2 22 -8 minecraft:oak_stairs[facing=south,half=bottom,shape=inner_left]
+fill 3 31 -9 3 34 -9 minecraft:air
+set 3 30 -9 minecraft:glowstone
+set 3 32 -9 minecraft:oak_stairs[facing=south,half=bottom,shape=inner_left]
+fill 3 40 -9 3 43 -9 minecraft:air
+set 3 44 -9 minecraft:glowstone
+set 3 42 -9 minecraft:oak_stairs[facing=south,half=bottom,shape=inner_left]
+fill 4 45 -8 4 63 -8 minecraft:air
+set 4 49 -8 minecraft:oak_stairs[facing=south,half=bottom,shape=inner_left]
+fill 9 10 -10 12 10 -10 minecraft:air
+set 8 10 -10 minecraft:glowstone
+set 10 10 -10 minecraft:oak_stairs[facing=south,half=bottom,shape=inner_right]
+fill 8 12 -10 11 12 -10 minecraft:air
+set 12 12 -10 minecraft:glowstone
+set 10 12 -10 minecraft:oak_stairs[facing=south,half=bottom,shape=inner_right]
+fill 8 20 -9 8 20 -6 minecraft:air
+set 8 20 -10 minecraft:glowstone
+set 8 20 -8 minecraft:oak_stairs[facing=south,half=bottom,shape=inner_right]
+fill 8 22 -10 8 22 -7 minecraft:air
+set 8 22 -6 minecraft:glowstone
+set 8 22 -8 minecraft:oak_stairs[facing=south,half=bottom,shape=inner_right]
+fill 9 31 -9 9 34 -9 minecraft:air
+set 9 30 -9 minecraft:glowstone
+set 9 32 -9 minecraft:oak_stairs[facing=south,half=bottom,shape=inner_right]
+fill 9 40 -9 9 43 -9 minecraft:air
+set 9 44 -9 minecraft:glowstone
+set 9 42 -9 minecraft:oak_stairs[facing=south,half=bottom,shape=inner_right]
+fill 10 45 -8 10 63 -8 minecraft:air
+set 10 49 -8 minecraft:oak_stairs[facing=south,half=bottom,shape=inner_right]
+fill 15 10 -10 18 10 -10 minecraft:air
+set 14 10 -10 minecraft:glowstone
+set 16 10 -10 minecraft:oak_stairs[facing=south,half=bottom,shape=outer_left]
+fill 14 12 -10 17 12 -10 minecraft:air
+set 18 12 -10 minecraft:glowstone
+set 16 12 -10 minecraft:oak_stairs[facing=south,half=bottom,shape=outer_left]
+fill 14 20 -9 14 20 -6 minecraft:air
+set 14 20 -10 minecraft:glowstone
+set 14 20 -8 minecraft:oak_stairs[facing=south,half=bottom,shape=outer_left]
+fill 14 22 -10 14 22 -7 minecraft:air
+set 14 22 -6 minecraft:glowstone
+set 14 22 -8 minecraft:oak_stairs[facing=south,half=bottom,shape=outer_left]
+fill 15 31 -9 15 34 -9 minecraft:air
+set 15 30 -9 minecraft:glowstone
+set 15 32 -9 minecraft:oak_stairs[facing=south,half=bottom,shape=outer_left]
+fill 15 40 -9 15 43 -9 minecraft:air
+set 15 44 -9 minecraft:glowstone
+set 15 42 -9 minecraft:oak_stairs[facing=south,half=bottom,shape=outer_left]
+fill 16 45 -8 16 63 -8 minecraft:air
+set 16 49 -8 minecraft:oak_stairs[facing=south,half=bottom,shape=outer_left]
+fill 21 10 -10 24 10 -10 minecraft:air
+set 20 10 -10 minecraft:glowstone
+set 22 10 -10 minecraft:oak_stairs[facing=south,half=bottom,shape=outer_right]
+fill 20 12 -10 23 12 -10 minecraft:air
+set 24 12 -10 minecraft:glowstone
+set 22 12 -10 minecraft:oak_stairs[facing=south,half=bottom,shape=outer_right]
+fill 20 20 -9 20 20 -6 minecraft:air
+set 20 20 -10 minecraft:glowstone
+set 20 20 -8 minecraft:oak_stairs[facing=south,half=bottom,shape=outer_right]
+fill 20 22 -10 20 22 -7 minecraft:air
+set 20 22 -6 minecraft:glowstone
+set 20 22 -8 minecraft:oak_stairs[facing=south,half=bottom,shape=outer_right]
+fill 21 31 -9 21 34 -9 minecraft:air
+set 21 30 -9 minecraft:glowstone
+set 21 32 -9 minecraft:oak_stairs[facing=south,half=bottom,shape=outer_right]
+fill 21 40 -9 21 43 -9 minecraft:air
+set 21 44 -9 minecraft:glowstone
+set 21 42 -9 minecraft:oak_stairs[facing=south,half=bottom,shape=outer_right]
+fill 22 45 -8 22 63 -8 minecraft:air
+set 22 49 -8 minecraft:oak_stairs[facing=south,half=bottom,shape=outer_right]
+fill 27 10 -10 30 10 -10 minecraft:air
+set 26 10 -10 minecraft:glowstone
+set 28 10 -10 minecraft:oak_stairs[facing=south,half=top,shape=straight]
+fill 26 12 -10 29 12 -10 minecraft:air
+set 30 12 -10 minecraft:glowstone
+set 28 12 -10 minecraft:oak_stairs[facing=south,half=top,shape=straight]
+fill 26 20 -9 26 20 -6 minecraft:air
+set 26 20 -10 minecraft:glowstone
+set 26 20 -8 minecraft:oak_stairs[facing=south,half=top,shape=straight]
+fill 26 22 -10 26 22 -7 minecraft:air
+set 26 22 -6 minecraft:glowstone
+set 26 22 -8 minecraft:oak_stairs[facing=south,half=top,shape=straight]
+fill 27 31 -9 27 34 -9 minecraft:air
+set 27 30 -9 minecraft:glowstone
+set 27 32 -9 minecraft:oak_stairs[facing=south,half=top,shape=straight]
+fill 27 40 -9 27 43 -9 minecraft:air
+set 27 44 -9 minecraft:glowstone
+set 27 42 -9 minecraft:oak_stairs[facing=south,half=top,shape=straight]
+fill 28 45 -8 28 63 -8 minecraft:air
+set 28 49 -8 minecraft:oak_stairs[facing=south,half=top,shape=straight]
+fill -15 10 -4 -12 10 -4 minecraft:air
+set -16 10 -4 minecraft:glowstone
+set -14 10 -4 minecraft:oak_stairs[facing=south,half=top,shape=inner_left]
+fill -16 12 -4 -13 12 -4 minecraft:air
+set -12 12 -4 minecraft:glowstone
+set -14 12 -4 minecraft:oak_stairs[facing=south,half=top,shape=inner_left]
+fill -16 20 -3 -16 20 0 minecraft:air
+set -16 20 -4 minecraft:glowstone
+set -16 20 -2 minecraft:oak_stairs[facing=south,half=top,shape=inner_left]
+fill -16 22 -4 -16 22 -1 minecraft:air
+set -16 22 0 minecraft:glowstone
+set -16 22 -2 minecraft:oak_stairs[facing=south,half=top,shape=inner_left]
+fill -15 31 -3 -15 34 -3 minecraft:air
+set -15 30 -3 minecraft:glowstone
+set -15 32 -3 minecraft:oak_stairs[facing=south,half=top,shape=inner_left]
+fill -15 40 -3 -15 43 -3 minecraft:air
+set -15 44 -3 minecraft:glowstone
+set -15 42 -3 minecraft:oak_stairs[facing=south,half=top,shape=inner_left]
+fill -14 45 -2 -14 63 -2 minecraft:air
+set -14 49 -2 minecraft:oak_stairs[facing=south,half=top,shape=inner_left]
+fill -9 10 -4 -6 10 -4 minecraft:air
+set -10 10 -4 minecraft:glowstone
+set -8 10 -4 minecraft:oak_stairs[facing=south,half=top,shape=inner_right]
+fill -10 12 -4 -7 12 -4 minecraft:air
+set -6 12 -4 minecraft:glowstone
+set -8 12 -4 minecraft:oak_stairs[facing=south,half=top,shape=inner_right]
+fill -10 20 -3 -10 20 0 minecraft:air
+set -10 20 -4 minecraft:glowstone
+set -10 20 -2 minecraft:oak_stairs[facing=south,half=top,shape=inner_right]
+fill -10 22 -4 -10 22 -1 minecraft:air
+set -10 22 0 minecraft:glowstone
+set -10 22 -2 minecraft:oak_stairs[facing=south,half=top,shape=inner_right]
+fill -9 31 -3 -9 34 -3 minecraft:air
+set -9 30 -3 minecraft:glowstone
+set -9 32 -3 minecraft:oak_stairs[facing=south,half=top,shape=inner_right]
+fill -9 40 -3 -9 43 -3 minecraft:air
+set -9 44 -3 minecraft:glowstone
+set -9 42 -3 minecraft:oak_stairs[facing=south,half=top,shape=inner_right]
+fill -8 45 -2 -8 63 -2 minecraft:air
+set -8 49 -2 minecraft:oak_stairs[facing=south,half=top,shape=inner_right]
+fill -3 10 -4 0 10 -4 minecraft:air
+set -4 10 -4 minecraft:glowstone
+set -2 10 -4 minecraft:oak_stairs[facing=south,half=top,shape=outer_left]
+fill -4 12 -4 -1 12 -4 minecraft:air
+set 0 12 -4 minecraft:glowstone
+set -2 12 -4 minecraft:oak_stairs[facing=south,half=top,shape=outer_left]
+fill -4 20 -3 -4 20 0 minecraft:air
+set -4 20 -4 minecraft:glowstone
+set -4 20 -2 minecraft:oak_stairs[facing=south,half=top,shape=outer_left]
+fill -4 22 -4 -4 22 -1 minecraft:air
+set -4 22 0 minecraft:glowstone
+set -4 22 -2 minecraft:oak_stairs[facing=south,half=top,shape=outer_left]
+fill -3 31 -3 -3 34 -3 minecraft:air
+set -3 30 -3 minecraft:glowstone
+set -3 32 -3 minecraft:oak_stairs[facing=south,half=top,shape=outer_left]
+fill -3 40 -3 -3 43 -3 minecraft:air
+set -3 44 -3 minecraft:glowstone
+set -3 42 -3 minecraft:oak_stairs[facing=south,half=top,shape=outer_left]
+fill -2 45 -2 -2 63 -2 minecraft:air
+set -2 49 -2 minecraft:oak_stairs[facing=south,half=top,shape=outer_left]
+fill 3 10 -4 6 10 -4 minecraft:air
+set 2 10 -4 minecraft:glowstone
+set 4 10 -4 minecraft:oak_stairs[facing=south,half=top,shape=outer_right]
+fill 2 12 -4 5 12 -4 minecraft:air
+set 6 12 -4 minecraft:glowstone
+set 4 12 -4 minecraft:oak_stairs[facing=south,half=top,shape=outer_right]
+fill 2 20 -3 2 20 0 minecraft:air
+set 2 20 -4 minecraft:glowstone
+set 2 20 -2 minecraft:oak_stairs[facing=south,half=top,shape=outer_right]
+fill 2 22 -4 2 22 -1 minecraft:air
+set 2 22 0 minecraft:glowstone
+set 2 22 -2 minecraft:oak_stairs[facing=south,half=top,shape=outer_right]
+fill 3 31 -3 3 34 -3 minecraft:air
+set 3 30 -3 minecraft:glowstone
+set 3 32 -3 minecraft:oak_stairs[facing=south,half=top,shape=outer_right]
+fill 3 40 -3 3 43 -3 minecraft:air
+set 3 44 -3 minecraft:glowstone
+set 3 42 -3 minecraft:oak_stairs[facing=south,half=top,shape=outer_right]
+fill 4 45 -2 4 63 -2 minecraft:air
+set 4 49 -2 minecraft:oak_stairs[facing=south,half=top,shape=outer_right]
+fill 9 10 -4 12 10 -4 minecraft:air
+set 8 10 -4 minecraft:glowstone
+set 10 10 -4 minecraft:oak_stairs[facing=west,half=bottom,shape=straight]
+fill 8 12 -4 11 12 -4 minecraft:air
+set 12 12 -4 minecraft:glowstone
+set 10 12 -4 minecraft:oak_stairs[facing=west,half=bottom,shape=straight]
+fill 8 20 -3 8 20 0 minecraft:air
+set 8 20 -4 minecraft:glowstone
+set 8 20 -2 minecraft:oak_stairs[facing=west,half=bottom,shape=straight]
+fill 8 22 -4 8 22 -1 minecraft:air
+set 8 22 0 minecraft:glowstone
+set 8 22 -2 minecraft:oak_stairs[facing=west,half=bottom,shape=straight]
+fill 9 31 -3 9 34 -3 minecraft:air
+set 9 30 -3 minecraft:glowstone
+set 9 32 -3 minecraft:oak_stairs[facing=west,half=bottom,shape=straight]
+fill 9 40 -3 9 43 -3 minecraft:air
+set 9 44 -3 minecraft:glowstone
+set 9 42 -3 minecraft:oak_stairs[facing=west,half=bottom,shape=straight]
+fill 10 45 -2 10 63 -2 minecraft:air
+set 10 49 -2 minecraft:oak_stairs[facing=west,half=bottom,shape=straight]
+fill 15 10 -4 18 10 -4 minecraft:air
+set 14 10 -4 minecraft:glowstone
+set 16 10 -4 minecraft:oak_stairs[facing=west,half=bottom,shape=inner_left]
+fill 14 12 -4 17 12 -4 minecraft:air
+set 18 12 -4 minecraft:glowstone
+set 16 12 -4 minecraft:oak_stairs[facing=west,half=bottom,shape=inner_left]
+fill 14 20 -3 14 20 0 minecraft:air
+set 14 20 -4 minecraft:glowstone
+set 14 20 -2 minecraft:oak_stairs[facing=west,half=bottom,shape=inner_left]
+fill 14 22 -4 14 22 -1 minecraft:air
+set 14 22 0 minecraft:glowstone
+set 14 22 -2 minecraft:oak_stairs[facing=west,half=bottom,shape=inner_left]
+fill 15 31 -3 15 34 -3 minecraft:air
+set 15 30 -3 minecraft:glowstone
+set 15 32 -3 minecraft:oak_stairs[facing=west,half=bottom,shape=inner_left]
+fill 15 40 -3 15 43 -3 minecraft:air
+set 15 44 -3 minecraft:glowstone
+set 15 42 -3 minecraft:oak_stairs[facing=west,half=bottom,shape=inner_left]
+fill 16 45 -2 16 63 -2 minecraft:air
+set 16 49 -2 minecraft:oak_stairs[facing=west,half=bottom,shape=inner_left]
+fill 21 10 -4 24 10 -4 minecraft:air
+set 20 10 -4 minecraft:glowstone
+set 22 10 -4 minecraft:oak_stairs[facing=west,half=bottom,shape=inner_right]
+fill 20 12 -4 23 12 -4 minecraft:air
+set 24 12 -4 minecraft:glowstone
+set 22 12 -4 minecraft:oak_stairs[facing=west,half=bottom,shape=inner_right]
+fill 20 20 -3 20 20 0 minecraft:air
+set 20 20 -4 minecraft:glowstone
+set 20 20 -2 minecraft:oak_stairs[facing=west,half=bottom,shape=inner_right]
+fill 20 22 -4 20 22 -1 minecraft:air
+set 20 22 0 minecraft:glowstone
+set 20 22 -2 minecraft:oak_stairs[facing=west,half=bottom,shape=inner_right]
+fill 21 31 -3 21 34 -3 minecraft:air
+set 21 30 -3 minecraft:glowstone
+set 21 32 -3 minecraft:oak_stairs[facing=west,half=bottom,shape=inner_right]
+fill 21 40 -3 21 43 -3 minecraft:air
+set 21 44 -3 minecraft:glowstone
+set 21 42 -3 minecraft:oak_stairs[facing=west,half=bottom,shape=inner_right]
+fill 22 45 -2 22 63 -2 minecraft:air
+set 22 49 -2 minecraft:oak_stairs[facing=west,half=bottom,shape=inner_right]
+fill 27 10 -4 30 10 -4 minecraft:air
+set 26 10 -4 minecraft:glowstone
+set 28 10 -4 minecraft:oak_stairs[facing=west,half=bottom,shape=outer_left]
+fill 26 12 -4 29 12 -4 minecraft:air
+set 30 12 -4 minecraft:glowstone
+set 28 12 -4 minecraft:oak_stairs[facing=west,half=bottom,shape=outer_left]
+fill 26 20 -3 26 20 0 minecraft:air
+set 26 20 -4 minecraft:glowstone
+set 26 20 -2 minecraft:oak_stairs[facing=west,half=bottom,shape=outer_left]
+fill 26 22 -4 26 22 -1 minecraft:air
+set 26 22 0 minecraft:glowstone
+set 26 22 -2 minecraft:oak_stairs[facing=west,half=bottom,shape=outer_left]
+fill 27 31 -3 27 34 -3 minecraft:air
+set 27 30 -3 minecraft:glowstone
+set 27 32 -3 minecraft:oak_stairs[facing=west,half=bottom,shape=outer_left]
+fill 27 40 -3 27 43 -3 minecraft:air
+set 27 44 -3 minecraft:glowstone
+set 27 42 -3 minecraft:oak_stairs[facing=west,half=bottom,shape=outer_left]
+fill 28 45 -2 28 63 -2 minecraft:air
+set 28 49 -2 minecraft:oak_stairs[facing=west,half=bottom,shape=outer_left]
+fill -15 10 2 -12 10 2 minecraft:air
+set -16 10 2 minecraft:glowstone
+set -14 10 2 minecraft:oak_stairs[facing=west,half=bottom,shape=outer_right]
+fill -16 12 2 -13 12 2 minecraft:air
+set -12 12 2 minecraft:glowstone
+set -14 12 2 minecraft:oak_stairs[facing=west,half=bottom,shape=outer_right]
+fill -16 20 3 -16 20 6 minecraft:air
+set -16 20 2 minecraft:glowstone
+set -16 20 4 minecraft:oak_stairs[facing=west,half=bottom,shape=outer_right]
+fill -16 22 2 -16 22 5 minecraft:air
+set -16 22 6 minecraft:glowstone
+set -16 22 4 minecraft:oak_stairs[facing=west,half=bottom,shape=outer_right]
+fill -15 31 3 -15 34 3 minecraft:air
+set -15 30 3 minecraft:glowstone
+set -15 32 3 minecraft:oak_stairs[facing=west,half=bottom,shape=outer_right]
+fill -15 40 3 -15 43 3 minecraft:air
+set -15 44 3 minecraft:glowstone
+set -15 42 3 minecraft:oak_stairs[facing=west,half=bottom,shape=outer_right]
+fill -14 45 4 -14 63 4 minecraft:air
+set -14 49 4 minecraft:oak_stairs[facing=west,half=bottom,shape=outer_right]
+fill -9 10 2 -6 10 2 minecraft:air
+set -10 10 2 minecraft:glowstone
+set -8 10 2 minecraft:oak_stairs[facing=west,half=top,shape=straight]
+fill -10 12 2 -7 12 2 minecraft:air
+set -6 12 2 minecraft:glowstone
+set -8 12 2 minecraft:oak_stairs[facing=west,half=top,shape=straight]
+fill -10 20 3 -10 20 6 minecraft:air
+set -10 20 2 minecraft:glowstone
+set -10 20 4 minecraft:oak_stairs[facing=west,half=top,shape=straight]
+fill -10 22 2 -10 22 5 minecraft:air
+set -10 22 6 minecraft:glowstone
+set -10 22 4 minecraft:oak_stairs[facing=west,half=top,shape=straight]
+fill -9 31 3 -9 34 3 minecraft:air
+set -9 30 3 minecraft:glowstone
+set -9 32 3 minecraft:oak_stairs[facing=west,half=top,shape=straight]
+fill -9 40 3 -9 43 3 minecraft:air
+set -9 44 3 minecraft:glowstone
+set -9 42 3 minecraft:oak_stairs[facing=west,half=top,shape=straight]
+fill -8 45 4 -8 63 4 minecraft:air
+set -8 49 4 minecraft:oak_stairs[facing=west,half=top,shape=straight]
+fill -3 10 2 0 10 2 minecraft:air
+set -4 10 2 minecraft:glowstone
+set -2 10 2 minecraft:oak_stairs[facing=west,half=top,shape=inner_left]
+fill -4 12 2 -1 12 2 minecraft:air
+set 0 12 2 minecraft:glowstone
+set -2 12 2 minecraft:oak_stairs[facing=west,half=top,shape=inner_left]
+fill -4 20 3 -4 20 6 minecraft:air
+set -4 20 2 minecraft:glowstone
+set -4 20 4 minecraft:oak_stairs[facing=west,half=top,shape=inner_left]
+fill -4 22 2 -4 22 5 minecraft:air
+set -4 22 6 minecraft:glowstone
+set -4 22 4 minecraft:oak_stairs[facing=west,half=top,shape=inner_left]
+fill -3 31 3 -3 34 3 minecraft:air
+set -3 30 3 minecraft:glowstone
+set -3 32 3 minecraft:oak_stairs[facing=west,half=top,shape=inner_left]
+fill -3 40 3 -3 43 3 minecraft:air
+set -3 44 3 minecraft:glowstone
+set -3 42 3 minecraft:oak_stairs[facing=west,half=top,shape=inner_left]
+fill -2 45 4 -2 63 4 minecraft:air
+set -2 49 4 minecraft:oak_stairs[facing=west,half=top,shape=inner_left]
+fill 3 10 2 6 10 2 minecraft:air
+set 2 10 2 minecraft:glowstone
+set 4 10 2 minecraft:oak_stairs[facing=west,half=top,shape=inner_right]
+fill 2 12 2 5 12 2 minecraft:air
+set 6 12 2 minecraft:glowstone
+set 4 12 2 minecraft:oak_stairs[facing=west,half=top,shape=inner_right]
+fill 2 20 3 2 20 6 minecraft:air
+set 2 20 2 minecraft:glowstone
+set 2 20 4 minecraft:oak_stairs[facing=west,half=top,shape=inner_right]
+fill 2 22 2 2 22 5 minecraft:air
+set 2 22 6 minecraft:glowstone
+set 2 22 4 minecraft:oak_stairs[facing=west,half=top,shape=inner_right]
+fill 3 31 3 3 34 3 minecraft:air
+set 3 30 3 minecraft:glowstone
+set 3 32 3 minecraft:oak_stairs[facing=west,half=top,shape=inner_right]
+fill 3 40 3 3 43 3 minecraft:air
+set 3 44 3 minecraft:glowstone
+set 3 42 3 minecraft:oak_stairs[facing=west,half=top,shape=inner_right]
+fill 4 45 4 4 63 4 minecraft:air
+set 4 49 4 minecraft:oak_stairs[facing=west,half=top,shape=inner_right]
+fill 9 10 2 12 10 2 minecraft:air
+set 8 10 2 minecraft:glowstone
+set 10 10 2 minecraft:oak_stairs[facing=west,half=top,shape=outer_left]
+fill 8 12 2 11 12 2 minecraft:air
+set 12 12 2 minecraft:glowstone
+set 10 12 2 minecraft:oak_stairs[facing=west,half=top,shape=outer_left]
+fill 8 20 3 8 20 6 minecraft:air
+set 8 20 2 minecraft:glowstone
+set 8 20 4 minecraft:oak_stairs[facing=west,half=top,shape=outer_left]
+fill 8 22 2 8 22 5 minecraft:air
+set 8 22 6 minecraft:glowstone
+set 8 22 4 minecraft:oak_stairs[facing=west,half=top,shape=outer_left]
+fill 9 31 3 9 34 3 minecraft:air
+set 9 30 3 minecraft:glowstone
+set 9 32 3 minecraft:oak_stairs[facing=west,half=top,shape=outer_left]
+fill 9 40 3 9 43 3 minecraft:air
+set 9 44 3 minecraft:glowstone
+set 9 42 3 minecraft:oak_stairs[facing=west,half=top,shape=outer_left]
+fill 10 45 4 10 63 4 minecraft:air
+set 10 49 4 minecraft:oak_stairs[facing=west,half=top,shape=outer_left]
+fill 15 10 2 18 10 2 minecraft:air
+set 14 10 2 minecraft:glowstone
+set 16 10 2 minecraft:oak_stairs[facing=west,half=top,shape=outer_right]
+fill 14 12 2 17 12 2 minecraft:air
+set 18 12 2 minecraft:glowstone
+set 16 12 2 minecraft:oak_stairs[facing=west,half=top,shape=outer_right]
+fill 14 20 3 14 20 6 minecraft:air
+set 14 20 2 minecraft:glowstone
+set 14 20 4 minecraft:oak_stairs[facing=west,half=top,shape=outer_right]
+fill 14 22 2 14 22 5 minecraft:air
+set 14 22 6 minecraft:glowstone
+set 14 22 4 minecraft:oak_stairs[facing=west,half=top,shape=outer_right]
+fill 15 31 3 15 34 3 minecraft:air
+set 15 30 3 minecraft:glowstone
+set 15 32 3 minecraft:oak_stairs[facing=west,half=top,shape=outer_right]
+fill 15 40 3 15 43 3 minecraft:air
+set 15 44 3 minecraft:glowstone
+set 15 42 3 minecraft:oak_stairs[facing=west,half=top,shape=outer_right]
+fill 16 45 4 16 63 4 minecraft:air
+set 16 49 4 minecraft:oak_stairs[facing=west,half=top,shape=outer_right]
+fill 21 10 2 24 10 2 minecraft:air
+set 20 10 2 minecraft:glowstone
+set 22 10 2 minecraft:oak_stairs[facing=east,half=bottom,shape=straight]
+fill 20 12 2 23 12 2 minecraft:air
+set 24 12 2 minecraft:glowstone
+set 22 12 2 minecraft:oak_stairs[facing=east,half=bottom,shape=straight]
+fill 20 20 3 20 20 6 minecraft:air
+set 20 20 2 minecraft:glowstone
+set 20 20 4 minecraft:oak_stairs[facing=east,half=bottom,shape=straight]
+fill 20 22 2 20 22 5 minecraft:air
+set 20 22 6 minecraft:glowstone
+set 20 22 4 minecraft:oak_stairs[facing=east,half=bottom,shape=straight]
+fill 21 31 3 21 34 3 minecraft:air
+set 21 30 3 minecraft:glowstone
+set 21 32 3 minecraft:oak_stairs[facing=east,half=bottom,shape=straight]
+fill 21 40 3 21 43 3 minecraft:air
+set 21 44 3 minecraft:glowstone
+set 21 42 3 minecraft:oak_stairs[facing=east,half=bottom,shape=straight]
+fill 22 45 4 22 63 4 minecraft:air
+set 22 49 4 minecraft:oak_stairs[facing=east,half=bottom,shape=straight]
+fill 27 10 2 30 10 2 minecraft:air
+set 26 10 2 minecraft:glowstone
+set 28 10 2 minecraft:oak_stairs[facing=east,half=bottom,shape=inner_left]
+fill 26 12 2 29 12 2 minecraft:air
+set 30 12 2 minecraft:glowstone
+set 28 12 2 minecraft:oak_stairs[facing=east,half=bottom,shape=inner_left]
+fill 26 20 3 26 20 6 minecraft:air
+set 26 20 2 minecraft:glowstone
+set 26 20 4 minecraft:oak_stairs[facing=east,half=bottom,shape=inner_left]
+fill 26 22 2 26 22 5 minecraft:air
+set 26 22 6 minecraft:glowstone
+set 26 22 4 minecraft:oak_stairs[facing=east,half=bottom,shape=inner_left]
+fill 27 31 3 27 34 3 minecraft:air
+set 27 30 3 minecraft:glowstone
+set 27 32 3 minecraft:oak_stairs[facing=east,half=bottom,shape=inner_left]
+fill 27 40 3 27 43 3 minecraft:air
+set 27 44 3 minecraft:glowstone
+set 27 42 3 minecraft:oak_stairs[facing=east,half=bottom,shape=inner_left]
+fill 28 45 4 28 63 4 minecraft:air
+set 28 49 4 minecraft:oak_stairs[facing=east,half=bottom,shape=inner_left]
+fill -15 10 8 -12 10 8 minecraft:air
+set -16 10 8 minecraft:glowstone
+set -14 10 8 minecraft:oak_stairs[facing=east,half=bottom,shape=inner_right]
+fill -16 12 8 -13 12 8 minecraft:air
+set -12 12 8 minecraft:glowstone
+set -14 12 8 minecraft:oak_stairs[facing=east,half=bottom,shape=inner_right]
+fill -16 20 9 -16 20 12 minecraft:air
+set -16 20 8 minecraft:glowstone
+set -16 20 10 minecraft:oak_stairs[facing=east,half=bottom,shape=inner_right]
+fill -16 22 8 -16 22 11 minecraft:air
+set -16 22 12 minecraft:glowstone
+set -16 22 10 minecraft:oak_stairs[facing=east,half=bottom,shape=inner_right]
+fill -15 31 9 -15 34 9 minecraft:air
+set -15 30 9 minecraft:glowstone
+set -15 32 9 minecraft:oak_stairs[facing=east,half=bottom,shape=inner_right]
+fill -15 40 9 -15 43 9 minecraft:air
+set -15 44 9 minecraft:glowstone
+set -15 42 9 minecraft:oak_stairs[facing=east,half=bottom,shape=inner_right]
+fill -14 45 10 -14 63 10 minecraft:air
+set -14 49 10 minecraft:oak_stairs[facing=east,half=bottom,shape=inner_right]
+fill -9 10 8 -6 10 8 minecraft:air
+set -10 10 8 minecraft:glowstone
+set -8 10 8 minecraft:oak_stairs[facing=east,half=bottom,shape=outer_left]
+fill -10 12 8 -7 12 8 minecraft:air
+set -6 12 8 minecraft:glowstone
+set -8 12 8 minecraft:oak_stairs[facing=east,half=bottom,shape=outer_left]
+fill -10 20 9 -10 20 12 minecraft:air
+set -10 20 8 minecraft:glowstone
+set -10 20 10 minecraft:oak_stairs[facing=east,half=bottom,shape=outer_left]
+fill -10 22 8 -10 22 11 minecraft:air
+set -10 22 12 minecraft:glowstone
+set -10 22 10 minecraft:oak_stairs[facing=east,half=bottom,shape=outer_left]
+fill -9 31 9 -9 34 9 minecraft:air
+set -9 30 9 minecraft:glowstone
+set -9 32 9 minecraft:oak_stairs[facing=east,half=bottom,shape=outer_left]
+fill -9 40 9 -9 43 9 minecraft:air
+set -9 44 9 minecraft:glowstone
+set -9 42 9 minecraft:oak_stairs[facing=east,half=bottom,shape=outer_left]
+fill -8 45 10 -8 63 10 minecraft:air
+set -8 49 10 minecraft:oak_stairs[facing=east,half=bottom,shape=outer_left]
+fill -3 10 8 0 10 8 minecraft:air
+set -4 10 8 minecraft:glowstone
+set -2 10 8 minecraft:oak_stairs[facing=east,half=bottom,shape=outer_right]
+fill -4 12 8 -1 12 8 minecraft:air
+set 0 12 8 minecraft:glowstone
+set -2 12 8 minecraft:oak_stairs[facing=east,half=bottom,shape=outer_right]
+fill -4 20 9 -4 20 12 minecraft:air
+set -4 20 8 minecraft:glowstone
+set -4 20 10 minecraft:oak_stairs[facing=east,half=bottom,shape=outer_right]
+fill -4 22 8 -4 22 11 minecraft:air
+set -4 22 12 minecraft:glowstone
+set -4 22 10 minecraft:oak_stairs[facing=east,half=bottom,shape=outer_right]
+fill -3 31 9 -3 34 9 minecraft:air
+set -3 30 9 minecraft:glowstone
+set -3 32 9 minecraft:oak_stairs[facing=east,half=bottom,shape=outer_right]
+fill -3 40 9 -3 43 9 minecraft:air
+set -3 44 9 minecraft:glowstone
+set -3 42 9 minecraft:oak_stairs[facing=east,half=bottom,shape=outer_right]
+fill -2 45 10 -2 63 10 minecraft:air
+set -2 49 10 minecraft:oak_stairs[facing=east,half=bottom,shape=outer_right]
+fill 3 10 8 6 10 8 minecraft:air
+set 2 10 8 minecraft:glowstone
+set 4 10 8 minecraft:oak_stairs[facing=east,half=top,shape=straight]
+fill 2 12 8 5 12 8 minecraft:air
+set 6 12 8 minecraft:glowstone
+set 4 12 8 minecraft:oak_stairs[facing=east,half=top,shape=straight]
+fill 2 20 9 2 20 12 minecraft:air
+set 2 20 8 minecraft:glowstone
+set 2 20 10 minecraft:oak_stairs[facing=east,half=top,shape=straight]
+fill 2 22 8 2 22 11 minecraft:air
+set 2 22 12 minecraft:glowstone
+set 2 22 10 minecraft:oak_stairs[facing=east,half=top,shape=straight]
+fill 3 31 9 3 34 9 minecraft:air
+set 3 30 9 minecraft:glowstone
+set 3 32 9 minecraft:oak_stairs[facing=east,half=top,shape=straight]
+fill 3 40 9 3 43 9 minecraft:air
+set 3 44 9 minecraft:glowstone
+set 3 42 9 minecraft:oak_stairs[facing=east,half=top,shape=straight]
+fill 4 45 10 4 63 10 minecraft:air
+set 4 49 10 minecraft:oak_stairs[facing=east,half=top,shape=straight]
+fill 9 10 8 12 10 8 minecraft:air
+set 8 10 8 minecraft:glowstone
+set 10 10 8 minecraft:oak_stairs[facing=east,half=top,shape=inner_left]
+fill 8 12 8 11 12 8 minecraft:air
+set 12 12 8 minecraft:glowstone
+set 10 12 8 minecraft:oak_stairs[facing=east,half=top,shape=inner_left]
+fill 8 20 9 8 20 12 minecraft:air
+set 8 20 8 minecraft:glowstone
+set 8 20 10 minecraft:oak_stairs[facing=east,half=top,shape=inner_left]
+fill 8 22 8 8 22 11 minecraft:air
+set 8 22 12 minecraft:glowstone
+set 8 22 10 minecraft:oak_stairs[facing=east,half=top,shape=inner_left]
+fill 9 31 9 9 34 9 minecraft:air
+set 9 30 9 minecraft:glowstone
+set 9 32 9 minecraft:oak_stairs[facing=east,half=top,shape=inner_left]
+fill 9 40 9 9 43 9 minecraft:air
+set 9 44 9 minecraft:glowstone
+set 9 42 9 minecraft:oak_stairs[facing=east,half=top,shape=inner_left]
+fill 10 45 10 10 63 10 minecraft:air
+set 10 49 10 minecraft:oak_stairs[facing=east,half=top,shape=inner_left]
+fill 15 10 8 18 10 8 minecraft:air
+set 14 10 8 minecraft:glowstone
+set 16 10 8 minecraft:oak_stairs[facing=east,half=top,shape=inner_right]
+fill 14 12 8 17 12 8 minecraft:air
+set 18 12 8 minecraft:glowstone
+set 16 12 8 minecraft:oak_stairs[facing=east,half=top,shape=inner_right]
+fill 14 20 9 14 20 12 minecraft:air
+set 14 20 8 minecraft:glowstone
+set 14 20 10 minecraft:oak_stairs[facing=east,half=top,shape=inner_right]
+fill 14 22 8 14 22 11 minecraft:air
+set 14 22 12 minecraft:glowstone
+set 14 22 10 minecraft:oak_stairs[facing=east,half=top,shape=inner_right]
+fill 15 31 9 15 34 9 minecraft:air
+set 15 30 9 minecraft:glowstone
+set 15 32 9 minecraft:oak_stairs[facing=east,half=top,shape=inner_right]
+fill 15 40 9 15 43 9 minecraft:air
+set 15 44 9 minecraft:glowstone
+set 15 42 9 minecraft:oak_stairs[facing=east,half=top,shape=inner_right]
+fill 16 45 10 16 63 10 minecraft:air
+set 16 49 10 minecraft:oak_stairs[facing=east,half=top,shape=inner_right]
+fill 21 10 8 24 10 8 minecraft:air
+set 20 10 8 minecraft:glowstone
+set 22 10 8 minecraft:oak_stairs[facing=east,half=top,shape=outer_left]
+fill 20 12 8 23 12 8 minecraft:air
+set 24 12 8 minecraft:glowstone
+set 22 12 8 minecraft:oak_stairs[facing=east,half=top,shape=outer_left]
+fill 20 20 9 20 20 12 minecraft:air
+set 20 20 8 minecraft:glowstone
+set 20 20 10 minecraft:oak_stairs[facing=east,half=top,shape=outer_left]
+fill 20 22 8 20 22 11 minecraft:air
+set 20 22 12 minecraft:glowstone
+set 20 22 10 minecraft:oak_stairs[facing=east,half=top,shape=outer_left]
+fill 21 31 9 21 34 9 minecraft:air
+set 21 30 9 minecraft:glowstone
+set 21 32 9 minecraft:oak_stairs[facing=east,half=top,shape=outer_left]
+fill 21 40 9 21 43 9 minecraft:air
+set 21 44 9 minecraft:glowstone
+set 21 42 9 minecraft:oak_stairs[facing=east,half=top,shape=outer_left]
+fill 22 45 10 22 63 10 minecraft:air
+set 22 49 10 minecraft:oak_stairs[facing=east,half=top,shape=outer_left]
+fill 27 10 8 30 10 8 minecraft:air
+set 26 10 8 minecraft:glowstone
+set 28 10 8 minecraft:oak_stairs[facing=east,half=top,shape=outer_right]
+fill 26 12 8 29 12 8 minecraft:air
+set 30 12 8 minecraft:glowstone
+set 28 12 8 minecraft:oak_stairs[facing=east,half=top,shape=outer_right]
+fill 26 20 9 26 20 12 minecraft:air
+set 26 20 8 minecraft:glowstone
+set 26 20 10 minecraft:oak_stairs[facing=east,half=top,shape=outer_right]
+fill 26 22 8 26 22 11 minecraft:air
+set 26 22 12 minecraft:glowstone
+set 26 22 10 minecraft:oak_stairs[facing=east,half=top,shape=outer_right]
+fill 27 31 9 27 34 9 minecraft:air
+set 27 30 9 minecraft:glowstone
+set 27 32 9 minecraft:oak_stairs[facing=east,half=top,shape=outer_right]
+fill 27 40 9 27 43 9 minecraft:air
+set 27 44 9 minecraft:glowstone
+set 27 42 9 minecraft:oak_stairs[facing=east,half=top,shape=outer_right]
+fill 28 45 10 28 63 10 minecraft:air
+set 28 49 10 minecraft:oak_stairs[facing=east,half=top,shape=outer_right]
+light -1 -1 1 1
+set -14 10 -16 minecraft:oak_stairs[facing=north,half=bottom,shape=outer_left]
+set -16 20 -14 minecraft:oak_stairs[facing=north,half=bottom,shape=outer_left]
+set -14 49 -14 minecraft:oak_stairs[facing=north,half=bottom,shape=outer_left]
+set 28 10 -16 minecraft:oak_stairs[facing=south,half=bottom,shape=inner_right]
+set 26 20 -14 minecraft:oak_stairs[facing=south,half=bottom,shape=inner_right]
+set 28 49 -14 minecraft:oak_stairs[facing=south,half=bottom,shape=inner_right]
+set 16 10 -10 minecraft:oak_stairs[facing=south,half=bottom,shape=outer_right]
+set 14 20 -8 minecraft:oak_stairs[facing=south,half=bottom,shape=outer_right]
+set 16 49 -8 minecraft:oak_stairs[facing=south,half=bottom,shape=outer_right]
+set 22 10 -4 minecraft:oak_stairs[facing=east,half=top,shape=inner_right]
+set 20 20 -2 minecraft:oak_stairs[facing=east,half=top,shape=inner_right]
+set 22 49 -2 minecraft:oak_stairs[facing=east,half=top,shape=inner_right]
+set 28 10 2 minecraft:oak_stairs[facing=west,half=bottom,shape=straight]
+set 26 20 4 minecraft:oak_stairs[facing=west,half=bottom,shape=straight]
+set 28 49 4 minecraft:oak_stairs[facing=west,half=bottom,shape=straight]
+set 28 10 8 minecraft:oak_stairs[facing=east,half=top,shape=inner_left]
+set 26 20 10 minecraft:oak_stairs[facing=east,half=top,shape=inner_left]
+set 28 49 10 minecraft:oak_stairs[facing=east,half=top,shape=inner_left]
+run
+# Slabs, snow layers and the other blocks whose shape occludes light
+dimension shapes -64 384 sky
+chunks -1 -1 1 1
+fill -16 -64 -16 31 63 31 minecraft:stone
+fill -15 10 -16 -12 10 -16 minecraft:air
+set -16 10 -16 minecraft:glowstone
+set -14 10 -16 minecraft:oak_slab[type=bottom]
+fill -16 12 -16 -13 12 -16 minecraft:air
+set -12 12 -16 minecraft:glowstone
+set -14 12 -16 minecraft:oak_slab[type=bottom]
+fill -16 20 -15 -16 20 -12 minecraft:air
+set -16 20 -16 minecraft:glowstone
+set -16 20 -14 minecraft:oak_slab[type=bottom]
+fill -16 22 -16 -16 22 -13 minecraft:air
+set -16 22 -12 minecraft:glowstone
+set -16 22 -14 minecraft:oak_slab[type=bottom]
+fill -15 31 -15 -15 34 -15 minecraft:air
+set -15 30 -15 minecraft:glowstone
+set -15 32 -15 minecraft:oak_slab[type=bottom]
+fill -15 40 -15 -15 43 -15 minecraft:air
+set -15 44 -15 minecraft:glowstone
+set -15 42 -15 minecraft:oak_slab[type=bottom]
+fill -14 45 -14 -14 63 -14 minecraft:air
+set -14 49 -14 minecraft:oak_slab[type=bottom]
+fill -9 10 -16 -6 10 -16 minecraft:air
+set -10 10 -16 minecraft:glowstone
+set -8 10 -16 minecraft:oak_slab[type=top]
+fill -10 12 -16 -7 12 -16 minecraft:air
+set -6 12 -16 minecraft:glowstone
+set -8 12 -16 minecraft:oak_slab[type=top]
+fill -10 20 -15 -10 20 -12 minecraft:air
+set -10 20 -16 minecraft:glowstone
+set -10 20 -14 minecraft:oak_slab[type=top]
+fill -10 22 -16 -10 22 -13 minecraft:air
+set -10 22 -12 minecraft:glowstone
+set -10 22 -14 minecraft:oak_slab[type=top]
+fill -9 31 -15 -9 34 -15 minecraft:air
+set -9 30 -15 minecraft:glowstone
+set -9 32 -15 minecraft:oak_slab[type=top]
+fill -9 40 -15 -9 43 -15 minecraft:air
+set -9 44 -15 minecraft:glowstone
+set -9 42 -15 minecraft:oak_slab[type=top]
+fill -8 45 -14 -8 63 -14 minecraft:air
+set -8 49 -14 minecraft:oak_slab[type=top]
+fill -3 10 -16 0 10 -16 minecraft:air
+set -4 10 -16 minecraft:glowstone
+set -2 10 -16 minecraft:oak_slab[type=double]
+fill -4 12 -16 -1 12 -16 minecraft:air
+set 0 12 -16 minecraft:glowstone
+set -2 12 -16 minecraft:oak_slab[type=double]
+fill -4 20 -15 -4 20 -12 minecraft:air
+set -4 20 -16 minecraft:glowstone
+set -4 20 -14 minecraft:oak_slab[type=double]
+fill -4 22 -16 -4 22 -13 minecraft:air
+set -4 22 -12 minecraft:glowstone
+set -4 22 -14 minecraft:oak_slab[type=double]
+fill -3 31 -15 -3 34 -15 minecraft:air
+set -3 30 -15 minecraft:glowstone
+set -3 32 -15 minecraft:oak_slab[type=double]
+fill -3 40 -15 -3 43 -15 minecraft:air
+set -3 44 -15 minecraft:glowstone
+set -3 42 -15 minecraft:oak_slab[type=double]
+fill -2 45 -14 -2 63 -14 minecraft:air
+set -2 49 -14 minecraft:oak_slab[type=double]
+fill 3 10 -16 6 10 -16 minecraft:air
+set 2 10 -16 minecraft:glowstone
+set 4 10 -16 minecraft:oak_slab[type=bottom,waterlogged=true]
+fill 2 12 -16 5 12 -16 minecraft:air
+set 6 12 -16 minecraft:glowstone
+set 4 12 -16 minecraft:oak_slab[type=bottom,waterlogged=true]
+fill 2 20 -15 2 20 -12 minecraft:air
+set 2 20 -16 minecraft:glowstone
+set 2 20 -14 minecraft:oak_slab[type=bottom,waterlogged=true]
+fill 2 22 -16 2 22 -13 minecraft:air
+set 2 22 -12 minecraft:glowstone
+set 2 22 -14 minecraft:oak_slab[type=bottom,waterlogged=true]
+fill 3 31 -15 3 34 -15 minecraft:air
+set 3 30 -15 minecraft:glowstone
+set 3 32 -15 minecraft:oak_slab[type=bottom,waterlogged=true]
+fill 3 40 -15 3 43 -15 minecraft:air
+set 3 44 -15 minecraft:glowstone
+set 3 42 -15 minecraft:oak_slab[type=bottom,waterlogged=true]
+fill 4 45 -14 4 63 -14 minecraft:air
+set 4 49 -14 minecraft:oak_slab[type=bottom,waterlogged=true]
+fill 9 10 -16 12 10 -16 minecraft:air
+set 8 10 -16 minecraft:glowstone
+set 10 10 -16 minecraft:snow[layers=1]
+fill 8 12 -16 11 12 -16 minecraft:air
+set 12 12 -16 minecraft:glowstone
+set 10 12 -16 minecraft:snow[layers=1]
+fill 8 20 -15 8 20 -12 minecraft:air
+set 8 20 -16 minecraft:glowstone
+set 8 20 -14 minecraft:snow[layers=1]
+fill 8 22 -16 8 22 -13 minecraft:air
+set 8 22 -12 minecraft:glowstone
+set 8 22 -14 minecraft:snow[layers=1]
+fill 9 31 -15 9 34 -15 minecraft:air
+set 9 30 -15 minecraft:glowstone
+set 9 32 -15 minecraft:snow[layers=1]
+fill 9 40 -15 9 43 -15 minecraft:air
+set 9 44 -15 minecraft:glowstone
+set 9 42 -15 minecraft:snow[layers=1]
+fill 10 45 -14 10 63 -14 minecraft:air
+set 10 49 -14 minecraft:snow[layers=1]
+fill 15 10 -16 18 10 -16 minecraft:air
+set 14 10 -16 minecraft:glowstone
+set 16 10 -16 minecraft:snow[layers=2]
+fill 14 12 -16 17 12 -16 minecraft:air
+set 18 12 -16 minecraft:glowstone
+set 16 12 -16 minecraft:snow[layers=2]
+fill 14 20 -15 14 20 -12 minecraft:air
+set 14 20 -16 minecraft:glowstone
+set 14 20 -14 minecraft:snow[layers=2]
+fill 14 22 -16 14 22 -13 minecraft:air
+set 14 22 -12 minecraft:glowstone
+set 14 22 -14 minecraft:snow[layers=2]
+fill 15 31 -15 15 34 -15 minecraft:air
+set 15 30 -15 minecraft:glowstone
+set 15 32 -15 minecraft:snow[layers=2]
+fill 15 40 -15 15 43 -15 minecraft:air
+set 15 44 -15 minecraft:glowstone
+set 15 42 -15 minecraft:snow[layers=2]
+fill 16 45 -14 16 63 -14 minecraft:air
+set 16 49 -14 minecraft:snow[layers=2]
+fill 21 10 -16 24 10 -16 minecraft:air
+set 20 10 -16 minecraft:glowstone
+set 22 10 -16 minecraft:snow[layers=3]
+fill 20 12 -16 23 12 -16 minecraft:air
+set 24 12 -16 minecraft:glowstone
+set 22 12 -16 minecraft:snow[layers=3]
+fill 20 20 -15 20 20 -12 minecraft:air
+set 20 20 -16 minecraft:glowstone
+set 20 20 -14 minecraft:snow[layers=3]
+fill 20 22 -16 20 22 -13 minecraft:air
+set 20 22 -12 minecraft:glowstone
+set 20 22 -14 minecraft:snow[layers=3]
+fill 21 31 -15 21 34 -15 minecraft:air
+set 21 30 -15 minecraft:glowstone
+set 21 32 -15 minecraft:snow[layers=3]
+fill 21 40 -15 21 43 -15 minecraft:air
+set 21 44 -15 minecraft:glowstone
+set 21 42 -15 minecraft:snow[layers=3]
+fill 22 45 -14 22 63 -14 minecraft:air
+set 22 49 -14 minecraft:snow[layers=3]
+fill 27 10 -16 30 10 -16 minecraft:air
+set 26 10 -16 minecraft:glowstone
+set 28 10 -16 minecraft:snow[layers=4]
+fill 26 12 -16 29 12 -16 minecraft:air
+set 30 12 -16 minecraft:glowstone
+set 28 12 -16 minecraft:snow[layers=4]
+fill 26 20 -15 26 20 -12 minecraft:air
+set 26 20 -16 minecraft:glowstone
+set 26 20 -14 minecraft:snow[layers=4]
+fill 26 22 -16 26 22 -13 minecraft:air
+set 26 22 -12 minecraft:glowstone
+set 26 22 -14 minecraft:snow[layers=4]
+fill 27 31 -15 27 34 -15 minecraft:air
+set 27 30 -15 minecraft:glowstone
+set 27 32 -15 minecraft:snow[layers=4]
+fill 27 40 -15 27 43 -15 minecraft:air
+set 27 44 -15 minecraft:glowstone
+set 27 42 -15 minecraft:snow[layers=4]
+fill 28 45 -14 28 63 -14 minecraft:air
+set 28 49 -14 minecraft:snow[layers=4]
+fill -15 10 -10 -12 10 -10 minecraft:air
+set -16 10 -10 minecraft:glowstone
+set -14 10 -10 minecraft:snow[layers=5]
+fill -16 12 -10 -13 12 -10 minecraft:air
+set -12 12 -10 minecraft:glowstone
+set -14 12 -10 minecraft:snow[layers=5]
+fill -16 20 -9 -16 20 -6 minecraft:air
+set -16 20 -10 minecraft:glowstone
+set -16 20 -8 minecraft:snow[layers=5]
+fill -16 22 -10 -16 22 -7 minecraft:air
+set -16 22 -6 minecraft:glowstone
+set -16 22 -8 minecraft:snow[layers=5]
+fill -15 31 -9 -15 34 -9 minecraft:air
+set -15 30 -9 minecraft:glowstone
+set -15 32 -9 minecraft:snow[layers=5]
+fill -15 40 -9 -15 43 -9 minecraft:air
+set -15 44 -9 minecraft:glowstone
+set -15 42 -9 minecraft:snow[layers=5]
+fill -14 45 -8 -14 63 -8 minecraft:air
+set -14 49 -8 minecraft:snow[layers=5]
+fill -9 10 -10 -6 10 -10 minecraft:air
+set -10 10 -10 minecraft:glowstone
+set -8 10 -10 minecraft:snow[layers=6]
+fill -10 12 -10 -7 12 -10 minecraft:air
+set -6 12 -10 minecraft:glowstone
+set -8 12 -10 minecraft:snow[layers=6]
+fill -10 20 -9 -10 20 -6 minecraft:air
+set -10 20 -10 minecraft:glowstone
+set -10 20 -8 minecraft:snow[layers=6]
+fill -10 22 -10 -10 22 -7 minecraft:air
+set -10 22 -6 minecraft:glowstone
+set -10 22 -8 minecraft:snow[layers=6]
+fill -9 31 -9 -9 34 -9 minecraft:air
+set -9 30 -9 minecraft:glowstone
+set -9 32 -9 minecraft:snow[layers=6]
+fill -9 40 -9 -9 43 -9 minecraft:air
+set -9 44 -9 minecraft:glowstone
+set -9 42 -9 minecraft:snow[layers=6]
+fill -8 45 -8 -8 63 -8 minecraft:air
+set -8 49 -8 minecraft:snow[layers=6]
+fill -3 10 -10 0 10 -10 minecraft:air
+set -4 10 -10 minecraft:glowstone
+set -2 10 -10 minecraft:snow[layers=7]
+fill -4 12 -10 -1 12 -10 minecraft:air
+set 0 12 -10 minecraft:glowstone
+set -2 12 -10 minecraft:snow[layers=7]
+fill -4 20 -9 -4 20 -6 minecraft:air
+set -4 20 -10 minecraft:glowstone
+set -4 20 -8 minecraft:snow[layers=7]
+fill -4 22 -10 -4 22 -7 minecraft:air
+set -4 22 -6 minecraft:glowstone
+set -4 22 -8 minecraft:snow[layers=7]
+fill -3 31 -9 -3 34 -9 minecraft:air
+set -3 30 -9 minecraft:glowstone
+set -3 32 -9 minecraft:snow[layers=7]
+fill -3 40 -9 -3 43 -9 minecraft:air
+set -3 44 -9 minecraft:glowstone
+set -3 42 -9 minecraft:snow[layers=7]
+fill -2 45 -8 -2 63 -8 minecraft:air
+set -2 49 -8 minecraft:snow[layers=7]
+fill 3 10 -10 6 10 -10 minecraft:air
+set 2 10 -10 minecraft:glowstone
+set 4 10 -10 minecraft:snow[layers=8]
+fill 2 12 -10 5 12 -10 minecraft:air
+set 6 12 -10 minecraft:glowstone
+set 4 12 -10 minecraft:snow[layers=8]
+fill 2 20 -9 2 20 -6 minecraft:air
+set 2 20 -10 minecraft:glowstone
+set 2 20 -8 minecraft:snow[layers=8]
+fill 2 22 -10 2 22 -7 minecraft:air
+set 2 22 -6 minecraft:glowstone
+set 2 22 -8 minecraft:snow[layers=8]
+fill 3 31 -9 3 34 -9 minecraft:air
+set 3 30 -9 minecraft:glowstone
+set 3 32 -9 minecraft:snow[layers=8]
+fill 3 40 -9 3 43 -9 minecraft:air
+set 3 44 -9 minecraft:glowstone
+set 3 42 -9 minecraft:snow[layers=8]
+fill 4 45 -8 4 63 -8 minecraft:air
+set 4 49 -8 minecraft:snow[layers=8]
+fill 9 10 -10 12 10 -10 minecraft:air
+set 8 10 -10 minecraft:glowstone
+set 10 10 -10 minecraft:farmland
+fill 8 12 -10 11 12 -10 minecraft:air
+set 12 12 -10 minecraft:glowstone
+set 10 12 -10 minecraft:farmland
+fill 8 20 -9 8 20 -6 minecraft:air
+set 8 20 -10 minecraft:glowstone
+set 8 20 -8 minecraft:farmland
+fill 8 22 -10 8 22 -7 minecraft:air
+set 8 22 -6 minecraft:glowstone
+set 8 22 -8 minecraft:farmland
+fill 9 31 -9 9 34 -9 minecraft:air
+set 9 30 -9 minecraft:glowstone
+set 9 32 -9 minecraft:farmland
+fill 9 40 -9 9 43 -9 minecraft:air
+set 9 44 -9 minecraft:glowstone
+set 9 42 -9 minecraft:farmland
+fill 10 45 -8 10 63 -8 minecraft:air
+set 10 49 -8 minecraft:farmland
+fill 15 10 -10 18 10 -10 minecraft:air
+set 14 10 -10 minecraft:glowstone
+set 16 10 -10 minecraft:dirt_path
+fill 14 12 -10 17 12 -10 minecraft:air
+set 18 12 -10 minecraft:glowstone
+set 16 12 -10 minecraft:dirt_path
+fill 14 20 -9 14 20 -6 minecraft:air
+set 14 20 -10 minecraft:glowstone
+set 14 20 -8 minecraft:dirt_path
+fill 14 22 -10 14 22 -7 minecraft:air
+set 14 22 -6 minecraft:glowstone
+set 14 22 -8 minecraft:dirt_path
+fill 15 31 -9 15 34 -9 minecraft:air
+set 15 30 -9 minecraft:glowstone
+set 15 32 -9 minecraft:dirt_path
+fill 15 40 -9 15 43 -9 minecraft:air
+set 15 44 -9 minecraft:glowstone
+set 15 42 -9 minecraft:dirt_path
+fill 16 45 -8 16 63 -8 minecraft:air
+set 16 49 -8 minecraft:dirt_path
+fill 21 10 -10 24 10 -10 minecraft:air
+set 20 10 -10 minecraft:glowstone
+set 22 10 -10 minecraft:daylight_detector
+fill 20 12 -10 23 12 -10 minecraft:air
+set 24 12 -10 minecraft:glowstone
+set 22 12 -10 minecraft:daylight_detector
+fill 20 20 -9 20 20 -6 minecraft:air
+set 20 20 -10 minecraft:glowstone
+set 20 20 -8 minecraft:daylight_detector
+fill 20 22 -10 20 22 -7 minecraft:air
+set 20 22 -6 minecraft:glowstone
+set 20 22 -8 minecraft:daylight_detector
+fill 21 31 -9 21 34 -9 minecraft:air
+set 21 30 -9 minecraft:glowstone
+set 21 32 -9 minecraft:daylight_detector
+fill 21 40 -9 21 43 -9 minecraft:air
+set 21 44 -9 minecraft:glowstone
+set 21 42 -9 minecraft:daylight_detector
+fill 22 45 -8 22 63 -8 minecraft:air
+set 22 49 -8 minecraft:daylight_detector
+fill 27 10 -10 30 10 -10 minecraft:air
+set 26 10 -10 minecraft:glowstone
+set 28 10 -10 minecraft:daylight_detector[inverted=true]
+fill 26 12 -10 29 12 -10 minecraft:air
+set 30 12 -10 minecraft:glowstone
+set 28 12 -10 minecraft:daylight_detector[inverted=true]
+fill 26 20 -9 26 20 -6 minecraft:air
+set 26 20 -10 minecraft:glowstone
+set 26 20 -8 minecraft:daylight_detector[inverted=true]
+fill 26 22 -10 26 22 -7 minecraft:air
+set 26 22 -6 minecraft:glowstone
+set 26 22 -8 minecraft:daylight_detector[inverted=true]
+fill 27 31 -9 27 34 -9 minecraft:air
+set 27 30 -9 minecraft:glowstone
+set 27 32 -9 minecraft:daylight_detector[inverted=true]
+fill 27 40 -9 27 43 -9 minecraft:air
+set 27 44 -9 minecraft:glowstone
+set 27 42 -9 minecraft:daylight_detector[inverted=true]
+fill 28 45 -8 28 63 -8 minecraft:air
+set 28 49 -8 minecraft:daylight_detector[inverted=true]
+fill -15 10 -4 -12 10 -4 minecraft:air
+set -16 10 -4 minecraft:glowstone
+set -14 10 -4 minecraft:enchanting_table
+fill -16 12 -4 -13 12 -4 minecraft:air
+set -12 12 -4 minecraft:glowstone
+set -14 12 -4 minecraft:enchanting_table
+fill -16 20 -3 -16 20 0 minecraft:air
+set -16 20 -4 minecraft:glowstone
+set -16 20 -2 minecraft:enchanting_table
+fill -16 22 -4 -16 22 -1 minecraft:air
+set -16 22 0 minecraft:glowstone
+set -16 22 -2 minecraft:enchanting_table
+fill -15 31 -3 -15 34 -3 minecraft:air
+set -15 30 -3 minecraft:glowstone
+set -15 32 -3 minecraft:enchanting_table
+fill -15 40 -3 -15 43 -3 minecraft:air
+set -15 44 -3 minecraft:glowstone
+set -15 42 -3 minecraft:enchanting_table
+fill -14 45 -2 -14 63 -2 minecraft:air
+set -14 49 -2 minecraft:enchanting_table
+fill -9 10 -4 -6 10 -4 minecraft:air
+set -10 10 -4 minecraft:glowstone
+set -8 10 -4 minecraft:stonecutter[facing=east]
+fill -10 12 -4 -7 12 -4 minecraft:air
+set -6 12 -4 minecraft:glowstone
+set -8 12 -4 minecraft:stonecutter[facing=east]
+fill -10 20 -3 -10 20 0 minecraft:air
+set -10 20 -4 minecraft:glowstone
+set -10 20 -2 minecraft:stonecutter[facing=east]
+fill -10 22 -4 -10 22 -1 minecraft:air
+set -10 22 0 minecraft:glowstone
+set -10 22 -2 minecraft:stonecutter[facing=east]
+fill -9 31 -3 -9 34 -3 minecraft:air
+set -9 30 -3 minecraft:glowstone
+set -9 32 -3 minecraft:stonecutter[facing=east]
+fill -9 40 -3 -9 43 -3 minecraft:air
+set -9 44 -3 minecraft:glowstone
+set -9 42 -3 minecraft:stonecutter[facing=east]
+fill -8 45 -2 -8 63 -2 minecraft:air
+set -8 49 -2 minecraft:stonecutter[facing=east]
+fill -3 10 -4 0 10 -4 minecraft:air
+set -4 10 -4 minecraft:glowstone
+set -2 10 -4 minecraft:end_portal_frame[eye=true]
+fill -4 12 -4 -1 12 -4 minecraft:air
+set 0 12 -4 minecraft:glowstone
+set -2 12 -4 minecraft:end_portal_frame[eye=true]
+fill -4 20 -3 -4 20 0 minecraft:air
+set -4 20 -4 minecraft:glowstone
+set -4 20 -2 minecraft:end_portal_frame[eye=true]
+fill -4 22 -4 -4 22 -1 minecraft:air
+set -4 22 0 minecraft:glowstone
+set -4 22 -2 minecraft:end_portal_frame[eye=true]
+fill -3 31 -3 -3 34 -3 minecraft:air
+set -3 30 -3 minecraft:glowstone
+set -3 32 -3 minecraft:end_portal_frame[eye=true]
+fill -3 40 -3 -3 43 -3 minecraft:air
+set -3 44 -3 minecraft:glowstone
+set -3 42 -3 minecraft:end_portal_frame[eye=true]
+fill -2 45 -2 -2 63 -2 minecraft:air
+set -2 49 -2 minecraft:end_portal_frame[eye=true]
+fill 3 10 -4 6 10 -4 minecraft:air
+set 2 10 -4 minecraft:glowstone
+set 4 10 -4 minecraft:end_portal_frame[facing=west]
+fill 2 12 -4 5 12 -4 minecraft:air
+set 6 12 -4 minecraft:glowstone
+set 4 12 -4 minecraft:end_portal_frame[facing=west]
+fill 2 20 -3 2 20 0 minecraft:air
+set 2 20 -4 minecraft:glowstone
+set 2 20 -2 minecraft:end_portal_frame[facing=west]
+fill 2 22 -4 2 22 -1 minecraft:air
+set 2 22 0 minecraft:glowstone
+set 2 22 -2 minecraft:end_portal_frame[facing=west]
+fill 3 31 -3 3 34 -3 minecraft:air
+set 3 30 -3 minecraft:glowstone
+set 3 32 -3 minecraft:end_portal_frame[facing=west]
+fill 3 40 -3 3 43 -3 minecraft:air
+set 3 44 -3 minecraft:glowstone
+set 3 42 -3 minecraft:end_portal_frame[facing=west]
+fill 4 45 -2 4 63 -2 minecraft:air
+set 4 49 -2 minecraft:end_portal_frame[facing=west]
+fill 9 10 -4 12 10 -4 minecraft:air
+set 8 10 -4 minecraft:glowstone
+set 10 10 -4 minecraft:lectern[facing=north]
+fill 8 12 -4 11 12 -4 minecraft:air
+set 12 12 -4 minecraft:glowstone
+set 10 12 -4 minecraft:lectern[facing=north]
+fill 8 20 -3 8 20 0 minecraft:air
+set 8 20 -4 minecraft:glowstone
+set 8 20 -2 minecraft:lectern[facing=north]
+fill 8 22 -4 8 22 -1 minecraft:air
+set 8 22 0 minecraft:glowstone
+set 8 22 -2 minecraft:lectern[facing=north]
+fill 9 31 -3 9 34 -3 minecraft:air
+set 9 30 -3 minecraft:glowstone
+set 9 32 -3 minecraft:lectern[facing=north]
+fill 9 40 -3 9 43 -3 minecraft:air
+set 9 44 -3 minecraft:glowstone
+set 9 42 -3 minecraft:lectern[facing=north]
+fill 10 45 -2 10 63 -2 minecraft:air
+set 10 49 -2 minecraft:lectern[facing=north]
+fill 15 10 -4 18 10 -4 minecraft:air
+set 14 10 -4 minecraft:glowstone
+set 16 10 -4 minecraft:lectern[facing=east]
+fill 14 12 -4 17 12 -4 minecraft:air
+set 18 12 -4 minecraft:glowstone
+set 16 12 -4 minecraft:lectern[facing=east]
+fill 14 20 -3 14 20 0 minecraft:air
+set 14 20 -4 minecraft:glowstone
+set 14 20 -2 minecraft:lectern[facing=east]
+fill 14 22 -4 14 22 -1 minecraft:air
+set 14 22 0 minecraft:glowstone
+set 14 22 -2 minecraft:lectern[facing=east]
+fill 15 31 -3 15 34 -3 minecraft:air
+set 15 30 -3 minecraft:glowstone
+set 15 32 -3 minecraft:lectern[facing=east]
+fill 15 40 -3 15 43 -3 minecraft:air
+set 15 44 -3 minecraft:glowstone
+set 15 42 -3 minecraft:lectern[facing=east]
+fill 16 45 -2 16 63 -2 minecraft:air
+set 16 49 -2 minecraft:lectern[facing=east]
+fill 21 10 -4 24 10 -4 minecraft:air
+set 20 10 -4 minecraft:glowstone
+set 22 10 -4 minecraft:oak_shelf[facing=south]
+fill 20 12 -4 23 12 -4 minecraft:air
+set 24 12 -4 minecraft:glowstone
+set 22 12 -4 minecraft:oak_shelf[facing=south]
+fill 20 20 -3 20 20 0 minecraft:air
+set 20 20 -4 minecraft:glowstone
+set 20 20 -2 minecraft:oak_shelf[facing=south]
+fill 20 22 -4 20 22 -1 minecraft:air
+set 20 22 0 minecraft:glowstone
+set 20 22 -2 minecraft:oak_shelf[facing=south]
+fill 21 31 -3 21 34 -3 minecraft:air
+set 21 30 -3 minecraft:glowstone
+set 21 32 -3 minecraft:oak_shelf[facing=south]
+fill 21 40 -3 21 43 -3 minecraft:air
+set 21 44 -3 minecraft:glowstone
+set 21 42 -3 minecraft:oak_shelf[facing=south]
+fill 22 45 -2 22 63 -2 minecraft:air
+set 22 49 -2 minecraft:oak_shelf[facing=south]
+fill 27 10 -4 30 10 -4 minecraft:air
+set 26 10 -4 minecraft:glowstone
+set 28 10 -4 minecraft:sculk_sensor
+fill 26 12 -4 29 12 -4 minecraft:air
+set 30 12 -4 minecraft:glowstone
+set 28 12 -4 minecraft:sculk_sensor
+fill 26 20 -3 26 20 0 minecraft:air
+set 26 20 -4 minecraft:glowstone
+set 26 20 -2 minecraft:sculk_sensor
+fill 26 22 -4 26 22 -1 minecraft:air
+set 26 22 0 minecraft:glowstone
+set 26 22 -2 minecraft:sculk_sensor
+fill 27 31 -3 27 34 -3 minecraft:air
+set 27 30 -3 minecraft:glowstone
+set 27 32 -3 minecraft:sculk_sensor
+fill 27 40 -3 27 43 -3 minecraft:air
+set 27 44 -3 minecraft:glowstone
+set 27 42 -3 minecraft:sculk_sensor
+fill 28 45 -2 28 63 -2 minecraft:air
+set 28 49 -2 minecraft:sculk_sensor
+fill -15 10 2 -12 10 2 minecraft:air
+set -16 10 2 minecraft:glowstone
+set -14 10 2 minecraft:sculk_shrieker
+fill -16 12 2 -13 12 2 minecraft:air
+set -12 12 2 minecraft:glowstone
+set -14 12 2 minecraft:sculk_shrieker
+fill -16 20 3 -16 20 6 minecraft:air
+set -16 20 2 minecraft:glowstone
+set -16 20 4 minecraft:sculk_shrieker
+fill -16 22 2 -16 22 5 minecraft:air
+set -16 22 6 minecraft:glowstone
+set -16 22 4 minecraft:sculk_shrieker
+fill -15 31 3 -15 34 3 minecraft:air
+set -15 30 3 minecraft:glowstone
+set -15 32 3 minecraft:sculk_shrieker
+fill -15 40 3 -15 43 3 minecraft:air
+set -15 44 3 minecraft:glowstone
+set -15 42 3 minecraft:sculk_shrieker
+fill -14 45 4 -14 63 4 minecraft:air
+set -14 49 4 minecraft:sculk_shrieker
+fill -9 10 2 -6 10 2 minecraft:air
+set -10 10 2 minecraft:glowstone
+set -8 10 2 minecraft:calibrated_sculk_sensor[facing=west]
+fill -10 12 2 -7 12 2 minecraft:air
+set -6 12 2 minecraft:glowstone
+set -8 12 2 minecraft:calibrated_sculk_sensor[facing=west]
+fill -10 20 3 -10 20 6 minecraft:air
+set -10 20 2 minecraft:glowstone
+set -10 20 4 minecraft:calibrated_sculk_sensor[facing=west]
+fill -10 22 2 -10 22 5 minecraft:air
+set -10 22 6 minecraft:glowstone
+set -10 22 4 minecraft:calibrated_sculk_sensor[facing=west]
+fill -9 31 3 -9 34 3 minecraft:air
+set -9 30 3 minecraft:glowstone
+set -9 32 3 minecraft:calibrated_sculk_sensor[facing=west]
+fill -9 40 3 -9 43 3 minecraft:air
+set -9 44 3 minecraft:glowstone
+set -9 42 3 minecraft:calibrated_sculk_sensor[facing=west]
+fill -8 45 4 -8 63 4 minecraft:air
+set -8 49 4 minecraft:calibrated_sculk_sensor[facing=west]
+fill -3 10 2 0 10 2 minecraft:air
+set -4 10 2 minecraft:glowstone
+set -2 10 2 minecraft:stone_brick_slab[type=top]
+fill -4 12 2 -1 12 2 minecraft:air
+set 0 12 2 minecraft:glowstone
+set -2 12 2 minecraft:stone_brick_slab[type=top]
+fill -4 20 3 -4 20 6 minecraft:air
+set -4 20 2 minecraft:glowstone
+set -4 20 4 minecraft:stone_brick_slab[type=top]
+fill -4 22 2 -4 22 5 minecraft:air
+set -4 22 6 minecraft:glowstone
+set -4 22 4 minecraft:stone_brick_slab[type=top]
+fill -3 31 3 -3 34 3 minecraft:air
+set -3 30 3 minecraft:glowstone
+set -3 32 3 minecraft:stone_brick_slab[type=top]
+fill -3 40 3 -3 43 3 minecraft:air
+set -3 44 3 minecraft:glowstone
+set -3 42 3 minecraft:stone_brick_slab[type=top]
+fill -2 45 4 -2 63 4 minecraft:air
+set -2 49 4 minecraft:stone_brick_slab[type=top]
+fill 3 10 2 6 10 2 minecraft:air
+set 2 10 2 minecraft:glowstone
+set 4 10 2 minecraft:smooth_stone_slab[type=bottom]
+fill 2 12 2 5 12 2 minecraft:air
+set 6 12 2 minecraft:glowstone
+set 4 12 2 minecraft:smooth_stone_slab[type=bottom]
+fill 2 20 3 2 20 6 minecraft:air
+set 2 20 2 minecraft:glowstone
+set 2 20 4 minecraft:smooth_stone_slab[type=bottom]
+fill 2 22 2 2 22 5 minecraft:air
+set 2 22 6 minecraft:glowstone
+set 2 22 4 minecraft:smooth_stone_slab[type=bottom]
+fill 3 31 3 3 34 3 minecraft:air
+set 3 30 3 minecraft:glowstone
+set 3 32 3 minecraft:smooth_stone_slab[type=bottom]
+fill 3 40 3 3 43 3 minecraft:air
+set 3 44 3 minecraft:glowstone
+set 3 42 3 minecraft:smooth_stone_slab[type=bottom]
+fill 4 45 4 4 63 4 minecraft:air
+set 4 49 4 minecraft:smooth_stone_slab[type=bottom]
+fill 9 10 2 12 10 2 minecraft:air
+set 8 10 2 minecraft:glowstone
+set 10 10 2 minecraft:oak_fence
+fill 8 12 2 11 12 2 minecraft:air
+set 12 12 2 minecraft:glowstone
+set 10 12 2 minecraft:oak_fence
+fill 8 20 3 8 20 6 minecraft:air
+set 8 20 2 minecraft:glowstone
+set 8 20 4 minecraft:oak_fence
+fill 8 22 2 8 22 5 minecraft:air
+set 8 22 6 minecraft:glowstone
+set 8 22 4 minecraft:oak_fence
+fill 9 31 3 9 34 3 minecraft:air
+set 9 30 3 minecraft:glowstone
+set 9 32 3 minecraft:oak_fence
+fill 9 40 3 9 43 3 minecraft:air
+set 9 44 3 minecraft:glowstone
+set 9 42 3 minecraft:oak_fence
+fill 10 45 4 10 63 4 minecraft:air
+set 10 49 4 minecraft:oak_fence
+fill 15 10 2 18 10 2 minecraft:air
+set 14 10 2 minecraft:glowstone
+set 16 10 2 minecraft:glass_pane
+fill 14 12 2 17 12 2 minecraft:air
+set 18 12 2 minecraft:glowstone
+set 16 12 2 minecraft:glass_pane
+fill 14 20 3 14 20 6 minecraft:air
+set 14 20 2 minecraft:glowstone
+set 14 20 4 minecraft:glass_pane
+fill 14 22 2 14 22 5 minecraft:air
+set 14 22 6 minecraft:glowstone
+set 14 22 4 minecraft:glass_pane
+fill 15 31 3 15 34 3 minecraft:air
+set 15 30 3 minecraft:glowstone
+set 15 32 3 minecraft:glass_pane
+fill 15 40 3 15 43 3 minecraft:air
+set 15 44 3 minecraft:glowstone
+set 15 42 3 minecraft:glass_pane
+fill 16 45 4 16 63 4 minecraft:air
+set 16 49 4 minecraft:glass_pane
+fill 21 10 2 24 10 2 minecraft:air
+set 20 10 2 minecraft:glowstone
+set 22 10 2 minecraft:chest
+fill 20 12 2 23 12 2 minecraft:air
+set 24 12 2 minecraft:glowstone
+set 22 12 2 minecraft:chest
+fill 20 20 3 20 20 6 minecraft:air
+set 20 20 2 minecraft:glowstone
+set 20 20 4 minecraft:chest
+fill 20 22 2 20 22 5 minecraft:air
+set 20 22 6 minecraft:glowstone
+set 20 22 4 minecraft:chest
+fill 21 31 3 21 34 3 minecraft:air
+set 21 30 3 minecraft:glowstone
+set 21 32 3 minecraft:chest
+fill 21 40 3 21 43 3 minecraft:air
+set 21 44 3 minecraft:glowstone
+set 21 42 3 minecraft:chest
+fill 22 45 4 22 63 4 minecraft:air
+set 22 49 4 minecraft:chest
+fill 27 10 2 30 10 2 minecraft:air
+set 26 10 2 minecraft:glowstone
+set 28 10 2 minecraft:cactus
+fill 26 12 2 29 12 2 minecraft:air
+set 30 12 2 minecraft:glowstone
+set 28 12 2 minecraft:cactus
+fill 26 20 3 26 20 6 minecraft:air
+set 26 20 2 minecraft:glowstone
+set 26 20 4 minecraft:cactus
+fill 26 22 2 26 22 5 minecraft:air
+set 26 22 6 minecraft:glowstone
+set 26 22 4 minecraft:cactus
+fill 27 31 3 27 34 3 minecraft:air
+set 27 30 3 minecraft:glowstone
+set 27 32 3 minecraft:cactus
+fill 27 40 3 27 43 3 minecraft:air
+set 27 44 3 minecraft:glowstone
+set 27 42 3 minecraft:cactus
+fill 28 45 4 28 63 4 minecraft:air
+set 28 49 4 minecraft:cactus
+fill -15 10 8 -12 10 8 minecraft:air
+set -16 10 8 minecraft:glowstone
+set -14 10 8 minecraft:soul_sand
+fill -16 12 8 -13 12 8 minecraft:air
+set -12 12 8 minecraft:glowstone
+set -14 12 8 minecraft:soul_sand
+fill -16 20 9 -16 20 12 minecraft:air
+set -16 20 8 minecraft:glowstone
+set -16 20 10 minecraft:soul_sand
+fill -16 22 8 -16 22 11 minecraft:air
+set -16 22 12 minecraft:glowstone
+set -16 22 10 minecraft:soul_sand
+fill -15 31 9 -15 34 9 minecraft:air
+set -15 30 9 minecraft:glowstone
+set -15 32 9 minecraft:soul_sand
+fill -15 40 9 -15 43 9 minecraft:air
+set -15 44 9 minecraft:glowstone
+set -15 42 9 minecraft:soul_sand
+fill -14 45 10 -14 63 10 minecraft:air
+set -14 49 10 minecraft:soul_sand
+fill -9 10 8 -6 10 8 minecraft:air
+set -10 10 8 minecraft:glowstone
+set -8 10 8 minecraft:mud
+fill -10 12 8 -7 12 8 minecraft:air
+set -6 12 8 minecraft:glowstone
+set -8 12 8 minecraft:mud
+fill -10 20 9 -10 20 12 minecraft:air
+set -10 20 8 minecraft:glowstone
+set -10 20 10 minecraft:mud
+fill -10 22 8 -10 22 11 minecraft:air
+set -10 22 12 minecraft:glowstone
+set -10 22 10 minecraft:mud
+fill -9 31 9 -9 34 9 minecraft:air
+set -9 30 9 minecraft:glowstone
+set -9 32 9 minecraft:mud
+fill -9 40 9 -9 43 9 minecraft:air
+set -9 44 9 minecraft:glowstone
+set -9 42 9 minecraft:mud
+fill -8 45 10 -8 63 10 minecraft:air
+set -8 49 10 minecraft:mud
+fill -3 10 8 0 10 8 minecraft:air
+set -4 10 8 minecraft:glowstone
+set -2 10 8 minecraft:honey_block
+fill -4 12 8 -1 12 8 minecraft:air
+set 0 12 8 minecraft:glowstone
+set -2 12 8 minecraft:honey_block
+fill -4 20 9 -4 20 12 minecraft:air
+set -4 20 8 minecraft:glowstone
+set -4 20 10 minecraft:honey_block
+fill -4 22 8 -4 22 11 minecraft:air
+set -4 22 12 minecraft:glowstone
+set -4 22 10 minecraft:honey_block
+fill -3 31 9 -3 34 9 minecraft:air
+set -3 30 9 minecraft:glowstone
+set -3 32 9 minecraft:honey_block
+fill -3 40 9 -3 43 9 minecraft:air
+set -3 44 9 minecraft:glowstone
+set -3 42 9 minecraft:honey_block
+fill -2 45 10 -2 63 10 minecraft:air
+set -2 49 10 minecraft:honey_block
+fill 3 10 8 6 10 8 minecraft:air
+set 2 10 8 minecraft:glowstone
+set 4 10 8 minecraft:piston_head[facing=up]
+fill 2 12 8 5 12 8 minecraft:air
+set 6 12 8 minecraft:glowstone
+set 4 12 8 minecraft:piston_head[facing=up]
+fill 2 20 9 2 20 12 minecraft:air
+set 2 20 8 minecraft:glowstone
+set 2 20 10 minecraft:piston_head[facing=up]
+fill 2 22 8 2 22 11 minecraft:air
+set 2 22 12 minecraft:glowstone
+set 2 22 10 minecraft:piston_head[facing=up]
+fill 3 31 9 3 34 9 minecraft:air
+set 3 30 9 minecraft:glowstone
+set 3 32 9 minecraft:piston_head[facing=up]
+fill 3 40 9 3 43 9 minecraft:air
+set 3 44 9 minecraft:glowstone
+set 3 42 9 minecraft:piston_head[facing=up]
+fill 4 45 10 4 63 10 minecraft:air
+set 4 49 10 minecraft:piston_head[facing=up]
+light -1 -1 1 1
+set -14 10 -16 minecraft:oak_slab[type=double]
+set -15 32 -15 minecraft:oak_slab[type=double]
+set -14 49 -14 minecraft:oak_slab[type=double]
+set -8 10 -16 minecraft:snow[layers=4]
+set -9 32 -15 minecraft:snow[layers=4]
+set -8 49 -14 minecraft:snow[layers=4]
+set 10 10 -16 minecraft:oak_shelf[facing=south]
+set 9 32 -15 minecraft:oak_shelf[facing=south]
+set 10 49 -14 minecraft:oak_shelf[facing=south]
+set -14 10 -10 minecraft:snow[layers=3]
+set -15 32 -9 minecraft:snow[layers=3]
+set -14 49 -8 minecraft:snow[layers=3]
+set 4 10 -10 minecraft:lectern[facing=east]
+set 3 32 -9 minecraft:lectern[facing=east]
+set 4 49 -8 minecraft:lectern[facing=east]
+set 22 10 -10 minecraft:oak_slab[type=bottom]
+set 21 32 -9 minecraft:oak_slab[type=bottom]
+set 22 49 -8 minecraft:oak_slab[type=bottom]
+run
+# Water, leaves and other blocks that filter light; glass and other transparent blocks
+dimension filters -64 384 sky
+chunks -1 -1 1 1
+fill -16 -64 -16 31 0 31 minecraft:stone
+fill -10 -10 -10 10 0 10 minecraft:water
+set 0 -10 0 minecraft:sea_lantern
+set 5 -10 5 minecraft:glowstone
+fill -15 20 -15 15 24 15 minecraft:oak_leaves[persistent=true]
+fill 16 10 16 31 10 31 minecraft:glass
+fill 16 12 -16 31 12 -1 minecraft:tinted_glass
+fill -16 14 16 -1 14 31 minecraft:ice
+fill -16 8 -16 -11 8 -11 minecraft:cobweb
+fill 20 2 -10 25 6 -5 minecraft:slime_block
+fill -16 2 20 -10 4 26 minecraft:spruce_leaves[persistent=true,waterlogged=true]
+fill 26 1 26 31 30 31 minecraft:bubble_column
+light -1 -1 1 1
+fill -5 20 -5 5 24 5 minecraft:air
+run
+fill 11 -5 11 14 0 14 minecraft:water
+run
+fill 16 10 16 31 10 31 minecraft:white_stained_glass
+run
+fill 16 12 -16 31 12 -1 minecraft:glass
+run
+set 0 -10 0 minecraft:water
+run
+# Sections filling and emptying, and the top and bottom of the world
+dimension empty -64 384 sky
+chunks -1 -1 1 1
+light -1 -1 1 1
+set 0 200 0 minecraft:stone
+run
+set 0 200 0 minecraft:air
+run
+set 5 319 5 minecraft:torch
+run
+set 5 -64 5 minecraft:glowstone
+run
+set 15 100 15 minecraft:stone
+set 16 100 16 minecraft:glowstone
+run
+set 5 -64 5 minecraft:air
+set 5 319 5 minecraft:air
+run
+fill -16 47 -16 31 48 31 minecraft:stone
+run
+set 15 100 15 minecraft:air
+set 16 100 16 minecraft:air
+run
+fill -16 -64 -16 31 -64 31 minecraft:stone
+run
+fill -16 47 -16 31 48 31 minecraft:air
+run
+fill -16 319 -16 31 319 31 minecraft:stone
+run
+fill 0 -64 0 15 -64 15 minecraft:air
+run
+# The nether: no sky light
+dimension nether 0 256 nosky
+chunks -1 -1 1 1
+fill -16 0 -16 31 0 31 minecraft:bedrock
+fill -16 1 -16 31 30 31 minecraft:netherrack
+fill -16 31 -16 31 31 31 minecraft:lava
+fill -16 100 -16 31 126 31 minecraft:netherrack
+fill -16 127 -16 31 127 31 minecraft:bedrock
+fill -3 95 -3 3 99 3 minecraft:glowstone
+set 20 32 20 minecraft:soul_fire
+light -1 -1 1 1
+fill -16 31 -16 0 31 0 minecraft:netherrack
+run
+fill -3 95 -3 3 99 3 minecraft:air
+run
+set 10 255 10 minecraft:glowstone
+run
+set 10 0 10 minecraft:glowstone
+run
+fill -16 31 -16 0 31 0 minecraft:air
+run
+# The end: no sky light
+dimension end 0 256 nosky
+chunks -1 -1 1 1
+fill -12 50 -12 27 60 27 minecraft:end_stone
+set 5 61 5 minecraft:end_rod
+set 6 61 6 minecraft:end_gateway
+light -1 -1 1 1
+fill 0 55 0 10 60 10 minecraft:air
+run
+set 5 61 5 minecraft:air
+run
+# Saving and loading: unloaded chunks, queued light, retained data and lighted chunks
+dimension reload -64 384 sky
+chunks -1 -1 1 1
+fill -16 -64 -16 31 -64 31 minecraft:bedrock
+fill -16 -63 -16 31 -2 31 minecraft:stone
+fill -16 -1 -16 31 0 31 minecraft:dirt
+fill -16 1 -16 31 1 31 minecraft:grass_block
+fill -5 2 -5 20 8 20 minecraft:stone
+fill -3 3 -3 18 6 18 minecraft:air
+set 2 3 2 minecraft:torch
+set 16 4 16 minecraft:glowstone
+light -1 -1 1 1
+unload 0 0
+run
+set 16 3 2 minecraft:glowstone
+run
+load 0 0
+sources 0 0 0 0
+sections 0 0 0 0
+run
+enable 0 0 0 0 true
+run
+set 2 3 2 minecraft:air
+run
+unload 1 1
+unload 0 1
+run
+load 1 1
+load 0 1
+sections 1 1 1 1
+sections 0 1 0 1
+run
+enable 0 1 1 1 true
+run
+set 16 4 16 minecraft:air
+run
+unload -1 -1
+load -1 -1
+run
+sources -1 -1 -1 -1
+sections -1 -1 -1 -1
+run
+enable -1 -1 -1 -1 false
+propagate -1 -1 -1 -1
+run
+# Chunks lit one at a time while their neighbours are not initialized yet
+dimension order -64 384 sky
+chunks -1 -1 1 1
+fill -16 -64 -16 31 -64 31 minecraft:bedrock
+fill -16 -63 -16 31 -2 31 minecraft:stone
+fill -16 -1 -16 31 0 31 minecraft:dirt
+fill -16 1 -16 31 1 31 minecraft:grass_block
+fill -16 10 -16 31 12 31 minecraft:stone
+fill -4 10 -4 4 12 4 minecraft:air
+set 0 5 0 minecraft:glowstone
+light 0 0 0 0
+light 1 1 1 1
+sources -1 -1 1 -1
+sections -1 -1 1 -1
+run
+enable -1 -1 1 -1 false
+propagate 1 -1 1 -1
+propagate -1 -1 0 -1
+run
+light -1 0 -1 1
+light 1 0 1 0
+propagate 0 1 0 1
+run
+# Terrain from our world generation (seed 0)
+dimension worldgen -64 384 sky
+generate 0 -1 -1 1 1
+light -1 -1 1 1
+fill 8 -40 8 8 200 8 minecraft:air
+run
+set 0 -50 0 minecraft:torch
+set 20 -30 -5 minecraft:glowstone
+run
+fill -16 60 -16 31 60 31 minecraft:glass
+run
+dimension worldgen_caves -64 384 sky
+generate 0 -33 -21 -31 -19
+light -33 -21 -31 -19
+fill -520 -60 -330 -500 20 -310 minecraft:air
+run

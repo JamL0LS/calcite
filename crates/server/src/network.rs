@@ -1,0 +1,114 @@
+use std::io;
+use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr, ToSocketAddrs};
+use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
+use std::time::Duration;
+
+use socket2::{Domain, Protocol, Socket, Type};
+use tokio::net::TcpListener;
+
+use crate::connection;
+use crate::log;
+use crate::messages::EventSender;
+use crate::registry_sync::RegistrySync;
+use crate::server_key::ServerKey;
+use crate::services::Services;
+use crate::status::StatusBoard;
+
+pub struct LiveFlags {
+    pub replies_to_status: AtomicBool,
+    pub accepts_transfers: AtomicBool,
+}
+
+impl LiveFlags {
+    pub fn replies_to_status(&self) -> bool {
+        self.replies_to_status.load(Ordering::Relaxed)
+    }
+
+    pub fn accepts_transfers(&self) -> bool {
+        self.accepts_transfers.load(Ordering::Relaxed)
+    }
+}
+
+pub struct NetworkState {
+    pub replies: Arc<StatusBoard>,
+    pub live: Arc<LiveFlags>,
+    pub online_mode: bool,
+    pub prevent_proxy_connections: bool,
+    pub key: ServerKey,
+    pub services: Arc<Services>,
+    pub log_ips: bool,
+    pub read_timeout: Duration,
+    pub rate_limit: i32,
+    pub sync: Arc<RegistrySync>,
+    pub events: EventSender,
+    pub open: Arc<AtomicUsize>,
+    pub notifier: crate::management::Notifier,
+}
+
+pub async fn accept(listener: TcpListener, state: Arc<NetworkState>) {
+    let mut next_id = 0;
+    loop {
+        match listener.accept().await {
+            Ok((stream, address)) => {
+                state.open.fetch_add(1, Ordering::Relaxed);
+                tokio::spawn(connection::run(
+                    stream,
+                    java_peer(address),
+                    next_id,
+                    Arc::clone(&state),
+                ));
+                next_id += 1;
+            }
+            Err(error) => log::warn(&format!("Failed to accept a connection: {error}")),
+        }
+    }
+}
+
+pub fn java_peer(address: SocketAddr) -> SocketAddr {
+    match address {
+        SocketAddr::V6(v6) => match v6.ip().to_ipv4_mapped() {
+            Some(ip) => SocketAddr::new(IpAddr::V4(ip), v6.port()),
+            None => address,
+        },
+        SocketAddr::V4(_) => address,
+    }
+}
+
+pub fn bind(server_ip: &str, port: i32, backlog: i32) -> io::Result<TcpListener> {
+    let port = u16::try_from(port).map_err(|_| {
+        io::Error::new(
+            io::ErrorKind::InvalidInput,
+            format!("port out of range:{port}"),
+        )
+    })?;
+    if !server_ip.is_empty() {
+        let address = (server_ip, port).to_socket_addrs()?.next().ok_or_else(|| {
+            io::Error::new(
+                io::ErrorKind::NotFound,
+                format!("{server_ip}: unknown host"),
+            )
+        })?;
+        return listen(address, backlog);
+    }
+    listen(SocketAddr::from((Ipv6Addr::UNSPECIFIED, port)), backlog)
+        .or_else(|_| listen(SocketAddr::from((Ipv4Addr::UNSPECIFIED, port)), backlog))
+}
+
+fn listen(address: SocketAddr, backlog: i32) -> io::Result<TcpListener> {
+    let socket = Socket::new(
+        Domain::for_address(address),
+        Type::STREAM,
+        Some(Protocol::TCP),
+    )?;
+    if address.is_ipv6() {
+        socket.set_only_v6(false)?;
+    }
+    if cfg!(unix) {
+        socket.set_reuse_address(true)?;
+    }
+    socket.set_nonblocking(true)?;
+    socket.bind(&address.into())?;
+    socket.listen(backlog)?;
+    TcpListener::from_std(socket.into())
+}

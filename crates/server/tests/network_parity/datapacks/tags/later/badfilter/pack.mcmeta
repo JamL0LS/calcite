@@ -1,0 +1,14 @@
+{
+  "pack": {
+    "description": "A filter that is not a pattern",
+    "min_format": 121,
+    "max_format": 121
+  },
+  "filter": {
+    "block": [
+      {
+        "path": "("
+      }
+    ]
+  }
+}

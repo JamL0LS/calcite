@@ -1,0 +1,83 @@
+use crate::outbox::Outbox;
+use calcite_protocol::play::{self, Border, SpawnInfo};
+use calcite_protocol::EncodeError;
+
+
+use super::combat::DeathPlace;
+use super::join::{pack_block_position, spawn_position};
+use crate::game::clocks::clock_updates;
+use crate::game::{Shared, send};
+use crate::messages::{Command, internal_exception};
+use crate::world::World;
+
+const START_RAINING: u8 = 1;
+const RAIN_LEVEL: u8 = 7;
+const THUNDER_LEVEL: u8 = 8;
+const LEVEL_CHUNKS_LOAD_START: u8 = 13;
+const ENCODER_EXCEPTION: &str = "io.netty.handler.codec.EncoderException";
+
+pub fn send_spawn_packet(commands: &Outbox, packet: Result<Vec<u8>, EncodeError>, name: &str) {
+    match packet {
+        Ok(packet) => send(commands, packet),
+        Err(EncodeError::UnregisteredHolder) => {
+            let reason = internal_exception(&format!("{ENCODER_EXCEPTION}: Failed to encode packet 'clientbound/minecraft:{name}'"));
+            let _ = commands.send(Command::Disconnect(reason));
+        }
+        Err(error) => panic!("level names fit a packet, but it failed with {error:?}"),
+    }
+}
+
+pub fn common_spawn_info<'a>(
+    world: &'a World,
+    level: usize,
+    (game_mode, previous_game_mode): (u8, Option<i32>),
+    last_death: Option<&'a DeathPlace>,
+    portal_cooldown: i32,
+) -> SpawnInfo<'a> {
+    let entered = &world.levels[level];
+    SpawnInfo {
+        dimension_type: entered.type_id,
+        dimension: &entered.name,
+        hashed_seed: world.hashed_seed,
+        game_type: i32::from(game_mode),
+        previous_game_type: previous_game_mode,
+        is_debug: world.is_debug,
+        is_flat: world.is_flat,
+        last_death: last_death.map(|place| {
+            let [x, y, z] = place.position;
+            (place.dimension.as_str(), pack_block_position(x, y, z))
+        }),
+        portal_cooldown,
+        sea_level: entered.sea_level,
+    }
+}
+
+pub fn send_level_info(commands: &Outbox, shared: &Shared, level: usize) {
+    let world = &shared.world;
+    let border = &world.levels[level].border;
+    let (center_x, center_z) = border.center();
+    send(
+        commands,
+        play::initialize_border(&Border {
+            center_x,
+            center_z,
+            size: border.size(),
+            lerp_target: border.lerp_target(),
+            lerp_time: border.lerp_time(),
+            absolute_max_size: border.absolute_max_size(),
+            warning_blocks: border.warning_blocks(),
+            warning_time: border.warning_time(),
+        }),
+    );
+    send(commands, play::set_time(world.data.game_time, &clock_updates(world)));
+    send(commands, spawn_position(&world.respawn_data));
+    let sky = &world.levels[level].weather;
+    if sky.is_raining() {
+        send(commands, play::game_event(START_RAINING, 0.0));
+        send(commands, play::game_event(RAIN_LEVEL, sky.rain_level()));
+        send(commands, play::game_event(THUNDER_LEVEL, sky.thunder_level()));
+    }
+    send(commands, play::game_event(LEVEL_CHUNKS_LOAD_START, 0.0));
+    send(commands, shared.tick_rate.state_packet());
+    send(commands, shared.tick_rate.step_packet());
+}

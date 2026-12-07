@@ -1,0 +1,13 @@
+{
+  "criteria": {
+    "stripped": {
+      "trigger": "minecraft:player_sheared_equipment"
+    }
+  },
+  "display": {
+    "icon": "minecraft:shears",
+    "title": "Stripped",
+    "description": "Shears any equipment off a mob",
+    "background": "minecraft:gui/advancements/backgrounds/stone"
+  }
+}

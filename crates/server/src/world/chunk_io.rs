@@ -1,0 +1,233 @@
+use std::collections::HashMap;
+use std::path::PathBuf;
+use std::sync::Arc;
+use std::sync::mpsc::{Receiver, Sender, channel};
+use std::thread::{self, JoinHandle};
+use std::time::Duration;
+
+use calcite_data::DimensionType;
+use calcite_nbt::Compound;
+use calcite_world::{Chunk, ChunkStorage, ReadFailure, SavedParts, serialize};
+
+use super::chunk_report::{ChunkReporter, Storage};
+use super::loader::{Read, Request};
+use super::region_log::{log_header_problem, log_stream_problem};
+use super::workers::Work;
+use super::proto::{Proto, serialize_proto};
+use crate::log::{self, IO_THREAD};
+use crate::nbt_strings;
+
+pub enum Payload {
+    Full { chunk: Arc<Chunk>, parts: SavedParts },
+    Proto(Box<Proto>, Compound),
+}
+
+pub struct SaveJob {
+    pub level: usize,
+    pub pos: (i32, i32),
+    pub payload: Payload,
+    pub game_time: i64,
+}
+
+pub struct EntityRead {
+    pub level: usize,
+    pub pos: (i32, i32),
+    pub nbt: Result<Option<Compound>, String>,
+}
+
+enum Message {
+    Read(Request),
+    Save(SaveJob),
+    ReadEntities(usize, (i32, i32)),
+    SaveEntities(usize, (i32, i32), Option<Compound>),
+    Flush(Sender<()>),
+    Scan(usize, (i32, i32), Sender<Scanned>),
+    Stop,
+}
+
+pub type Scanned = Result<Option<Compound>, String>;
+
+#[derive(Clone)]
+pub struct IoHandle(Sender<Message>);
+
+impl IoHandle {
+    pub fn read(&self, request: Request) {
+        let _ = self.0.send(Message::Read(request));
+    }
+
+    pub fn scan(&self, level: usize, pos: (i32, i32)) -> Scanned {
+        let (reply, answer) = channel();
+        self.0.send(Message::Scan(level, pos, reply)).map_err(|_| "the chunk IO thread has stopped".to_owned())?;
+        answer.recv().map_err(|_| "the chunk IO thread has stopped".to_owned())?
+    }
+}
+
+pub struct LevelFiles {
+    pub regions: PathBuf,
+    pub entities: PathBuf,
+    pub dimension_type: &'static DimensionType,
+    pub reporter: ChunkReporter,
+}
+
+pub struct ChunkIo {
+    jobs: Option<Sender<Message>>,
+    entity_reads: Receiver<EntityRead>,
+    thread: Option<JoinHandle<()>>,
+}
+
+impl ChunkIo {
+    pub fn start(levels: Vec<LevelFiles>, reads: Sender<Work>) -> std::io::Result<ChunkIo> {
+        let (jobs, waiting) = channel();
+        let (entities, entity_reads) = channel();
+        let thread = thread::Builder::new()
+            .name("Chunk IO".to_owned())
+            .spawn(move || work(&waiting, &levels, &reads, &entities))?;
+        Ok(ChunkIo {
+            jobs: Some(jobs),
+            entity_reads,
+            thread: Some(thread),
+        })
+    }
+
+    pub fn handle(&self) -> Option<IoHandle> {
+        self.jobs.clone().map(IoHandle)
+    }
+
+    pub fn save(&self, job: SaveJob) {
+        if let Some(jobs) = &self.jobs {
+            let _ = jobs.send(Message::Save(job));
+        }
+    }
+
+    pub fn read_entities(&self, level: usize, pos: (i32, i32)) {
+        if let Some(jobs) = &self.jobs {
+            let _ = jobs.send(Message::ReadEntities(level, pos));
+        }
+    }
+
+    pub fn save_entities(&self, level: usize, pos: (i32, i32), tag: Option<Compound>) {
+        if let Some(jobs) = &self.jobs {
+            let _ = jobs.send(Message::SaveEntities(level, pos, tag));
+        }
+    }
+
+    pub fn entity_reads(&self) -> impl Iterator<Item = EntityRead> + '_ {
+        self.entity_reads.try_iter()
+    }
+
+    pub fn next_entity_read(&self, timeout: Duration) -> Option<EntityRead> {
+        self.entity_reads.recv_timeout(timeout).ok()
+    }
+
+    pub fn flush(&self) {
+        let Some(jobs) = &self.jobs else {
+            return;
+        };
+        let (done, finished) = channel();
+        if jobs.send(Message::Flush(done)).is_ok() {
+            let _ = finished.recv();
+        }
+    }
+
+    pub fn close(&mut self) {
+        if let Some(jobs) = self.jobs.take() {
+            let _ = jobs.send(Message::Stop);
+        }
+        if let Some(thread) = self.thread.take() {
+            let _ = thread.join();
+        }
+    }
+}
+
+fn work(waiting: &Receiver<Message>, levels: &[LevelFiles], reads: &Sender<Work>, entity_reads: &Sender<EntityRead>) {
+    let mut storages: HashMap<usize, ChunkStorage> = HashMap::new();
+    let mut entity_storages: HashMap<usize, ChunkStorage> = HashMap::new();
+    for message in waiting {
+        match message {
+            Message::Read(request) => {
+                let files = &levels[request.level];
+                let storage = storages.entry(request.level).or_insert_with(|| ChunkStorage::reporting(files.regions.clone()));
+                let nbt = loaded(storage, (request.x, request.z));
+                let _ = reads.send(Work::Parse(Read { request, nbt }));
+            }
+            Message::Save(job) => {
+                let LevelFiles { regions, dimension_type, reporter, .. } = &levels[job.level];
+                let storage = storages.entry(job.level).or_insert_with(|| ChunkStorage::reporting(regions.clone()));
+                let (x, z) = job.pos;
+                let tag = match job.payload {
+                    Payload::Full { chunk, parts } => serialize(&chunk, dimension_type, parts, job.game_time),
+                    Payload::Proto(proto, structures) => serialize_proto(&proto, structures, dimension_type, job.game_time),
+                };
+                let written = storage.write(x, z, &tag);
+                log_header_problems(storage);
+                if let Err(error) = written {
+                    log::error_from(IO_THREAD, &format!("Failed to store chunk [{x}, {z}]\n{error}"));
+                    reporter.save_failed(IO_THREAD, Storage::Chunk, (x, z), &error);
+                }
+                nbt_strings::report_from_io(&storage.take_oversized());
+            }
+            Message::ReadEntities(level, (x, z)) => {
+                let storage = entity_storages.entry(level).or_insert_with(|| ChunkStorage::reporting(levels[level].entities.clone()));
+                let _ = entity_reads.send(EntityRead { level, pos: (x, z), nbt: loaded(storage, (x, z)) });
+            }
+            Message::SaveEntities(level, (x, z), tag) => {
+                let storage = entity_storages.entry(level).or_insert_with(|| ChunkStorage::reporting(levels[level].entities.clone()));
+                let written = match tag {
+                    Some(tag) => storage.write(x, z, &tag),
+                    None => storage.clear(x, z),
+                };
+                log_header_problems(storage);
+                nbt_strings::report_from_io(&storage.take_oversized());
+                if let Err(error) = written {
+                    log::error_from(IO_THREAD, &format!("Failed to store chunk [{x}, {z}]\n{error}"));
+                    log::error_from(IO_THREAD, &format!("Failed to store entity chunk [{x}, {z}]\n{error}"));
+                    levels[level].reporter.save_failed(IO_THREAD, Storage::Entities, (x, z), &error);
+                }
+            }
+            Message::Flush(done) => {
+                let _ = done.send(());
+            }
+            Message::Scan(level, (x, z), reply) => {
+                let storage = storages.entry(level).or_insert_with(|| ChunkStorage::reporting(levels[level].regions.clone()));
+                let _ = reply.send(read(storage, (x, z)));
+            }
+            Message::Stop => break,
+        }
+    }
+    for storage in storages.values_mut().chain(entity_storages.values_mut()) {
+        log_header_problems(storage);
+        if let Err(error) = storage.close() {
+            log::error(&format!("Failed to close a region file\n{error}"));
+        }
+    }
+}
+
+fn loaded(storage: &mut ChunkStorage, (x, z): (i32, i32)) -> Result<Option<Compound>, String> {
+    let nbt = read(storage, (x, z));
+    if let Err(error) = &nbt {
+        log::warn_from(IO_THREAD, &format!("Failed to read chunk [{x}, {z}]\n{error}"));
+    }
+    nbt
+}
+
+fn read(storage: &mut ChunkStorage, pos: (i32, i32)) -> Result<Option<Compound>, String> {
+    let read = storage.read_checked(pos.0, pos.1);
+    log_header_problems(storage);
+    if storage.take_mixed_streams() {
+        log::warn_from(IO_THREAD, "Chunk has both internal and external streams");
+    }
+    match read {
+        Ok(chunk) => Ok(chunk),
+        Err(ReadFailure::Stream(error)) => {
+            log_stream_problem(IO_THREAD, pos, &error);
+            Ok(None)
+        }
+        Err(ReadFailure::Broken(error)) => Err(error),
+    }
+}
+
+fn log_header_problems(storage: &mut ChunkStorage) {
+    for (path, problem) in storage.take_header_problems() {
+        log_header_problem(IO_THREAD, &path, &problem);
+    }
+}

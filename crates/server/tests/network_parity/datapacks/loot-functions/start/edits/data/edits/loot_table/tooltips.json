@@ -1,0 +1,18 @@
+{
+  "random_sequence": "edits:tooltips",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond_sword",
+          "modifier": [
+            { "type": "minecraft:toggle_tooltips", "toggles": { "minecraft:damage": false, "unbreakable": false } },
+            { "type": "minecraft:toggle_tooltips", "toggles": { "minecraft:damage": true, "minecraft:enchantments": false } }
+          ]
+        }
+      ]
+    }
+  ]
+}

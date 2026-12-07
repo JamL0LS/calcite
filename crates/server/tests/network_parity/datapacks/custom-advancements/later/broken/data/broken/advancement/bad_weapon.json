@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:killed_by_arrow",
+      "conditions": {
+        "fired_from_weapon": {
+          "count": {
+            "min": 3,
+            "max": 1
+          }
+        }
+      }
+    }
+  }
+}

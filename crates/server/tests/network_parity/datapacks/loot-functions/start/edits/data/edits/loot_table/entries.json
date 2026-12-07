@@ -1,0 +1,46 @@
+{
+  "random_sequence": "edits:entries",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:group",
+          "children": [
+            { "type": "minecraft:item", "name": "minecraft:stone" },
+            { "type": "minecraft:item", "name": "minecraft:dirt", "condition": { "type": "minecraft:weather_check", "raining": true } },
+            { "type": "minecraft:item", "name": "minecraft:sand", "condition": { "type": "minecraft:weather_check", "raining": false, "thundering": false } }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:sequence",
+          "children": [
+            { "type": "minecraft:item", "name": "minecraft:apple", "condition": { "type": "minecraft:int_value_check", "value": { "type": "minecraft:uniform", "min": 1, "max": 6 }, "test": { "min": 2 } } },
+            { "type": "minecraft:item", "name": "minecraft:bread", "condition": { "type": "minecraft:float_value_check", "value": 0.5, "test": { "min": 0.25, "max": { "type": "minecraft:uniform", "min": 0.0, "max": 1.0 } } } },
+            { "type": "minecraft:item", "name": "minecraft:carrot", "condition": { "type": "minecraft:int_value_check", "value": 3, "test": 3 } },
+            { "type": "minecraft:item", "name": "minecraft:potato", "condition": { "type": "minecraft:enchantment_active_check", "active": true } },
+            { "type": "minecraft:item", "name": "minecraft:beetroot" }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 2,
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            { "type": "minecraft:sequence", "children": [], "condition": { "type": "minecraft:float_value_check", "value": { "type": "minecraft:uniform", "min": 0.0, "max": 1.0 }, "test": {} } },
+            { "type": "minecraft:item", "name": "minecraft:gold_ingot" }
+          ]
+        },
+        { "type": "minecraft:group", "children": [ { "type": "minecraft:item", "name": "minecraft:iron_ingot", "weight": 3 } ], "modifier": { "type": "minecraft:set_count", "count": 2 } }
+      ]
+    }
+  ]
+}

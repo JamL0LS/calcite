@@ -1,0 +1,125 @@
+{
+  "sea_level": 63,
+  "disable_mob_generation": false,
+  "legacy_random_source": false,
+  "noise": {
+    "min_y": -64,
+    "height": 384
+  },
+  "default_block": "minecraft:stone",
+  "default_fluid": "minecraft:water",
+  "material_rule": "minecraft:overworld",
+  "spawn_target": [],
+  "noise_router": {
+    "temperature": {
+      "type": "minecraft:pow",
+      "base": {
+        "type": "minecraft:abs",
+        "input": "minecraft:overworld/continents"
+      },
+      "exponent": 0.5
+    },
+    "vegetation": {
+      "type": "minecraft:pow",
+      "base": "minecraft:overworld/continents",
+      "exponent": 2
+    },
+    "continents": {
+      "type": "minecraft:pow",
+      "base": "minecraft:overworld/continents",
+      "exponent": 3
+    },
+    "erosion": {
+      "type": "minecraft:pow",
+      "base": {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:abs",
+          "input": "minecraft:overworld/continents"
+        },
+        "right": 0.1
+      },
+      "exponent": -2
+    },
+    "depth": {
+      "type": "minecraft:pow",
+      "base": {
+        "type": "minecraft:abs",
+        "input": "minecraft:overworld/erosion"
+      },
+      "exponent": 1.7
+    },
+    "ridges": {
+      "type": "minecraft:pow",
+      "base": 2.0,
+      "exponent": "minecraft:overworld/continents"
+    },
+    "chunk_surface_level": {
+      "type": "minecraft:pow",
+      "base": {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:abs",
+          "input": "minecraft:overworld/continents"
+        },
+        "right": 0.1
+      },
+      "exponent": "minecraft:overworld/erosion"
+    },
+    "final_density": {
+      "type": "minecraft:pow",
+      "base": {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:abs",
+          "input": "minecraft:overworld/continents"
+        },
+        "right": 0.2
+      },
+      "exponent": -0.5
+    }
+  },
+  "aquifers": {
+    "barrier": {
+      "type": "minecraft:pow",
+      "base": "minecraft:overworld/continents",
+      "exponent": 1
+    },
+    "fluid_level_floodedness": {
+      "type": "minecraft:pow",
+      "base": -1.5,
+      "exponent": {
+        "type": "minecraft:mul",
+        "left": "minecraft:overworld/erosion",
+        "right": 4
+      }
+    },
+    "fluid_level_spread": {
+      "type": "minecraft:pow",
+      "base": "minecraft:overworld/continents",
+      "exponent": -3
+    },
+    "lava": {
+      "type": "minecraft:pow",
+      "base": 0,
+      "exponent": "minecraft:overworld/erosion"
+    },
+    "exclusion": {
+      "type": "minecraft:pow",
+      "base": "minecraft:overworld/ridges",
+      "exponent": {
+        "type": "minecraft:mul",
+        "left": "minecraft:overworld/erosion",
+        "right": 3
+      }
+    },
+    "surface_level": {
+      "type": "minecraft:pow",
+      "base": {
+        "type": "minecraft:abs",
+        "input": "minecraft:overworld/ridges"
+      },
+      "exponent": 0
+    }
+  }
+}

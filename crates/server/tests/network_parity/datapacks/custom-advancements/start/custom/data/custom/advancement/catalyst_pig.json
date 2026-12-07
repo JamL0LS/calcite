@@ -1,0 +1,33 @@
+{
+  "parent": "custom:root",
+  "criteria": {
+    "killed": {
+      "trigger": "minecraft:kill_mob_near_sculk_catalyst",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "entity_type": "minecraft:pig"
+          }
+        },
+        "killing_blow": {
+          "tags": [
+            {
+              "id": "#minecraft:is_player_attack",
+              "expected": true
+            }
+          ],
+          "source_entity": {
+            "entity_type": "minecraft:player"
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": "minecraft:sculk_catalyst",
+    "title": "Pig by hand",
+    "description": "Near a catalyst"
+  }
+}

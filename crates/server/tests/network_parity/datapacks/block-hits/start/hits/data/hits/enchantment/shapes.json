@@ -1,0 +1,40 @@
+{
+  "description": "Shapes",
+  "supported_items": "#minecraft:enchantable/mining",
+  "weight": 1,
+  "max_level": 1,
+  "min_cost": {"base": 1, "per_level_above_first": 0},
+  "max_cost": {"base": 50, "per_level_above_first": 0},
+  "anvil_cost": 1,
+  "slots": ["mainhand"],
+  "effects": {
+    "minecraft:hit_block": [
+      {"effect": {"type": "minecraft:play_sound", "sound": {"sound_id": "hits:chime", "range": 8.0},
+        "volume": {"type": "minecraft:trapezoid", "min": 1.5, "max": 1.5, "plateau": 0.0},
+        "pitch": {"type": "minecraft:clamped_normal", "mean": 1.25, "deviation": 0.0, "min": 0.5, "max": 2.0}}},
+      {"effect": {"type": "minecraft:spawn_particles", "particle": {"type": "minecraft:dust", "color": [1.0, 0.5, 0.0], "scale": 1.5},
+        "horizontal_position": {"type": "entity_position", "offset": 0.25}, "vertical_position": {"type": "entity_position", "offset": 1.0},
+        "horizontal_velocity": {"base": 0.5}, "vertical_velocity": {"base": {"type": "minecraft:trapezoid", "min": 0.25, "max": 0.25, "plateau": 0.0}}, "speed": 1.0}},
+      {"effect": {"type": "minecraft:replace_block", "offset": [0, 3, 0],
+        "predicate": {"type": "minecraft:all_of", "predicates": [
+          {"type": "minecraft:matching_blocks", "blocks": "minecraft:air"},
+          {"type": "minecraft:unobstructed"},
+          {"type": "minecraft:not", "predicate": {"type": "minecraft:solid"}}]},
+        "block_state": {"type": "minecraft:weighted", "entries": [{"data": {"id": "minecraft:oak_log", "properties": {"axis": "x"}}, "weight": 1}]},
+        "trigger_game_event": "minecraft:block_place"}},
+      {"effect": {"type": "minecraft:replace_block", "offset": [0, 3, 1],
+        "predicate": {"type": "minecraft:matching_blocks", "blocks": "minecraft:stone"},
+        "block_state": {"id": "minecraft:emerald_block"}}},
+      {"effect": {"type": "minecraft:replace_disk", "radius": 2, "height": 1, "offset": [0, 5, 0],
+        "predicate": {"type": "minecraft:any_of", "predicates": [{"type": "minecraft:matching_blocks", "blocks": "minecraft:air"}]},
+        "block_state": {"type": "minecraft:rule_based", "fallback": {"id": "minecraft:gold_block"}, "rules": [
+          {"if_true": {"type": "minecraft:matching_blocks", "offset": [0, -2, 0], "blocks": "minecraft:oak_log"}, "then": {"id": "minecraft:diamond_block"}}]},
+        "trigger_game_event": "minecraft:block_place"}},
+      {"effect": {"type": "minecraft:explode", "damage_type": "minecraft:explosion", "knockback_multiplier": 0.5,
+        "immune_blocks": ["minecraft:barrel", "minecraft:stone"], "offset": [0.0, 2.0, 0.0], "radius": 2, "block_interaction": "none",
+        "small_particle": {"type": "minecraft:dust", "color": [0.0, 0.5, 1.0], "scale": 2.0}, "large_particle": {"type": "minecraft:explosion_emitter"},
+        "block_particles": [{"particle": {"type": "minecraft:block", "block_state": "minecraft:stone"}, "scaling": 0.5, "speed": 2.0, "weight": 3}],
+        "sound": {"sound_id": "hits:boom"}}}
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:effects_changed",
+      "conditions": {
+        "effects": {
+          "minecraft:nope": {}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,87 @@
+[package]
+name = "calcite-server"
+description = "The Calcite binary: settings, networking and the game"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+build = "build/main.rs"
+
+[dependencies]
+calcite-ai.workspace = true
+calcite-data.workspace = true
+calcite-gamefiles.workspace = true
+calcite-pathfinding.workspace = true
+calcite-items.workspace = true
+calcite-advancements.workspace = true
+calcite-loot.workspace = true
+calcite-registries.workspace = true
+calcite-recipes.workspace = true
+calcite-protocol.workspace = true
+calcite-java.workspace = true
+calcite-random.workspace = true
+calcite-math.workspace = true
+calcite-brigadier.workspace = true
+calcite-nbt.workspace = true
+calcite-datafix.workspace = true
+calcite-snbt.workspace = true
+calcite-codec.workspace = true
+calcite-world.workspace = true
+calcite-anvil.workspace = true
+calcite-worldgen.workspace = true
+calcite-structures.workspace = true
+calcite-lighting.workspace = true
+calcite-physics.workspace = true
+tokio.workspace = true
+serde.workspace = true
+toml.workspace = true
+jiff.workspace = true
+backtrace.workspace = true
+getrandom.workspace = true
+socket2.workspace = true
+mimalloc.workspace = true
+smallvec.workspace = true
+calcite-byte-compare.workspace = true
+calcite-console.workspace = true
+calcite-mark.workspace = true
+serde_json.workspace = true
+rsa.workspace = true
+sha1 = { workspace = true, features = ["oid"] }
+sha2 = { workspace = true, features = ["oid"] }
+ureq.workspace = true
+eframe = { workspace = true, optional = true }
+winit = { workspace = true, optional = true }
+rustls.workspace = true
+aes.workspace = true
+cbc.workspace = true
+hmac.workspace = true
+pbkdf2.workspace = true
+httparse.workspace = true
+flate2.workspace = true
+fancy-regex.workspace = true
+
+[features]
+gui = ["dep:eframe", "dep:winit"]
+
+[target.'cfg(unix)'.dependencies]
+rustix.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+sysinfo.workspace = true
+file-id.workspace = true
+
+[build-dependencies]
+calcite-mark.workspace = true
+serde.workspace = true
+toml.workspace = true
+flate2.workspace = true
+crc32fast.workspace = true
+
+[dev-dependencies]
+calcite-bot.workspace = true
+calcite-world.workspace = true
+calcite-parity.workspace = true
+calcite-vanilla.workspace = true
+calcite-protocol.workspace = true
+
+[lints]
+workspace = true

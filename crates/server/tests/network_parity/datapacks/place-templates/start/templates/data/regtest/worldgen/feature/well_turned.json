@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:template",
+  "templates": [
+    {
+      "data": {
+        "id": "minecraft:desert_well/well",
+        "rotations": [
+          "clockwise_90"
+        ]
+      },
+      "weight": 1
+    }
+  ]
+}

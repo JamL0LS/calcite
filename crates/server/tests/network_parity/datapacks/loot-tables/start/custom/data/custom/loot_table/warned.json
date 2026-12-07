@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": { "type": "minecraft:conditional", "condition": { "type": "minecraft:killed_by_player" }, "on_true": 2, "on_false": { "type": "minecraft:add", "inputs": [] } },
+      "condition": "custom:with_pickaxe",
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            { "type": "minecraft:item", "name": "minecraft:stick" },
+            { "type": "minecraft:group", "children": [] },
+            { "type": "minecraft:item", "name": "minecraft:apple", "condition": { "type": "minecraft:survives_explosion" } }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:barrel",
+          "modifier": [
+            { "type": "minecraft:copy_name", "source": "block_entity" },
+            { "type": "minecraft:set_count", "count": 2, "condition": { "type": "minecraft:inverted", "term": { "type": "minecraft:match_tool", "predicate": { "items": "minecraft:stick" } } } },
+            "custom:named",
+            { "type": "minecraft:set_name", "name": "Who", "entity": "attacker" }
+          ]
+        },
+        { "type": "minecraft:loot_table", "value": { "pools": [ { "rolls": 1, "entries": [ { "type": "minecraft:item", "name": "minecraft:dirt", "modifier": { "type": "minecraft:enchant_randomly", "include_additional_cost_component": true } } ] } ] } }
+      ]
+    }
+  ],
+  "modifier": { "type": "minecraft:copy_state", "block": "minecraft:oak_stairs", "properties": [ "facing" ] }
+}

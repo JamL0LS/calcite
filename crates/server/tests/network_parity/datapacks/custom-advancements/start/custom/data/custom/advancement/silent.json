@@ -1,0 +1,14 @@
+{
+  "parent": "custom:root",
+  "criteria": {
+    "crafted": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipes": "minecraft:stick"
+      }
+    }
+  },
+  "rewards": {
+    "function": "custom:missing"
+  }
+}

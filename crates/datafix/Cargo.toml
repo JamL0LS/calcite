@@ -1,0 +1,26 @@
+[package]
+name = "calcite-datafix"
+description = "Vanilla's DataFixers: saved data of older versions brought to the current one, with the big tables generated at build time from vanilla's sources"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+build = "build/main.rs"
+
+[dependencies]
+calcite-codec.workspace = true
+calcite-nbt.workspace = true
+calcite-snbt.workspace = true
+calcite-brigadier.workspace = true
+calcite-java.workspace = true
+
+[build-dependencies]
+calcite-vanilla.workspace = true
+
+[dev-dependencies]
+calcite-parity.workspace = true
+calcite-anvil.workspace = true
+flate2.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

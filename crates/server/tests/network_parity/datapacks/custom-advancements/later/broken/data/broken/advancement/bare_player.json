@@ -1,0 +1,12 @@
+{
+  "criteria": {
+    "a": {
+      "trigger": "minecraft:tick",
+      "conditions": {
+        "player": {
+          "entity_type": "minecraft:player"
+        }
+      }
+    }
+  }
+}

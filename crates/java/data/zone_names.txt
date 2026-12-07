@@ -1,0 +1,617 @@
+# Zone names a list file date may end with, from Java 25's DateFormatSymbols.getInstance(Locale.ROOT).getZoneStrings(), in its order.
+# Each line is: id | zone id for the rules | raw offset ms | daylight saving ms | long standard name | short standard name | long daylight name | short daylight name.
+# The id is the JDK's TimeZone id, the zone id is TimeZone.toZoneId(); both offsets are the zone's current ones.
+# Dumped from Temurin 25.0.5 (CLDR names, Unicode license).
+UTC|UTC|0|0|GMT|UTC|GMT|UTC
+IET|America/Indiana/Indianapolis|-18000000|3600000|GMT-05:00|EST|GMT-04:00|EDT
+UCT|UCT|0|0|GMT|UTC|GMT|UTC
+Zulu|Zulu|0|0|GMT|UTC|GMT|UTC
+Etc/UCT|Etc/UCT|0|0|GMT|UTC|GMT|UTC
+Etc/UTC|Etc/UTC|0|0|GMT|UTC|GMT|UTC
+Etc/Zulu|Etc/Zulu|0|0|GMT|UTC|GMT|UTC
+Etc/GMT+1|Etc/GMT+1|-3600000|0|GMT-01:00|GMT-01:00|GMT-01:00|GMT-01:00
+Etc/GMT+2|Etc/GMT+2|-7200000|0|GMT-02:00|GMT-02:00|GMT-02:00|GMT-02:00
+Etc/GMT+3|Etc/GMT+3|-10800000|0|GMT-03:00|GMT-03:00|GMT-03:00|GMT-03:00
+Etc/GMT+4|Etc/GMT+4|-14400000|0|GMT-04:00|GMT-04:00|GMT-04:00|GMT-04:00
+Etc/GMT+5|Etc/GMT+5|-18000000|0|GMT-05:00|GMT-05:00|GMT-05:00|GMT-05:00
+Etc/GMT+6|Etc/GMT+6|-21600000|0|GMT-06:00|GMT-06:00|GMT-06:00|GMT-06:00
+Etc/GMT+7|Etc/GMT+7|-25200000|0|GMT-07:00|GMT-07:00|GMT-07:00|GMT-07:00
+Etc/GMT+8|Etc/GMT+8|-28800000|0|GMT-08:00|GMT-08:00|GMT-08:00|GMT-08:00
+Etc/GMT+9|Etc/GMT+9|-32400000|0|GMT-09:00|GMT-09:00|GMT-09:00|GMT-09:00
+Etc/GMT-1|Etc/GMT-1|3600000|0|GMT+01:00|GMT+01:00|GMT+01:00|GMT+01:00
+Etc/GMT-2|Etc/GMT-2|7200000|0|GMT+02:00|GMT+02:00|GMT+02:00|GMT+02:00
+Etc/GMT-3|Etc/GMT-3|10800000|0|GMT+03:00|GMT+03:00|GMT+03:00|GMT+03:00
+Etc/GMT-4|Etc/GMT-4|14400000|0|GMT+04:00|GMT+04:00|GMT+04:00|GMT+04:00
+Etc/GMT-5|Etc/GMT-5|18000000|0|GMT+05:00|GMT+05:00|GMT+05:00|GMT+05:00
+Etc/GMT-6|Etc/GMT-6|21600000|0|GMT+06:00|GMT+06:00|GMT+06:00|GMT+06:00
+Etc/GMT-7|Etc/GMT-7|25200000|0|GMT+07:00|GMT+07:00|GMT+07:00|GMT+07:00
+Etc/GMT-8|Etc/GMT-8|28800000|0|GMT+08:00|GMT+08:00|GMT+08:00|GMT+08:00
+Etc/GMT-9|Etc/GMT-9|32400000|0|GMT+09:00|GMT+09:00|GMT+09:00|GMT+09:00
+Universal|Universal|0|0|GMT|UTC|GMT|UTC
+Asia/Amman|Asia/Amman|10800000|0|Amman (+0)|GMT+03:00|Amman (+1)|GMT+04:00
+Asia/Tomsk|Asia/Tomsk|25200000|0|Tomsk (+0)|GMT+07:00|Tomsk (+1)|GMT+08:00
+Etc/GMT+10|Etc/GMT+10|-36000000|0|GMT-10:00|GMT-10:00|GMT-10:00|GMT-10:00
+Etc/GMT+11|Etc/GMT+11|-39600000|0|GMT-11:00|GMT-11:00|GMT-11:00|GMT-11:00
+Etc/GMT+12|Etc/GMT+12|-43200000|0|GMT-12:00|GMT-12:00|GMT-12:00|GMT-12:00
+Etc/GMT-10|Etc/GMT-10|36000000|0|GMT+10:00|GMT+10:00|GMT+10:00|GMT+10:00
+Etc/GMT-11|Etc/GMT-11|39600000|0|GMT+11:00|GMT+11:00|GMT+11:00|GMT+11:00
+Etc/GMT-12|Etc/GMT-12|43200000|0|GMT+12:00|GMT+12:00|GMT+12:00|GMT+12:00
+Etc/GMT-13|Etc/GMT-13|46800000|0|GMT+13:00|GMT+13:00|GMT+13:00|GMT+13:00
+Etc/GMT-14|Etc/GMT-14|50400000|0|GMT+14:00|GMT+14:00|GMT+14:00|GMT+14:00
+Europe/Kyiv|Europe/Kyiv|7200000|3600000|Kyiv (+0)|EET|Kyiv (+1)|EEST
+Asia/Barnaul|Asia/Barnaul|25200000|0|Barnaul (+0)|GMT+07:00|Barnaul (+1)|GMT+08:00
+Europe/Kirov|Europe/Kirov|10800000|0|Kirov (+0)|MSK|Kirov (+1)|MSK
+Asia/Damascus|Asia/Damascus|10800000|0|Damascus (+0)|GMT+03:00|Damascus (+1)|GMT+04:00
+Etc/Universal|Etc/Universal|0|0|GMT|UTC|GMT|UTC
+Asia/Famagusta|Asia/Famagusta|7200000|3600000|Famagusta (+0)|EET|Famagusta (+1)|EEST
+Europe/Saratov|Europe/Saratov|14400000|0|Saratov (+0)|GMT+04:00|Saratov (+1)|GMT+05:00
+Europe/Astrakhan|Europe/Astrakhan|14400000|0|Astrakhan (+0)|GMT+04:00|Astrakhan (+1)|GMT+05:00
+Europe/Ulyanovsk|Europe/Ulyanovsk|14400000|0|Ulyanovsk (+0)|GMT+04:00|Ulyanovsk (+1)|GMT+05:00
+America/Coyhaique|America/Coyhaique|-10800000|0|Coyhaique (+0)|GMT-03:00|Coyhaique (+1)|GMT-02:00
+Antarctica/Palmer|Antarctica/Palmer|-10800000|0|Palmer (+0)|GMT-03:00|Palmer (+1)|GMT-02:00
+Asia/Srednekolymsk|Asia/Srednekolymsk|39600000|0|Srednekolymsk (+0)|GMT+11:00|Srednekolymsk (+1)|GMT+12:00
+America/Punta_Arenas|America/Punta_Arenas|-10800000|0|Punta Arenas (+0)|GMT-03:00|Punta Arenas (+1)|GMT-02:00
+Pacific/Bougainville|Pacific/Bougainville|39600000|0|Bougainville (+0)|GMT+11:00|Bougainville (+1)|GMT+11:00
+America/Indiana/Indianapolis|America/Indiana/Indianapolis|-18000000|3600000|Indianapolis (+0)|EST|Indianapolis (+1)|EDT
+Asia/Aden|Asia/Aden|10800000|0|Aden (+0)|GMT+03:00|Aden (+1)|GMT+03:00
+America/Cuiaba|America/Cuiaba|-14400000|0|Cuiaba (+0)|GMT-04:00|Cuiaba (+1)|GMT-03:00
+Africa/Nairobi|Africa/Nairobi|10800000|0|Nairobi (+0)|GMT+03:00|Nairobi (+1)|GMT+03:00
+America/Marigot|America/Marigot|-14400000|0|Marigot (+0)|GMT-04:00|Marigot (+1)|GMT-03:00
+Asia/Aqtau|Asia/Aqtau|18000000|0|Aqtau (+0)|GMT+05:00|Aqtau (+1)|GMT+06:00
+Pacific/Kwajalein|Pacific/Kwajalein|43200000|0|Kwajalein (+0)|GMT+12:00|Kwajalein (+1)|GMT+12:00
+America/El_Salvador|America/El_Salvador|-21600000|0|El Salvador (+0)|GMT-06:00|El Salvador (+1)|GMT-05:00
+Asia/Pontianak|Asia/Pontianak|25200000|0|Pontianak (+0)|GMT+07:00|Pontianak (+1)|GMT+07:00
+Africa/Cairo|Africa/Cairo|7200000|3600000|Cairo (+0)|GMT+02:00|Cairo (+1)|GMT+03:00
+Pacific/Pago_Pago|Pacific/Pago_Pago|-39600000|0|Pago Pago (+0)|GMT-11:00|Pago Pago (+1)|GMT-11:00
+Africa/Mbabane|Africa/Mbabane|7200000|0|Mbabane (+0)|GMT+02:00|Mbabane (+1)|GMT+03:00
+Asia/Kuching|Asia/Kuching|28800000|0|Kuching (+0)|GMT+08:00|Kuching (+1)|GMT+08:20
+Pacific/Honolulu|Pacific/Honolulu|-36000000|0|Honolulu (+0)|GMT-10:00|Honolulu (+1)|GMT-09:00
+Pacific/Rarotonga|Pacific/Rarotonga|-36000000|0|Rarotonga (+0)|GMT-10:00|Rarotonga (+1)|GMT-09:30
+America/Guatemala|America/Guatemala|-21600000|0|Guatemala (+0)|GMT-06:00|Guatemala (+1)|GMT-05:00
+Australia/Hobart|Australia/Hobart|36000000|3600000|Hobart (+0)|GMT+10:00|Hobart (+1)|GMT+11:00
+Europe/London|Europe/London|0|3600000|London (+0)|GMT|London (+1)|GMT+01:00
+America/Belize|America/Belize|-21600000|0|Belize (+0)|GMT-06:00|Belize (+1)|GMT-05:00
+America/Panama|America/Panama|-18000000|0|Panama (+0)|GMT-05:00|Panama (+1)|GMT-05:00
+Asia/Chungking|Asia/Chungking|28800000|0|Shanghai (+0)|GMT+08:00|Shanghai (+1)|GMT+09:00
+America/Managua|America/Managua|-21600000|0|Managua (+0)|GMT-06:00|Managua (+1)|GMT-05:00
+America/Indiana/Petersburg|America/Indiana/Petersburg|-18000000|3600000|Petersburg, Indiana (+0)|GMT-05:00|Petersburg, Indiana (+1)|GMT-04:00
+Asia/Yerevan|Asia/Yerevan|14400000|0|Yerevan (+0)|GMT+04:00|Yerevan (+1)|GMT+05:00
+Europe/Brussels|Europe/Brussels|3600000|3600000|Brussels (+0)|GMT+01:00|Brussels (+1)|GMT+02:00
+JST|Asia/Tokyo|32400000|0|GMT+09:00|GMT+09:00|GMT+10:00|GMT+10:00
+Europe/Warsaw|Europe/Warsaw|3600000|3600000|Warsaw (+0)|GMT+01:00|Warsaw (+1)|GMT+02:00
+America/Chicago|America/Chicago|-21600000|3600000|Chicago (+0)|GMT-06:00|Chicago (+1)|GMT-05:00
+Asia/Kashgar|Asia/Kashgar|21600000|0|Urumqi (+0)|GMT+06:00|Urumqi (+1)|GMT+06:00
+Chile/Continental|Chile/Continental|-14400000|3600000|Santiago (+0)|GMT-04:00|Santiago (+1)|GMT-03:00
+Pacific/Yap|Pacific/Yap|36000000|0|Chuuk (+0)|GMT+10:00|Chuuk (+1)|GMT+10:00
+CET|CET|3600000|3600000|Brussels (+0)|GMT+01:00|Brussels (+1)|GMT+02:00
+Europe/Jersey|Europe/Jersey|0|3600000|Jersey (+0)|GMT|Jersey (+1)|GMT+01:00
+America/Tegucigalpa|America/Tegucigalpa|-21600000|0|Tegucigalpa (+0)|GMT-06:00|Tegucigalpa (+1)|GMT-05:00
+Europe/Istanbul|Europe/Istanbul|10800000|0|Istanbul (+0)|GMT+03:00|Istanbul (+1)|GMT+04:00
+America/Eirunepe|America/Eirunepe|-18000000|0|Eirunepe (+0)|GMT-05:00|Eirunepe (+1)|GMT-04:00
+America/Miquelon|America/Miquelon|-10800000|3600000|Miquelon (+0)|GMT-03:00|Miquelon (+1)|GMT-02:00
+Europe/Luxembourg|Europe/Luxembourg|3600000|3600000|Luxembourg (+0)|GMT+01:00|Luxembourg (+1)|GMT+02:00
+America/Argentina/Catamarca|America/Argentina/Catamarca|-10800000|0|Catamarca (+0)|GMT-03:00|Catamarca (+1)|GMT-02:00
+Europe/Zaporozhye|Europe/Zaporozhye|7200000|3600000|Kyiv (+0)|GMT+02:00|Kyiv (+1)|GMT+03:00
+Canada/Yukon|Canada/Yukon|-25200000|0|Whitehorse (+0)|GMT-07:00|Whitehorse (+1)|GMT-06:00
+Canada/Atlantic|Canada/Atlantic|-14400000|3600000|Halifax (+0)|GMT-04:00|Halifax (+1)|GMT-03:00
+Atlantic/St_Helena|Atlantic/St_Helena|0|0|St. Helena (+0)|GMT|St. Helena (+1)|GMT
+Australia/Tasmania|Australia/Tasmania|36000000|3600000|Hobart (+0)|GMT+10:00|Hobart (+1)|GMT+11:00
+Libya|Libya|7200000|0|Tripoli (+0)|GMT+02:00|Tripoli (+1)|GMT+03:00
+Europe/Guernsey|Europe/Guernsey|0|3600000|Guernsey (+0)|GMT|Guernsey (+1)|GMT+01:00
+America/Grand_Turk|America/Grand_Turk|-18000000|3600000|Grand Turk (+0)|GMT-05:00|Grand Turk (+1)|GMT-04:00
+Asia/Samarkand|Asia/Samarkand|18000000|0|Samarkand (+0)|GMT+05:00|Samarkand (+1)|GMT+06:00
+America/Argentina/Cordoba|America/Argentina/Cordoba|-10800000|0|Cordoba (+0)|GMT-03:00|Cordoba (+1)|GMT-02:00
+Asia/Phnom_Penh|Asia/Phnom_Penh|25200000|0|Phnom Penh (+0)|GMT+07:00|Phnom Penh (+1)|GMT+07:00
+IST|Asia/Kolkata|19800000|0|GMT+05:30|GMT+05:30|GMT+06:30|GMT+06:30
+Africa/Kigali|Africa/Kigali|7200000|0|Kigali (+0)|GMT+02:00|Kigali (+1)|GMT+02:00
+Asia/Almaty|Asia/Almaty|18000000|0|Almaty (+0)|GMT+05:00|Almaty (+1)|GMT+06:00
+US/Alaska|US/Alaska|-32400000|3600000|Anchorage (+0)|GMT-09:00|Anchorage (+1)|GMT-08:00
+Asia/Dubai|Asia/Dubai|14400000|0|Dubai (+0)|GMT+04:00|Dubai (+1)|GMT+04:00
+Europe/Isle_of_Man|Europe/Isle_of_Man|0|3600000|Isle of Man (+0)|GMT|Isle of Man (+1)|GMT+01:00
+BET|America/Sao_Paulo|-10800000|0|GMT-03:00|GMT-03:00|GMT-02:00|GMT-02:00
+America/Araguaina|America/Araguaina|-10800000|0|Araguaina (+0)|GMT-03:00|Araguaina (+1)|GMT-02:00
+Cuba|Cuba|-18000000|3600000|Havana (+0)|GMT-05:00|Havana (+1)|GMT-04:00
+ACT|Australia/Darwin|34200000|0|GMT+09:30|GMT+09:30|GMT+10:30|GMT+10:30
+Asia/Novosibirsk|Asia/Novosibirsk|25200000|0|Novosibirsk (+0)|GMT+07:00|Novosibirsk (+1)|GMT+08:00
+America/Argentina/Salta|America/Argentina/Salta|-10800000|0|Salta (+0)|GMT-03:00|Salta (+1)|GMT-02:00
+Africa/Tunis|Africa/Tunis|3600000|0|Tunis (+0)|GMT+01:00|Tunis (+1)|GMT+02:00
+Pacific/Fakaofo|Pacific/Fakaofo|46800000|0|Fakaofo (+0)|GMT+13:00|Fakaofo (+1)|GMT+13:00
+Africa/Tripoli|Africa/Tripoli|7200000|0|Tripoli (+0)|GMT+02:00|Tripoli (+1)|GMT+03:00
+Israel|Israel|7200000|3600000|Jerusalem (+0)|GMT+02:00|Jerusalem (+1)|GMT+03:00
+Africa/Banjul|Africa/Banjul|0|0|Banjul (+0)|GMT|Banjul (+1)|GMT
+Indian/Comoro|Indian/Comoro|10800000|0|Comoro (+0)|GMT+03:00|Comoro (+1)|GMT+03:00
+Pacific/Port_Moresby|Pacific/Port_Moresby|36000000|0|Port Moresby (+0)|GMT+10:00|Port Moresby (+1)|GMT+10:00
+US/Arizona|US/Arizona|-25200000|0|Phoenix (+0)|GMT-07:00|Phoenix (+1)|GMT-06:00
+Antarctica/Syowa|Antarctica/Syowa|10800000|0|Syowa (+0)|GMT+03:00|Syowa (+1)|GMT+03:00
+Indian/Reunion|Indian/Reunion|14400000|0|Réunion (+0)|GMT+04:00|Réunion (+1)|GMT+04:00
+Pacific/Palau|Pacific/Palau|32400000|0|Palau (+0)|GMT+09:00|Palau (+1)|GMT+09:00
+Europe/Kaliningrad|Europe/Kaliningrad|7200000|0|Kaliningrad (+0)|GMT+02:00|Kaliningrad (+1)|GMT+03:00
+America/Montevideo|America/Montevideo|-10800000|0|Montevideo (+0)|GMT-03:00|Montevideo (+1)|GMT-02:00
+Africa/Windhoek|Africa/Windhoek|3600000|0|Windhoek (+0)|GMT+01:00|Windhoek (+1)|GMT+02:00
+Asia/Karachi|Asia/Karachi|18000000|0|Karachi (+0)|GMT+05:00|Karachi (+1)|GMT+06:00
+Africa/Mogadishu|Africa/Mogadishu|10800000|0|Mogadishu (+0)|GMT+03:00|Mogadishu (+1)|GMT+03:00
+Australia/Perth|Australia/Perth|28800000|0|Perth (+0)|GMT+08:00|Perth (+1)|GMT+09:00
+Brazil/East|Brazil/East|-10800000|0|Sao Paulo (+0)|GMT-03:00|Sao Paulo (+1)|GMT-02:00
+Asia/Chita|Asia/Chita|32400000|0|Chita (+0)|GMT+09:00|Chita (+1)|GMT+10:00
+Pacific/Easter|Pacific/Easter|-21600000|3600000|Easter (+0)|GMT-06:00|Easter (+1)|GMT-05:00
+Antarctica/Davis|Antarctica/Davis|25200000|0|Davis (+0)|GMT+07:00|Davis (+1)|GMT+07:00
+Antarctica/McMurdo|Antarctica/McMurdo|43200000|3600000|McMurdo (+0)|GMT+12:00|McMurdo (+1)|GMT+13:00
+Asia/Macao|Asia/Macao|28800000|0|Macao (+0)|GMT+08:00|Macao (+1)|GMT+09:00
+America/Manaus|America/Manaus|-14400000|0|Manaus (+0)|GMT-04:00|Manaus (+1)|GMT-03:00
+Africa/Freetown|Africa/Freetown|0|0|Freetown (+0)|GMT|Freetown (+1)|GMT
+Europe/Bucharest|Europe/Bucharest|7200000|3600000|Bucharest (+0)|GMT+02:00|Bucharest (+1)|GMT+03:00
+America/Argentina/Mendoza|America/Argentina/Mendoza|-10800000|0|Mendoza (+0)|GMT-03:00|Mendoza (+1)|GMT-02:00
+Asia/Macau|Asia/Macau|28800000|0|Macao (+0)|GMT+08:00|Macao (+1)|GMT+09:00
+Europe/Malta|Europe/Malta|3600000|3600000|Malta (+0)|GMT+01:00|Malta (+1)|GMT+02:00
+Mexico/BajaSur|Mexico/BajaSur|-25200000|0|Mazatlan (+0)|GMT-07:00|Mazatlan (+1)|GMT-06:00
+Pacific/Tahiti|Pacific/Tahiti|-36000000|0|Tahiti (+0)|GMT-10:00|Tahiti (+1)|GMT-10:00
+HST|Pacific/Honolulu|-36000000|0|Honolulu (+0)|GMT-10:00|Honolulu (+1)|GMT-09:00
+Africa/Asmera|Africa/Asmera|10800000|0|Asmara (+0)|GMT+03:00|Asmara (+1)|GMT+03:00
+Europe/Busingen|Europe/Busingen|3600000|3600000|Busingen (+0)|GMT+01:00|Busingen (+1)|GMT+02:00
+AET|Australia/Sydney|36000000|3600000|GMT+10:00|GMT+10:00|GMT+11:00|GMT+11:00
+America/Argentina/Rio_Gallegos|America/Argentina/Rio_Gallegos|-10800000|0|Rio Gallegos (+0)|GMT-03:00|Rio Gallegos (+1)|GMT-02:00
+Africa/Malabo|Africa/Malabo|3600000|0|Malabo (+0)|GMT+01:00|Malabo (+1)|GMT+01:00
+Europe/Skopje|Europe/Skopje|3600000|3600000|Skopje (+0)|GMT+01:00|Skopje (+1)|GMT+02:00
+America/Catamarca|America/Catamarca|-10800000|0|Catamarca (+0)|GMT-03:00|Catamarca (+1)|GMT-02:00
+America/Godthab|America/Godthab|-7200000|3600000|Nuuk (+0)|GMT-02:00|Nuuk (+1)|GMT-01:00
+Europe/Sarajevo|Europe/Sarajevo|3600000|3600000|Sarajevo (+0)|GMT+01:00|Sarajevo (+1)|GMT+02:00
+Australia/ACT|Australia/ACT|36000000|3600000|Sydney (+0)|GMT+10:00|Sydney (+1)|GMT+11:00
+GB-Eire|GB-Eire|0|3600000|London (+0)|GMT|London (+1)|GMT+01:00
+Africa/Lagos|Africa/Lagos|3600000|0|Lagos (+0)|GMT+01:00|Lagos (+1)|GMT+01:00
+America/Cordoba|America/Cordoba|-10800000|0|Cordoba (+0)|GMT-03:00|Cordoba (+1)|GMT-02:00
+Europe/Rome|Europe/Rome|3600000|3600000|Rome (+0)|GMT+01:00|Rome (+1)|GMT+02:00
+Asia/Dacca|Asia/Dacca|21600000|0|Dhaka (+0)|GMT+06:00|Dhaka (+1)|GMT+07:00
+Indian/Mauritius|Indian/Mauritius|14400000|0|Mauritius (+0)|GMT+04:00|Mauritius (+1)|GMT+05:00
+Pacific/Samoa|Pacific/Samoa|-39600000|0|Pago Pago (+0)|GMT-11:00|Pago Pago (+1)|GMT-11:00
+America/Regina|America/Regina|-21600000|0|Regina (+0)|GMT-06:00|Regina (+1)|GMT-05:00
+America/Fort_Wayne|America/Fort_Wayne|-18000000|3600000|Indianapolis (+0)|GMT-05:00|Indianapolis (+1)|GMT-04:00
+America/Dawson_Creek|America/Dawson_Creek|-25200000|0|Dawson Creek (+0)|GMT-07:00|Dawson Creek (+1)|GMT-06:00
+Africa/Algiers|Africa/Algiers|3600000|0|Algiers (+0)|GMT+01:00|Algiers (+1)|GMT+02:00
+Europe/Mariehamn|Europe/Mariehamn|7200000|3600000|Mariehamn (+0)|GMT+02:00|Mariehamn (+1)|GMT+03:00
+America/St_Johns|America/St_Johns|-12600000|3600000|St. John’s (+0)|GMT-03:30|St. John’s (+1)|GMT-02:30
+America/St_Thomas|America/St_Thomas|-14400000|0|St. Thomas (+0)|GMT-04:00|St. Thomas (+1)|GMT-03:00
+Europe/Zurich|Europe/Zurich|3600000|3600000|Zurich (+0)|GMT+01:00|Zurich (+1)|GMT+02:00
+America/Anguilla|America/Anguilla|-14400000|0|Anguilla (+0)|GMT-04:00|Anguilla (+1)|GMT-03:00
+Asia/Dili|Asia/Dili|32400000|0|Dili (+0)|GMT+09:00|Dili (+1)|GMT+09:00
+America/Denver|America/Denver|-25200000|3600000|Denver (+0)|GMT-07:00|Denver (+1)|GMT-06:00
+Africa/Bamako|Africa/Bamako|0|0|Bamako (+0)|GMT|Bamako (+1)|GMT
+GB|GB|0|3600000|London (+0)|GMT|London (+1)|GMT+01:00
+Mexico/General|Mexico/General|-21600000|0|Mexico City (+0)|GMT-06:00|Mexico City (+1)|GMT-05:00
+Pacific/Wallis|Pacific/Wallis|43200000|0|Wallis (+0)|GMT+12:00|Wallis (+1)|GMT+12:00
+Europe/Gibraltar|Europe/Gibraltar|3600000|3600000|Gibraltar (+0)|GMT+01:00|Gibraltar (+1)|GMT+02:00
+Africa/Conakry|Africa/Conakry|0|0|Conakry (+0)|GMT|Conakry (+1)|GMT
+Africa/Lubumbashi|Africa/Lubumbashi|7200000|0|Lubumbashi (+0)|GMT+02:00|Lubumbashi (+1)|GMT+02:00
+Asia/Istanbul|Asia/Istanbul|10800000|0|Istanbul (+0)|GMT+03:00|Istanbul (+1)|GMT+04:00
+America/Havana|America/Havana|-18000000|3600000|Havana (+0)|GMT-05:00|Havana (+1)|GMT-04:00
+NZ-CHAT|NZ-CHAT|45900000|3600000|Chatham (+0)|GMT+12:45|Chatham (+1)|GMT+13:45
+Asia/Choibalsan|Asia/Choibalsan|28800000|0|Ulaanbaatar (+0)|GMT+08:00|Ulaanbaatar (+1)|GMT+09:00
+America/Porto_Acre|America/Porto_Acre|-18000000|0|Rio Branco (+0)|GMT-05:00|Rio Branco (+1)|GMT-04:00
+Asia/Omsk|Asia/Omsk|21600000|0|Omsk (+0)|GMT+06:00|Omsk (+1)|GMT+07:00
+AGT|America/Argentina/Buenos_Aires|-10800000|0|GMT-03:00|GMT-03:00|GMT-02:00|GMT-02:00
+Europe/Vaduz|Europe/Vaduz|3600000|3600000|Vaduz (+0)|GMT+01:00|Vaduz (+1)|GMT+02:00
+US/Michigan|US/Michigan|-18000000|3600000|Detroit (+0)|GMT-05:00|Detroit (+1)|GMT-04:00
+Asia/Dhaka|Asia/Dhaka|21600000|0|Dhaka (+0)|GMT+06:00|Dhaka (+1)|GMT+07:00
+America/Barbados|America/Barbados|-14400000|0|Barbados (+0)|GMT-04:00|Barbados (+1)|GMT-03:00
+Europe/Tiraspol|Europe/Tiraspol|7200000|3600000|Chisinau (+0)|GMT+02:00|Chisinau (+1)|GMT+03:00
+Atlantic/Cape_Verde|Atlantic/Cape_Verde|-3600000|0|Cape Verde (+0)|GMT-01:00|Cape Verde (+1)|GMT
+Asia/Yekaterinburg|Asia/Yekaterinburg|18000000|0|Yekaterinburg (+0)|GMT+05:00|Yekaterinburg (+1)|GMT+06:00
+America/Louisville|America/Louisville|-18000000|3600000|Louisville (+0)|GMT-05:00|Louisville (+1)|GMT-04:00
+Pacific/Johnston|Pacific/Johnston|-36000000|0|Honolulu (+0)|GMT-10:00|Honolulu (+1)|GMT-09:00
+Pacific/Chatham|Pacific/Chatham|45900000|3600000|Chatham (+0)|GMT+12:45|Chatham (+1)|GMT+13:45
+Europe/Ljubljana|Europe/Ljubljana|3600000|3600000|Ljubljana (+0)|GMT+01:00|Ljubljana (+1)|GMT+02:00
+America/Sao_Paulo|America/Sao_Paulo|-10800000|0|Sao Paulo (+0)|GMT-03:00|Sao Paulo (+1)|GMT-02:00
+Asia/Jayapura|Asia/Jayapura|32400000|0|Jayapura (+0)|GMT+09:00|Jayapura (+1)|GMT+09:00
+America/Curacao|America/Curacao|-14400000|0|Curaçao (+0)|GMT-04:00|Curaçao (+1)|GMT-03:00
+Asia/Dushanbe|Asia/Dushanbe|18000000|0|Dushanbe (+0)|GMT+05:00|Dushanbe (+1)|GMT+06:00
+America/Guyana|America/Guyana|-14400000|0|Guyana (+0)|GMT-04:00|Guyana (+1)|GMT-04:00
+America/Guayaquil|America/Guayaquil|-18000000|0|Guayaquil (+0)|GMT-05:00|Guayaquil (+1)|GMT-04:00
+America/Martinique|America/Martinique|-14400000|0|Martinique (+0)|GMT-04:00|Martinique (+1)|GMT-03:00
+Portugal|Portugal|0|3600000|Lisbon (+0)|GMT|Lisbon (+1)|GMT+01:00
+Europe/Berlin|Europe/Berlin|3600000|3600000|Berlin (+0)|GMT+01:00|Berlin (+1)|GMT+02:00
+Europe/Moscow|Europe/Moscow|10800000|0|Moscow (+0)|GMT+03:00|Moscow (+1)|GMT+04:00
+Europe/Chisinau|Europe/Chisinau|7200000|3600000|Chisinau (+0)|GMT+02:00|Chisinau (+1)|GMT+03:00
+America/Puerto_Rico|America/Puerto_Rico|-14400000|0|Puerto Rico (+0)|GMT-04:00|Puerto Rico (+1)|GMT-03:00
+America/Rankin_Inlet|America/Rankin_Inlet|-21600000|3600000|Rankin Inlet (+0)|GMT-06:00|Rankin Inlet (+1)|GMT-05:00
+Pacific/Ponape|Pacific/Ponape|39600000|0|Pohnpei (+0)|GMT+11:00|Pohnpei (+1)|GMT+11:00
+Europe/Stockholm|Europe/Stockholm|3600000|3600000|Stockholm (+0)|GMT+01:00|Stockholm (+1)|GMT+02:00
+Europe/Budapest|Europe/Budapest|3600000|3600000|Budapest (+0)|GMT+01:00|Budapest (+1)|GMT+02:00
+America/Argentina/Jujuy|America/Argentina/Jujuy|-10800000|0|Jujuy (+0)|GMT-03:00|Jujuy (+1)|GMT-02:00
+Australia/Eucla|Australia/Eucla|31500000|0|Eucla (+0)|GMT+08:45|Eucla (+1)|GMT+09:45
+Asia/Shanghai|Asia/Shanghai|28800000|0|Shanghai (+0)|GMT+08:00|Shanghai (+1)|GMT+09:00
+Europe/Zagreb|Europe/Zagreb|3600000|3600000|Zagreb (+0)|GMT+01:00|Zagreb (+1)|GMT+02:00
+America/Port_of_Spain|America/Port_of_Spain|-14400000|0|Port of Spain (+0)|GMT-04:00|Port of Spain (+1)|GMT-03:00
+Europe/Helsinki|Europe/Helsinki|7200000|3600000|Helsinki (+0)|GMT+02:00|Helsinki (+1)|GMT+03:00
+Asia/Beirut|Asia/Beirut|7200000|3600000|Beirut (+0)|GMT+02:00|Beirut (+1)|GMT+03:00
+Asia/Tel_Aviv|Asia/Tel_Aviv|7200000|3600000|Jerusalem (+0)|GMT+02:00|Jerusalem (+1)|GMT+03:00
+US/Central|US/Central|-21600000|3600000|Chicago (+0)|GMT-06:00|Chicago (+1)|GMT-05:00
+Africa/Sao_Tome|Africa/Sao_Tome|0|0|São Tomé (+0)|GMT|São Tomé (+1)|GMT
+Indian/Chagos|Indian/Chagos|21600000|0|Chagos (+0)|GMT+06:00|Chagos (+1)|GMT+06:00
+America/Cayenne|America/Cayenne|-10800000|0|Cayenne (+0)|GMT-03:00|Cayenne (+1)|GMT-03:00
+Asia/Yakutsk|Asia/Yakutsk|32400000|0|Yakutsk (+0)|GMT+09:00|Yakutsk (+1)|GMT+10:00
+Pacific/Galapagos|Pacific/Galapagos|-21600000|0|Galapagos (+0)|GMT-06:00|Galapagos (+1)|GMT-05:00
+Australia/North|Australia/North|34200000|0|Darwin (+0)|GMT+09:30|Darwin (+1)|GMT+10:30
+VST|Asia/Ho_Chi_Minh|25200000|0|GMT+07:00|GMT+07:00|GMT+07:00|GMT+07:00
+Europe/Paris|Europe/Paris|3600000|3600000|Paris (+0)|GMT+01:00|Paris (+1)|GMT+02:00
+Africa/Ndjamena|Africa/Ndjamena|3600000|0|Ndjamena (+0)|GMT+01:00|Ndjamena (+1)|GMT+02:00
+Pacific/Fiji|Pacific/Fiji|43200000|0|Fiji (+0)|GMT+12:00|Fiji (+1)|GMT+13:00
+America/Rainy_River|America/Rainy_River|-18000000|0|Winnipeg (+0)|GMT-05:00|Winnipeg (+1)|GMT-04:00
+Indian/Maldives|Indian/Maldives|18000000|0|Maldives (+0)|GMT+05:00|Maldives (+1)|GMT+05:00
+Australia/Yancowinna|Australia/Yancowinna|34200000|3600000|Broken Hill (+0)|GMT+09:30|Broken Hill (+1)|GMT+10:30
+Asia/Oral|Asia/Oral|18000000|0|Oral (+0)|GMT+05:00|Oral (+1)|GMT+06:00
+America/Yellowknife|America/Yellowknife|-21600000|0|Edmonton (+0)|GMT-06:00|Edmonton (+1)|GMT-05:00
+Pacific/Enderbury|Pacific/Enderbury|46800000|0|Enderbury (+0)|GMT+13:00|Enderbury (+1)|GMT+13:00
+America/Juneau|America/Juneau|-32400000|3600000|Juneau (+0)|GMT-09:00|Juneau (+1)|GMT-08:00
+Australia/Victoria|Australia/Victoria|36000000|3600000|Melbourne (+0)|GMT+10:00|Melbourne (+1)|GMT+11:00
+CNT|America/St_Johns|-12600000|3600000|GMT-03:30|GMT-03:30|GMT-02:30|GMT-02:30
+America/Indiana/Vevay|America/Indiana/Vevay|-18000000|3600000|Vevay, Indiana (+0)|GMT-05:00|Vevay, Indiana (+1)|GMT-04:00
+Asia/Tashkent|Asia/Tashkent|18000000|0|Tashkent (+0)|GMT+05:00|Tashkent (+1)|GMT+06:00
+Asia/Jakarta|Asia/Jakarta|25200000|0|Jakarta (+0)|GMT+07:00|Jakarta (+1)|GMT+07:00
+Africa/Ceuta|Africa/Ceuta|3600000|3600000|Ceuta (+0)|GMT+01:00|Ceuta (+1)|GMT+02:00
+America/Recife|America/Recife|-10800000|0|Recife (+0)|GMT-03:00|Recife (+1)|GMT-02:00
+America/Buenos_Aires|America/Buenos_Aires|-10800000|0|Buenos Aires (+0)|GMT-03:00|Buenos Aires (+1)|GMT-02:00
+America/Noronha|America/Noronha|-7200000|0|Fernando de Noronha (+0)|GMT-02:00|Fernando de Noronha (+1)|GMT-01:00
+America/Swift_Current|America/Swift_Current|-21600000|0|Swift Current (+0)|GMT-06:00|Swift Current (+1)|GMT-05:00
+Australia/Adelaide|Australia/Adelaide|34200000|3600000|Adelaide (+0)|GMT+09:30|Adelaide (+1)|GMT+10:30
+America/Metlakatla|America/Metlakatla|-32400000|3600000|Metlakatla (+0)|GMT-09:00|Metlakatla (+1)|GMT-08:00
+Africa/Djibouti|Africa/Djibouti|10800000|0|Djibouti (+0)|GMT+03:00|Djibouti (+1)|GMT+03:00
+America/Paramaribo|America/Paramaribo|-10800000|0|Paramaribo (+0)|GMT-03:00|Paramaribo (+1)|GMT-03:00
+EST|America/Panama|-18000000|0|Panama (+0)|GMT-05:00|Panama (+1)|GMT-05:00
+Asia/Qostanay|Asia/Qostanay|18000000|0|Qostanay (+0)|GMT+05:00|Qostanay (+1)|GMT+06:00
+Europe/Simferopol|Europe/Simferopol|10800000|0|Simferopol (+0)|GMT+03:00|Simferopol (+1)|GMT+04:00
+Europe/Sofia|Europe/Sofia|7200000|3600000|Sofia (+0)|GMT+02:00|Sofia (+1)|GMT+03:00
+Africa/Nouakchott|Africa/Nouakchott|0|0|Nouakchott (+0)|GMT|Nouakchott (+1)|GMT
+Europe/Prague|Europe/Prague|3600000|3600000|Prague (+0)|GMT+01:00|Prague (+1)|GMT+02:00
+America/Indiana/Vincennes|America/Indiana/Vincennes|-18000000|3600000|Vincennes, Indiana (+0)|GMT-05:00|Vincennes, Indiana (+1)|GMT-04:00
+Antarctica/Mawson|Antarctica/Mawson|18000000|0|Mawson (+0)|GMT+05:00|Mawson (+1)|GMT+05:00
+America/Kralendijk|America/Kralendijk|-14400000|0|Kralendijk (+0)|GMT-04:00|Kralendijk (+1)|GMT-03:00
+Antarctica/Troll|Antarctica/Troll|0|7200000|Troll (+0)|GMT|Troll (+1)|GMT+02:00
+Europe/Samara|Europe/Samara|14400000|0|Samara (+0)|GMT+04:00|Samara (+1)|GMT+05:00
+Indian/Christmas|Indian/Christmas|25200000|0|Christmas (+0)|GMT+07:00|Christmas (+1)|GMT+07:00
+America/Antigua|America/Antigua|-14400000|0|Antigua (+0)|GMT-04:00|Antigua (+1)|GMT-03:00
+NET|Asia/Yerevan|14400000|0|GMT+04:00|GMT+04:00|GMT+05:00|GMT+05:00
+Pacific/Gambier|Pacific/Gambier|-32400000|0|Gambier (+0)|GMT-09:00|Gambier (+1)|GMT-09:00
+America/Indianapolis|America/Indianapolis|-18000000|3600000|Indianapolis (+0)|GMT-05:00|Indianapolis (+1)|GMT-04:00
+America/Inuvik|America/Inuvik|-21600000|0|Inuvik (+0)|GMT-06:00|Inuvik (+1)|GMT-05:00
+America/Iqaluit|America/Iqaluit|-18000000|3600000|Iqaluit (+0)|GMT-05:00|Iqaluit (+1)|GMT-04:00
+Pacific/Funafuti|Pacific/Funafuti|43200000|0|Funafuti (+0)|GMT+12:00|Funafuti (+1)|GMT+12:00
+Antarctica/Macquarie|Antarctica/Macquarie|36000000|3600000|Macquarie (+0)|GMT+10:00|Macquarie (+1)|GMT+11:00
+Canada/Pacific|Canada/Pacific|-25200000|0|Vancouver (+0)|GMT-07:00|Vancouver (+1)|GMT-06:00
+America/Moncton|America/Moncton|-14400000|3600000|Moncton (+0)|GMT-04:00|Moncton (+1)|GMT-03:00
+Africa/Gaborone|Africa/Gaborone|7200000|0|Gaborone (+0)|GMT+02:00|Gaborone (+1)|GMT+02:00
+Pacific/Chuuk|Pacific/Chuuk|36000000|0|Chuuk (+0)|GMT+10:00|Chuuk (+1)|GMT+10:00
+Asia/Pyongyang|Asia/Pyongyang|32400000|0|Pyongyang (+0)|GMT+09:00|Pyongyang (+1)|GMT+09:00
+America/St_Vincent|America/St_Vincent|-14400000|0|St. Vincent (+0)|GMT-04:00|St. Vincent (+1)|GMT-03:00
+Asia/Gaza|Asia/Gaza|7200000|3600000|Gaza (+0)|GMT+02:00|Gaza (+1)|GMT+03:00
+PST8PDT|PST8PDT|-28800000|3600000|GMT-08:00|GMT-08:00|GMT-07:00|GMT-07:00
+Atlantic/Faeroe|Atlantic/Faeroe|0|3600000|Faroe (+0)|GMT|Faroe (+1)|GMT+01:00
+Asia/Qyzylorda|Asia/Qyzylorda|18000000|0|Qyzylorda (+0)|GMT+05:00|Qyzylorda (+1)|GMT+06:00
+Canada/Newfoundland|Canada/Newfoundland|-12600000|3600000|St. John’s (+0)|GMT-03:30|St. John’s (+1)|GMT-02:30
+America/Kentucky/Louisville|America/Kentucky/Louisville|-18000000|3600000|Louisville (+0)|GMT-05:00|Louisville (+1)|GMT-04:00
+America/Yakutat|America/Yakutat|-32400000|3600000|Yakutat (+0)|GMT-09:00|Yakutat (+1)|GMT-08:00
+America/Ciudad_Juarez|America/Ciudad_Juarez|-25200000|3600000|Ciudad Juárez (+0)|GMT-07:00|Ciudad Juárez (+1)|GMT-06:00
+Asia/Ho_Chi_Minh|Asia/Ho_Chi_Minh|25200000|0|Ho Chi Minh (+0)|GMT+07:00|Ho Chi Minh (+1)|GMT+07:00
+Antarctica/Casey|Antarctica/Casey|28800000|0|Casey (+0)|GMT+08:00|Casey (+1)|GMT+08:00
+Europe/Copenhagen|Europe/Copenhagen|3600000|3600000|Copenhagen (+0)|GMT+01:00|Copenhagen (+1)|GMT+02:00
+Africa/Asmara|Africa/Asmara|10800000|0|Asmara (+0)|GMT+03:00|Asmara (+1)|GMT+03:00
+Atlantic/Azores|Atlantic/Azores|-3600000|3600000|Azores (+0)|GMT-01:00|Azores (+1)|GMT
+Europe/Vienna|Europe/Vienna|3600000|3600000|Vienna (+0)|GMT+01:00|Vienna (+1)|GMT+02:00
+ROK|ROK|32400000|0|Seoul (+0)|GMT+09:00|Seoul (+1)|GMT+10:00
+Pacific/Pitcairn|Pacific/Pitcairn|-28800000|0|Pitcairn (+0)|GMT-08:00|Pitcairn (+1)|GMT-08:00
+America/Mazatlan|America/Mazatlan|-25200000|0|Mazatlan (+0)|GMT-07:00|Mazatlan (+1)|GMT-06:00
+Australia/Queensland|Australia/Queensland|36000000|0|Brisbane (+0)|GMT+10:00|Brisbane (+1)|GMT+11:00
+Pacific/Nauru|Pacific/Nauru|43200000|0|Nauru (+0)|GMT+12:00|Nauru (+1)|GMT+12:00
+Europe/Tirane|Europe/Tirane|3600000|3600000|Tirane (+0)|GMT+01:00|Tirane (+1)|GMT+02:00
+Asia/Kolkata|Asia/Kolkata|19800000|0|Kolkata (+0)|GMT+05:30|Kolkata (+1)|GMT+06:30
+Australia/Canberra|Australia/Canberra|36000000|3600000|Sydney (+0)|GMT+10:00|Sydney (+1)|GMT+11:00
+MET|MET|3600000|3600000|Brussels (+0)|GMT+01:00|Brussels (+1)|GMT+02:00
+Australia/Broken_Hill|Australia/Broken_Hill|34200000|3600000|Broken Hill (+0)|GMT+09:30|Broken Hill (+1)|GMT+10:30
+Europe/Riga|Europe/Riga|7200000|3600000|Riga (+0)|GMT+02:00|Riga (+1)|GMT+03:00
+America/Dominica|America/Dominica|-14400000|0|Dominica (+0)|GMT-04:00|Dominica (+1)|GMT-03:00
+Africa/Abidjan|Africa/Abidjan|0|0|Abidjan (+0)|GMT|Abidjan (+1)|GMT
+America/Mendoza|America/Mendoza|-10800000|0|Mendoza (+0)|GMT-03:00|Mendoza (+1)|GMT-02:00
+America/Santarem|America/Santarem|-10800000|0|Santarem (+0)|GMT-03:00|Santarem (+1)|GMT-02:00
+Kwajalein|Kwajalein|43200000|0|Kwajalein (+0)|GMT+12:00|Kwajalein (+1)|GMT+12:00
+America/Asuncion|America/Asuncion|-10800000|0|Asunción (+0)|GMT-03:00|Asunción (+1)|GMT-02:00
+Asia/Ulan_Bator|Asia/Ulan_Bator|28800000|0|Ulaanbaatar (+0)|GMT+08:00|Ulaanbaatar (+1)|GMT+09:00
+NZ|NZ|43200000|3600000|Auckland (+0)|GMT+12:00|Auckland (+1)|GMT+13:00
+America/Boise|America/Boise|-25200000|3600000|Boise (+0)|GMT-07:00|Boise (+1)|GMT-06:00
+Australia/Currie|Australia/Currie|36000000|3600000|Hobart (+0)|GMT+10:00|Hobart (+1)|GMT+11:00
+EST5EDT|EST5EDT|-18000000|3600000|GMT-05:00|GMT-05:00|GMT-04:00|GMT-04:00
+Pacific/Guam|Pacific/Guam|36000000|0|Guam (+0)|GMT+10:00|Guam (+1)|GMT+11:00
+Pacific/Wake|Pacific/Wake|43200000|0|Wake (+0)|GMT+12:00|Wake (+1)|GMT+12:00
+Atlantic/Bermuda|Atlantic/Bermuda|-14400000|3600000|Bermuda (+0)|GMT-04:00|Bermuda (+1)|GMT-03:00
+America/Costa_Rica|America/Costa_Rica|-21600000|0|Costa Rica (+0)|GMT-06:00|Costa Rica (+1)|GMT-05:00
+America/Dawson|America/Dawson|-25200000|0|Dawson (+0)|GMT-07:00|Dawson (+1)|GMT-06:00
+Asia/Chongqing|Asia/Chongqing|28800000|0|Shanghai (+0)|GMT+08:00|Shanghai (+1)|GMT+09:00
+Eire|Eire|0|3600000|Dublin (+0)|GMT|Dublin (+1)|GMT+01:00
+Europe/Amsterdam|Europe/Amsterdam|3600000|3600000|Amsterdam (+0)|GMT+01:00|Amsterdam (+1)|GMT+02:00
+America/Indiana/Knox|America/Indiana/Knox|-21600000|3600000|Knox, Indiana (+0)|GMT-06:00|Knox, Indiana (+1)|GMT-05:00
+PLT|Asia/Karachi|18000000|0|GMT+05:00|GMT+05:00|GMT+06:00|GMT+06:00
+America/North_Dakota/Beulah|America/North_Dakota/Beulah|-21600000|3600000|Beulah, North Dakota (+0)|GMT-06:00|Beulah, North Dakota (+1)|GMT-05:00
+Africa/Accra|Africa/Accra|0|0|Accra (+0)|GMT|Accra (+1)|GMT
+Atlantic/Faroe|Atlantic/Faroe|0|3600000|Faroe (+0)|GMT|Faroe (+1)|GMT+01:00
+Mexico/BajaNorte|Mexico/BajaNorte|-28800000|3600000|Tijuana (+0)|GMT-08:00|Tijuana (+1)|GMT-07:00
+America/Maceio|America/Maceio|-10800000|0|Maceio (+0)|GMT-03:00|Maceio (+1)|GMT-02:00
+Pacific/Apia|Pacific/Apia|46800000|0|Apia (+0)|GMT+13:00|Apia (+1)|GMT+14:00
+America/Atka|America/Atka|-36000000|3600000|Adak (+0)|GMT-10:00|Adak (+1)|GMT-09:00
+Pacific/Niue|Pacific/Niue|-39600000|0|Niue (+0)|GMT-11:00|Niue (+1)|GMT-11:00
+CST|America/Chicago|-21600000|3600000|GMT-06:00|GMT-06:00|GMT-05:00|GMT-05:00
+Australia/Lord_Howe|Australia/Lord_Howe|37800000|1800000|Lord Howe (+0)|GMT+10:30|Lord Howe (+1)|GMT+11:00
+Europe/Dublin|Europe/Dublin|0|3600000|Dublin (+0)|GMT|Dublin (+1)|GMT+01:00
+Pacific/Truk|Pacific/Truk|36000000|0|Chuuk (+0)|GMT+10:00|Chuuk (+1)|GMT+10:00
+MST7MDT|MST7MDT|-25200000|3600000|GMT-07:00|GMT-07:00|GMT-06:00|GMT-06:00
+America/Monterrey|America/Monterrey|-21600000|0|Monterrey (+0)|GMT-06:00|Monterrey (+1)|GMT-05:00
+America/Nassau|America/Nassau|-18000000|3600000|Nassau (+0)|GMT-05:00|Nassau (+1)|GMT-04:00
+SST|Pacific/Guadalcanal|39600000|0|GMT+11:00|GMT+11:00|GMT+11:00|GMT+11:00
+America/Jamaica|America/Jamaica|-18000000|0|Jamaica (+0)|GMT-05:00|Jamaica (+1)|GMT-04:00
+Asia/Bishkek|Asia/Bishkek|21600000|0|Bishkek (+0)|GMT+06:00|Bishkek (+1)|GMT+07:00
+America/Atikokan|America/Atikokan|-18000000|0|Atikokan (+0)|GMT-05:00|Atikokan (+1)|GMT-05:00
+Atlantic/Stanley|Atlantic/Stanley|-10800000|0|Stanley (+0)|GMT-03:00|Stanley (+1)|GMT-02:00
+Australia/NSW|Australia/NSW|36000000|3600000|Sydney (+0)|GMT+10:00|Sydney (+1)|GMT+11:00
+US/Hawaii|US/Hawaii|-36000000|0|Honolulu (+0)|GMT-10:00|Honolulu (+1)|GMT-09:00
+Indian/Mahe|Indian/Mahe|14400000|0|Mahe (+0)|GMT+04:00|Mahe (+1)|GMT+04:00
+Asia/Aqtobe|Asia/Aqtobe|18000000|0|Aqtobe (+0)|GMT+05:00|Aqtobe (+1)|GMT+06:00
+CTT|Asia/Shanghai|28800000|0|GMT+08:00|GMT+08:00|GMT+09:00|GMT+09:00
+America/Sitka|America/Sitka|-32400000|3600000|Sitka (+0)|GMT-09:00|Sitka (+1)|GMT-08:00
+Asia/Vladivostok|Asia/Vladivostok|36000000|0|Vladivostok (+0)|GMT+10:00|Vladivostok (+1)|GMT+11:00
+Africa/Libreville|Africa/Libreville|3600000|0|Libreville (+0)|GMT+01:00|Libreville (+1)|GMT+01:00
+Africa/Maputo|Africa/Maputo|7200000|0|Maputo (+0)|GMT+02:00|Maputo (+1)|GMT+02:00
+America/Kentucky/Monticello|America/Kentucky/Monticello|-18000000|3600000|Monticello, Kentucky (+0)|GMT-05:00|Monticello, Kentucky (+1)|GMT-04:00
+Africa/El_Aaiun|Africa/El_Aaiun|0|0|El Aaiun (+0)|GMT|El Aaiun (+1)|GMT+01:00
+Africa/Ouagadougou|Africa/Ouagadougou|0|0|Ouagadougou (+0)|GMT|Ouagadougou (+1)|GMT
+America/Coral_Harbour|America/Coral_Harbour|-18000000|0|Atikokan (+0)|GMT-05:00|Atikokan (+1)|GMT-05:00
+Pacific/Marquesas|Pacific/Marquesas|-34200000|0|Marquesas (+0)|GMT-09:30|Marquesas (+1)|GMT-09:30
+Brazil/West|Brazil/West|-14400000|0|Manaus (+0)|GMT-04:00|Manaus (+1)|GMT-03:00
+America/Aruba|America/Aruba|-14400000|0|Aruba (+0)|GMT-04:00|Aruba (+1)|GMT-03:00
+America/North_Dakota/Center|America/North_Dakota/Center|-21600000|3600000|Center, North Dakota (+0)|GMT-06:00|Center, North Dakota (+1)|GMT-05:00
+PNT|America/Phoenix|-25200000|0|GMT-07:00|GMT-07:00|GMT-06:00|GMT-06:00
+America/Cayman|America/Cayman|-18000000|0|Cayman (+0)|GMT-05:00|Cayman (+1)|GMT-05:00
+Asia/Ulaanbaatar|Asia/Ulaanbaatar|28800000|0|Ulaanbaatar (+0)|GMT+08:00|Ulaanbaatar (+1)|GMT+09:00
+Asia/Baghdad|Asia/Baghdad|10800000|0|Baghdad (+0)|GMT+03:00|Baghdad (+1)|GMT+04:00
+Europe/San_Marino|Europe/San_Marino|3600000|3600000|San Marino (+0)|GMT+01:00|San Marino (+1)|GMT+02:00
+America/Indiana/Tell_City|America/Indiana/Tell_City|-21600000|3600000|Tell City, Indiana (+0)|GMT-06:00|Tell City, Indiana (+1)|GMT-05:00
+BST|Asia/Dhaka|21600000|0|GMT+06:00|GMT+06:00|GMT+07:00|GMT+07:00
+America/Tijuana|America/Tijuana|-28800000|3600000|Tijuana (+0)|GMT-08:00|Tijuana (+1)|GMT-07:00
+Pacific/Saipan|Pacific/Saipan|36000000|0|Saipan (+0)|GMT+10:00|Saipan (+1)|GMT+11:00
+Africa/Douala|Africa/Douala|3600000|0|Douala (+0)|GMT+01:00|Douala (+1)|GMT+01:00
+America/Chihuahua|America/Chihuahua|-21600000|0|Chihuahua (+0)|GMT-06:00|Chihuahua (+1)|GMT-05:00
+America/Ojinaga|America/Ojinaga|-21600000|3600000|Ojinaga (+0)|GMT-06:00|Ojinaga (+1)|GMT-05:00
+Asia/Hovd|Asia/Hovd|25200000|0|Hovd (+0)|GMT+07:00|Hovd (+1)|GMT+08:00
+America/Anchorage|America/Anchorage|-32400000|3600000|Anchorage (+0)|GMT-09:00|Anchorage (+1)|GMT-08:00
+Chile/EasterIsland|Chile/EasterIsland|-21600000|3600000|Easter (+0)|GMT-06:00|Easter (+1)|GMT-05:00
+America/Halifax|America/Halifax|-14400000|3600000|Halifax (+0)|GMT-04:00|Halifax (+1)|GMT-03:00
+Antarctica/Rothera|Antarctica/Rothera|-10800000|0|Rothera (+0)|GMT-03:00|Rothera (+1)|GMT-03:00
+US/Mountain|US/Mountain|-25200000|3600000|Denver (+0)|GMT-07:00|Denver (+1)|GMT-06:00
+MIT|Pacific/Apia|46800000|0|GMT+13:00|GMT+13:00|GMT+14:00|GMT+14:00
+America/Argentina/San_Luis|America/Argentina/San_Luis|-10800000|0|San Luis (+0)|GMT-03:00|San Luis (+1)|GMT-02:00
+America/Santiago|America/Santiago|-14400000|3600000|Santiago (+0)|GMT-04:00|Santiago (+1)|GMT-03:00
+Asia/Baku|Asia/Baku|14400000|0|Baku (+0)|GMT+04:00|Baku (+1)|GMT+05:00
+ART|Africa/Cairo|7200000|3600000|GMT+02:00|GMT+02:00|GMT+03:00|GMT+03:00
+America/Argentina/Ushuaia|America/Argentina/Ushuaia|-10800000|0|Ushuaia (+0)|GMT-03:00|Ushuaia (+1)|GMT-02:00
+Atlantic/Reykjavik|Atlantic/Reykjavik|0|0|Reykjavik (+0)|GMT|Reykjavik (+1)|GMT
+Africa/Brazzaville|Africa/Brazzaville|3600000|0|Brazzaville (+0)|GMT+01:00|Brazzaville (+1)|GMT+01:00
+Africa/Porto-Novo|Africa/Porto-Novo|3600000|0|Porto-Novo (+0)|GMT+01:00|Porto-Novo (+1)|GMT+01:00
+America/La_Paz|America/La_Paz|-14400000|0|La Paz (+0)|GMT-04:00|La Paz (+1)|GMT-03:00
+Antarctica/DumontDUrville|Antarctica/DumontDUrville|36000000|0|Dumont-d’Urville (+0)|GMT+10:00|Dumont-d’Urville (+1)|GMT+10:00
+Asia/Taipei|Asia/Taipei|28800000|0|Taipei (+0)|GMT+08:00|Taipei (+1)|GMT+09:00
+Antarctica/South_Pole|Antarctica/South_Pole|43200000|3600000|Auckland (+0)|GMT+12:00|Auckland (+1)|GMT+13:00
+Asia/Manila|Asia/Manila|28800000|0|Manila (+0)|GMT+08:00|Manila (+1)|GMT+09:00
+Asia/Bangkok|Asia/Bangkok|25200000|0|Bangkok (+0)|GMT+07:00|Bangkok (+1)|GMT+07:00
+Africa/Dar_es_Salaam|Africa/Dar_es_Salaam|10800000|0|Dar es Salaam (+0)|GMT+03:00|Dar es Salaam (+1)|GMT+03:00
+Poland|Poland|3600000|3600000|Warsaw (+0)|GMT+01:00|Warsaw (+1)|GMT+02:00
+Atlantic/Madeira|Atlantic/Madeira|0|3600000|Madeira (+0)|GMT|Madeira (+1)|GMT+01:00
+America/Thunder_Bay|America/Thunder_Bay|-18000000|3600000|Toronto (+0)|GMT-05:00|Toronto (+1)|GMT-04:00
+Africa/Addis_Ababa|Africa/Addis_Ababa|10800000|0|Addis Ababa (+0)|GMT+03:00|Addis Ababa (+1)|GMT+03:00
+AST|America/Anchorage|-32400000|3600000|GMT-09:00|GMT-09:00|GMT-08:00|GMT-08:00
+Asia/Yangon|Asia/Yangon|23400000|0|Yangon (+0)|GMT+06:30|Yangon (+1)|GMT+06:30
+Europe/Uzhgorod|Europe/Uzhgorod|7200000|3600000|Kyiv (+0)|GMT+02:00|Kyiv (+1)|GMT+03:00
+Brazil/DeNoronha|Brazil/DeNoronha|-7200000|0|Fernando de Noronha (+0)|GMT-02:00|Fernando de Noronha (+1)|GMT-01:00
+Asia/Ashkhabad|Asia/Ashkhabad|18000000|0|Ashgabat (+0)|GMT+05:00|Ashgabat (+1)|GMT+06:00
+America/Indiana/Marengo|America/Indiana/Marengo|-18000000|3600000|Marengo, Indiana (+0)|GMT-05:00|Marengo, Indiana (+1)|GMT-04:00
+America/Creston|America/Creston|-25200000|0|Creston (+0)|GMT-07:00|Creston (+1)|GMT-06:00
+America/Mexico_City|America/Mexico_City|-21600000|0|Mexico City (+0)|GMT-06:00|Mexico City (+1)|GMT-05:00
+Antarctica/Vostok|Antarctica/Vostok|18000000|0|Vostok (+0)|GMT+05:00|Vostok (+1)|GMT+05:00
+Asia/Jerusalem|Asia/Jerusalem|7200000|3600000|Jerusalem (+0)|GMT+02:00|Jerusalem (+1)|GMT+03:00
+Europe/Andorra|Europe/Andorra|3600000|3600000|Andorra (+0)|GMT+01:00|Andorra (+1)|GMT+02:00
+US/Samoa|US/Samoa|-39600000|0|Pago Pago (+0)|GMT-11:00|Pago Pago (+1)|GMT-11:00
+PRC|PRC|28800000|0|Shanghai (+0)|GMT+08:00|Shanghai (+1)|GMT+09:00
+Asia/Vientiane|Asia/Vientiane|25200000|0|Vientiane (+0)|GMT+07:00|Vientiane (+1)|GMT+07:00
+Pacific/Kiritimati|Pacific/Kiritimati|50400000|0|Kiritimati (+0)|GMT+14:00|Kiritimati (+1)|GMT+14:00
+America/Matamoros|America/Matamoros|-21600000|3600000|Matamoros (+0)|GMT-06:00|Matamoros (+1)|GMT-05:00
+America/Blanc-Sablon|America/Blanc-Sablon|-14400000|0|Blanc-Sablon (+0)|GMT-04:00|Blanc-Sablon (+1)|GMT-03:00
+Asia/Riyadh|Asia/Riyadh|10800000|0|Riyadh (+0)|GMT+03:00|Riyadh (+1)|GMT+03:00
+Iceland|Iceland|0|0|Reykjavik (+0)|GMT|Reykjavik (+1)|GMT
+Pacific/Pohnpei|Pacific/Pohnpei|39600000|0|Pohnpei (+0)|GMT+11:00|Pohnpei (+1)|GMT+11:00
+Asia/Ujung_Pandang|Asia/Ujung_Pandang|28800000|0|Makassar (+0)|GMT+08:00|Makassar (+1)|GMT+08:00
+Atlantic/South_Georgia|Atlantic/South_Georgia|-7200000|0|South Georgia (+0)|GMT-02:00|South Georgia (+1)|GMT-02:00
+Europe/Lisbon|Europe/Lisbon|0|3600000|Lisbon (+0)|GMT|Lisbon (+1)|GMT+01:00
+Asia/Harbin|Asia/Harbin|28800000|0|Shanghai (+0)|GMT+08:00|Shanghai (+1)|GMT+09:00
+PRT|America/Puerto_Rico|-14400000|0|GMT-04:00|GMT-04:00|GMT-03:00|GMT-03:00
+Europe/Oslo|Europe/Oslo|3600000|3600000|Oslo (+0)|GMT+01:00|Oslo (+1)|GMT+02:00
+Asia/Novokuznetsk|Asia/Novokuznetsk|25200000|0|Novokuznetsk (+0)|GMT+07:00|Novokuznetsk (+1)|GMT+08:00
+CST6CDT|CST6CDT|-21600000|3600000|GMT-06:00|GMT-06:00|GMT-05:00|GMT-05:00
+Atlantic/Canary|Atlantic/Canary|0|3600000|Canary (+0)|GMT|Canary (+1)|GMT+01:00
+America/Knox_IN|America/Knox_IN|-21600000|3600000|Knox, Indiana (+0)|GMT-06:00|Knox, Indiana (+1)|GMT-05:00
+Asia/Kuwait|Asia/Kuwait|10800000|0|Kuwait (+0)|GMT+03:00|Kuwait (+1)|GMT+03:00
+Pacific/Efate|Pacific/Efate|39600000|0|Efate (+0)|GMT+11:00|Efate (+1)|GMT+12:00
+Africa/Lome|Africa/Lome|0|0|Lome (+0)|GMT|Lome (+1)|GMT
+America/Bogota|America/Bogota|-18000000|0|Bogota (+0)|GMT-05:00|Bogota (+1)|GMT-04:00
+America/Menominee|America/Menominee|-21600000|3600000|Menominee (+0)|GMT-06:00|Menominee (+1)|GMT-05:00
+America/Adak|America/Adak|-36000000|3600000|Adak (+0)|GMT-10:00|Adak (+1)|GMT-09:00
+Pacific/Norfolk|Pacific/Norfolk|39600000|3600000|Norfolk (+0)|GMT+11:00|Norfolk (+1)|GMT+12:00
+America/Resolute|America/Resolute|-21600000|3600000|Resolute (+0)|GMT-06:00|Resolute (+1)|GMT-05:00
+Pacific/Kanton|Pacific/Kanton|46800000|0|Enderbury (+0)|GMT+13:00|Enderbury (+1)|GMT+13:00
+Pacific/Tarawa|Pacific/Tarawa|43200000|0|Tarawa (+0)|GMT+12:00|Tarawa (+1)|GMT+12:00
+Africa/Kampala|Africa/Kampala|10800000|0|Kampala (+0)|GMT+03:00|Kampala (+1)|GMT+03:00
+Asia/Krasnoyarsk|Asia/Krasnoyarsk|25200000|0|Krasnoyarsk (+0)|GMT+07:00|Krasnoyarsk (+1)|GMT+08:00
+Greenwich|Greenwich|0|0|GMT|GMT|GMT|GMT
+PST|America/Los_Angeles|-28800000|3600000|GMT-08:00|GMT-08:00|GMT-07:00|GMT-07:00
+America/Edmonton|America/Edmonton|-21600000|0|Edmonton (+0)|GMT-06:00|Edmonton (+1)|GMT-05:00
+Europe/Podgorica|Europe/Podgorica|3600000|3600000|Podgorica (+0)|GMT+01:00|Podgorica (+1)|GMT+02:00
+Australia/South|Australia/South|34200000|3600000|Adelaide (+0)|GMT+09:30|Adelaide (+1)|GMT+10:30
+Canada/Central|Canada/Central|-18000000|0|Winnipeg (+0)|GMT-05:00|Winnipeg (+1)|GMT-04:00
+Africa/Bujumbura|Africa/Bujumbura|7200000|0|Bujumbura (+0)|GMT+02:00|Bujumbura (+1)|GMT+02:00
+America/Santo_Domingo|America/Santo_Domingo|-14400000|0|Santo Domingo (+0)|GMT-04:00|Santo Domingo (+1)|GMT-03:30
+US/Eastern|US/Eastern|-18000000|3600000|New York (+0)|GMT-05:00|New York (+1)|GMT-04:00
+Europe/Minsk|Europe/Minsk|10800000|0|Minsk (+0)|GMT+03:00|Minsk (+1)|GMT+04:00
+Pacific/Auckland|Pacific/Auckland|43200000|3600000|Auckland (+0)|GMT+12:00|Auckland (+1)|GMT+13:00
+Africa/Casablanca|Africa/Casablanca|0|0|Casablanca (+0)|GMT|Casablanca (+1)|GMT+01:00
+America/Glace_Bay|America/Glace_Bay|-14400000|3600000|Glace Bay (+0)|GMT-04:00|Glace Bay (+1)|GMT-03:00
+Canada/Eastern|Canada/Eastern|-18000000|3600000|Toronto (+0)|GMT-05:00|Toronto (+1)|GMT-04:00
+Asia/Qatar|Asia/Qatar|10800000|0|Qatar (+0)|GMT+03:00|Qatar (+1)|GMT+03:00
+Europe/Kiev|Europe/Kiev|7200000|3600000|Kyiv (+0)|GMT+02:00|Kyiv (+1)|GMT+03:00
+Singapore|Singapore|28800000|0|Singapore (+0)|GMT+08:00|Singapore (+1)|GMT+08:20
+Asia/Magadan|Asia/Magadan|39600000|0|Magadan (+0)|GMT+11:00|Magadan (+1)|GMT+12:00
+America/Port-au-Prince|America/Port-au-Prince|-18000000|3600000|Port-au-Prince (+0)|GMT-05:00|Port-au-Prince (+1)|GMT-04:00
+Europe/Belfast|Europe/Belfast|0|3600000|London (+0)|GMT|London (+1)|GMT+01:00
+America/St_Barthelemy|America/St_Barthelemy|-14400000|0|St. Barthélemy (+0)|GMT-04:00|St. Barthélemy (+1)|GMT-03:00
+Asia/Ashgabat|Asia/Ashgabat|18000000|0|Ashgabat (+0)|GMT+05:00|Ashgabat (+1)|GMT+06:00
+Africa/Luanda|Africa/Luanda|3600000|0|Luanda (+0)|GMT+01:00|Luanda (+1)|GMT+01:00
+America/Nipigon|America/Nipigon|-18000000|3600000|Toronto (+0)|GMT-05:00|Toronto (+1)|GMT-04:00
+Atlantic/Jan_Mayen|Atlantic/Jan_Mayen|3600000|3600000|Longyearbyen (+0)|GMT+01:00|Longyearbyen (+1)|GMT+02:00
+Brazil/Acre|Brazil/Acre|-18000000|0|Rio Branco (+0)|GMT-05:00|Rio Branco (+1)|GMT-04:00
+Asia/Muscat|Asia/Muscat|14400000|0|Muscat (+0)|GMT+04:00|Muscat (+1)|GMT+04:00
+Asia/Bahrain|Asia/Bahrain|10800000|0|Bahrain (+0)|GMT+03:00|Bahrain (+1)|GMT+03:00
+Europe/Vilnius|Europe/Vilnius|7200000|3600000|Vilnius (+0)|GMT+02:00|Vilnius (+1)|GMT+03:00
+America/Fortaleza|America/Fortaleza|-10800000|0|Fortaleza (+0)|GMT-03:00|Fortaleza (+1)|GMT-02:00
+US/East-Indiana|US/East-Indiana|-18000000|3600000|Indianapolis (+0)|GMT-05:00|Indianapolis (+1)|GMT-04:00
+America/Hermosillo|America/Hermosillo|-25200000|0|Hermosillo (+0)|GMT-07:00|Hermosillo (+1)|GMT-06:00
+America/Cancun|America/Cancun|-18000000|0|Cancún (+0)|GMT-05:00|Cancún (+1)|GMT-04:00
+Africa/Maseru|Africa/Maseru|7200000|0|Maseru (+0)|GMT+02:00|Maseru (+1)|GMT+03:00
+Pacific/Kosrae|Pacific/Kosrae|39600000|0|Kosrae (+0)|GMT+11:00|Kosrae (+1)|GMT+11:00
+Africa/Kinshasa|Africa/Kinshasa|3600000|0|Kinshasa (+0)|GMT+01:00|Kinshasa (+1)|GMT+01:00
+Asia/Kathmandu|Asia/Kathmandu|20700000|0|Kathmandu (+0)|GMT+05:45|Kathmandu (+1)|GMT+05:45
+Asia/Seoul|Asia/Seoul|32400000|0|Seoul (+0)|GMT+09:00|Seoul (+1)|GMT+10:00
+Australia/Sydney|Australia/Sydney|36000000|3600000|Sydney (+0)|GMT+10:00|Sydney (+1)|GMT+11:00
+America/Lima|America/Lima|-18000000|0|Lima (+0)|GMT-05:00|Lima (+1)|GMT-04:00
+Australia/LHI|Australia/LHI|37800000|1800000|Lord Howe (+0)|GMT+10:30|Lord Howe (+1)|GMT+11:00
+America/St_Lucia|America/St_Lucia|-14400000|0|St. Lucia (+0)|GMT-04:00|St. Lucia (+1)|GMT-03:00
+Europe/Madrid|Europe/Madrid|3600000|3600000|Madrid (+0)|GMT+01:00|Madrid (+1)|GMT+02:00
+America/Bahia_Banderas|America/Bahia_Banderas|-21600000|0|Bahía de Banderas (+0)|GMT-06:00|Bahía de Banderas (+1)|GMT-05:00
+America/Montserrat|America/Montserrat|-14400000|0|Montserrat (+0)|GMT-04:00|Montserrat (+1)|GMT-03:00
+Asia/Brunei|Asia/Brunei|28800000|0|Brunei (+0)|GMT+08:00|Brunei (+1)|GMT+08:20
+America/Santa_Isabel|America/Santa_Isabel|-28800000|3600000|Tijuana (+0)|GMT-08:00|Tijuana (+1)|GMT-07:00
+Canada/Mountain|Canada/Mountain|-21600000|0|Edmonton (+0)|GMT-06:00|Edmonton (+1)|GMT-05:00
+America/Cambridge_Bay|America/Cambridge_Bay|-25200000|3600000|Cambridge Bay (+0)|GMT-07:00|Cambridge Bay (+1)|GMT-06:00
+Asia/Colombo|Asia/Colombo|19800000|0|Colombo (+0)|GMT+05:30|Colombo (+1)|GMT+06:30
+Australia/West|Australia/West|28800000|0|Perth (+0)|GMT+08:00|Perth (+1)|GMT+09:00
+Indian/Antananarivo|Indian/Antananarivo|10800000|0|Antananarivo (+0)|GMT+03:00|Antananarivo (+1)|GMT+03:00
+Australia/Brisbane|Australia/Brisbane|36000000|0|Brisbane (+0)|GMT+10:00|Brisbane (+1)|GMT+11:00
+Indian/Mayotte|Indian/Mayotte|10800000|0|Mayotte (+0)|GMT+03:00|Mayotte (+1)|GMT+03:00
+US/Indiana-Starke|US/Indiana-Starke|-21600000|3600000|Knox, Indiana (+0)|GMT-06:00|Knox, Indiana (+1)|GMT-05:00
+Asia/Urumqi|Asia/Urumqi|21600000|0|Urumqi (+0)|GMT+06:00|Urumqi (+1)|GMT+06:00
+US/Aleutian|US/Aleutian|-36000000|3600000|Adak (+0)|GMT-10:00|Adak (+1)|GMT-09:00
+Europe/Volgograd|Europe/Volgograd|10800000|0|Volgograd (+0)|GMT+03:00|Volgograd (+1)|GMT+04:00
+America/Lower_Princes|America/Lower_Princes|-14400000|0|Lower Prince’s Quarter (+0)|GMT-04:00|Lower Prince’s Quarter (+1)|GMT-03:00
+America/Vancouver|America/Vancouver|-25200000|0|Vancouver (+0)|GMT-07:00|Vancouver (+1)|GMT-06:00
+Africa/Blantyre|Africa/Blantyre|7200000|0|Blantyre (+0)|GMT+02:00|Blantyre (+1)|GMT+02:00
+America/Rio_Branco|America/Rio_Branco|-18000000|0|Rio Branco (+0)|GMT-05:00|Rio Branco (+1)|GMT-04:00
+America/Danmarkshavn|America/Danmarkshavn|0|0|Danmarkshavn (+0)|GMT|Danmarkshavn (+1)|GMT+01:00
+America/Detroit|America/Detroit|-18000000|3600000|Detroit (+0)|GMT-05:00|Detroit (+1)|GMT-04:00
+America/Thule|America/Thule|-14400000|3600000|Thule (+0)|GMT-04:00|Thule (+1)|GMT-03:00
+Africa/Lusaka|Africa/Lusaka|7200000|0|Lusaka (+0)|GMT+02:00|Lusaka (+1)|GMT+02:00
+Asia/Hong_Kong|Asia/Hong_Kong|28800000|0|Hong Kong (+0)|GMT+08:00|Hong Kong (+1)|GMT+09:00
+Iran|Iran|12600000|0|Tehran (+0)|GMT+03:30|Tehran (+1)|GMT+04:30
+America/Argentina/La_Rioja|America/Argentina/La_Rioja|-10800000|0|La Rioja (+0)|GMT-03:00|La Rioja (+1)|GMT-02:00
+Africa/Dakar|Africa/Dakar|0|0|Dakar (+0)|GMT|Dakar (+1)|GMT
+America/Tortola|America/Tortola|-14400000|0|Tortola (+0)|GMT-04:00|Tortola (+1)|GMT-03:00
+America/Porto_Velho|America/Porto_Velho|-14400000|0|Porto Velho (+0)|GMT-04:00|Porto Velho (+1)|GMT-03:00
+Asia/Sakhalin|Asia/Sakhalin|39600000|0|Sakhalin (+0)|GMT+11:00|Sakhalin (+1)|GMT+12:00
+America/Scoresbysund|America/Scoresbysund|-7200000|3600000|Ittoqqortoormiit (+0)|GMT-02:00|Ittoqqortoormiit (+1)|GMT-01:00
+Asia/Kamchatka|Asia/Kamchatka|43200000|0|Kamchatka (+0)|GMT+12:00|Kamchatka (+1)|GMT+13:00
+Asia/Thimbu|Asia/Thimbu|21600000|0|Thimphu (+0)|GMT+06:00|Thimphu (+1)|GMT+06:00
+Africa/Harare|Africa/Harare|7200000|0|Harare (+0)|GMT+02:00|Harare (+1)|GMT+02:00
+Navajo|Navajo|-25200000|3600000|Denver (+0)|GMT-07:00|Denver (+1)|GMT-06:00
+America/Nome|America/Nome|-32400000|3600000|Nome (+0)|GMT-09:00|Nome (+1)|GMT-08:00
+NST|Pacific/Auckland|43200000|3600000|GMT+12:00|GMT+12:00|GMT+13:00|GMT+13:00
+Europe/Tallinn|Europe/Tallinn|7200000|3600000|Tallinn (+0)|GMT+02:00|Tallinn (+1)|GMT+03:00
+Turkey|Turkey|10800000|0|Istanbul (+0)|GMT+03:00|Istanbul (+1)|GMT+04:00
+Africa/Khartoum|Africa/Khartoum|7200000|0|Khartoum (+0)|GMT+02:00|Khartoum (+1)|GMT+03:00
+Africa/Johannesburg|Africa/Johannesburg|7200000|0|Johannesburg (+0)|GMT+02:00|Johannesburg (+1)|GMT+03:00
+EAT|Africa/Addis_Ababa|10800000|0|GMT+03:00|GMT+03:00|GMT+03:00|GMT+03:00
+Africa/Bangui|Africa/Bangui|3600000|0|Bangui (+0)|GMT+01:00|Bangui (+1)|GMT+01:00
+Europe/Belgrade|Europe/Belgrade|3600000|3600000|Belgrade (+0)|GMT+01:00|Belgrade (+1)|GMT+02:00
+Jamaica|Jamaica|-18000000|0|Jamaica (+0)|GMT-05:00|Jamaica (+1)|GMT-04:00
+Africa/Bissau|Africa/Bissau|0|0|Bissau (+0)|GMT|Bissau (+1)|GMT
+Asia/Tehran|Asia/Tehran|12600000|0|Tehran (+0)|GMT+03:30|Tehran (+1)|GMT+04:30
+WET|WET|0|3600000|Lisbon (+0)|GMT|Lisbon (+1)|GMT+01:00
+Africa/Juba|Africa/Juba|7200000|0|Juba (+0)|GMT+02:00|Juba (+1)|GMT+03:00
+America/Campo_Grande|America/Campo_Grande|-14400000|0|Campo Grande (+0)|GMT-04:00|Campo Grande (+1)|GMT-03:00
+America/Belem|America/Belem|-10800000|0|Belem (+0)|GMT-03:00|Belem (+1)|GMT-02:00
+Etc/Greenwich|Etc/Greenwich|0|0|GMT|GMT|GMT|GMT
+Asia/Saigon|Asia/Saigon|25200000|0|Ho Chi Minh (+0)|GMT+07:00|Ho Chi Minh (+1)|GMT+07:00
+America/Ensenada|America/Ensenada|-28800000|3600000|Tijuana (+0)|GMT-08:00|Tijuana (+1)|GMT-07:00
+Pacific/Midway|Pacific/Midway|-39600000|0|Midway (+0)|GMT-11:00|Midway (+1)|GMT-11:00
+America/Jujuy|America/Jujuy|-10800000|0|Jujuy (+0)|GMT-03:00|Jujuy (+1)|GMT-02:00
+Africa/Timbuktu|Africa/Timbuktu|0|0|Bamako (+0)|GMT|Bamako (+1)|GMT
+America/Bahia|America/Bahia|-10800000|0|Bahia (+0)|GMT-03:00|Bahia (+1)|GMT-02:00
+America/Goose_Bay|America/Goose_Bay|-14400000|3600000|Goose Bay (+0)|GMT-04:00|Goose Bay (+1)|GMT-03:00
+America/Virgin|America/Virgin|-14400000|0|St. Thomas (+0)|GMT-04:00|St. Thomas (+1)|GMT-03:00
+America/Pangnirtung|America/Pangnirtung|-18000000|3600000|Iqaluit (+0)|GMT-05:00|Iqaluit (+1)|GMT-04:00
+Asia/Katmandu|Asia/Katmandu|20700000|0|Kathmandu (+0)|GMT+05:45|Kathmandu (+1)|GMT+05:45
+America/Phoenix|America/Phoenix|-25200000|0|Phoenix (+0)|GMT-07:00|Phoenix (+1)|GMT-06:00
+MST|America/Phoenix|-25200000|0|Phoenix (+0)|GMT-07:00|Phoenix (+1)|GMT-06:00
+Africa/Niamey|Africa/Niamey|3600000|0|Niamey (+0)|GMT+01:00|Niamey (+1)|GMT+01:00
+America/Whitehorse|America/Whitehorse|-25200000|0|Whitehorse (+0)|GMT-07:00|Whitehorse (+1)|GMT-06:00
+Pacific/Noumea|Pacific/Noumea|39600000|0|Noumea (+0)|GMT+11:00|Noumea (+1)|GMT+12:00
+Asia/Tbilisi|Asia/Tbilisi|14400000|0|Tbilisi (+0)|GMT+04:00|Tbilisi (+1)|GMT+05:00
+ECT|Europe/Paris|3600000|3600000|GMT+01:00|GMT+01:00|GMT+02:00|GMT+02:00
+America/Montreal|America/Montreal|-18000000|3600000|Toronto (+0)|GMT-05:00|Toronto (+1)|GMT-04:00
+Asia/Makassar|Asia/Makassar|28800000|0|Makassar (+0)|GMT+08:00|Makassar (+1)|GMT+08:00
+America/Argentina/San_Juan|America/Argentina/San_Juan|-10800000|0|San Juan (+0)|GMT-03:00|San Juan (+1)|GMT-02:00
+Hongkong|Hongkong|28800000|0|Hong Kong (+0)|GMT+08:00|Hong Kong (+1)|GMT+09:00
+Asia/Nicosia|Asia/Nicosia|7200000|3600000|Nicosia (+0)|GMT+02:00|Nicosia (+1)|GMT+03:00
+America/Indiana/Winamac|America/Indiana/Winamac|-18000000|3600000|Winamac, Indiana (+0)|GMT-05:00|Winamac, Indiana (+1)|GMT-04:00
+America/Argentina/ComodRivadavia|America/Argentina/ComodRivadavia|-10800000|0|Catamarca (+0)|GMT-03:00|Catamarca (+1)|GMT-02:00
+America/Boa_Vista|America/Boa_Vista|-14400000|0|Boa Vista (+0)|GMT-04:00|Boa Vista (+1)|GMT-03:00
+America/Grenada|America/Grenada|-14400000|0|Grenada (+0)|GMT-04:00|Grenada (+1)|GMT-03:00
+Asia/Atyrau|Asia/Atyrau|18000000|0|Atyrau (+0)|GMT+05:00|Atyrau (+1)|GMT+06:00
+Australia/Darwin|Australia/Darwin|34200000|0|Darwin (+0)|GMT+09:30|Darwin (+1)|GMT+10:30
+Asia/Khandyga|Asia/Khandyga|32400000|0|Khandyga (+0)|GMT+09:00|Khandyga (+1)|GMT+10:00
+Asia/Kuala_Lumpur|Asia/Kuala_Lumpur|28800000|0|Kuala Lumpur (+0)|GMT+08:00|Kuala Lumpur (+1)|GMT+08:20
+Asia/Thimphu|Asia/Thimphu|21600000|0|Thimphu (+0)|GMT+06:00|Thimphu (+1)|GMT+06:00
+Asia/Rangoon|Asia/Rangoon|23400000|0|Yangon (+0)|GMT+06:30|Yangon (+1)|GMT+06:30
+Europe/Bratislava|Europe/Bratislava|3600000|3600000|Bratislava (+0)|GMT+01:00|Bratislava (+1)|GMT+02:00
+Asia/Calcutta|Asia/Calcutta|19800000|0|Kolkata (+0)|GMT+05:30|Kolkata (+1)|GMT+06:30
+America/Argentina/Tucuman|America/Argentina/Tucuman|-10800000|0|Tucuman (+0)|GMT-03:00|Tucuman (+1)|GMT-02:00
+Asia/Kabul|Asia/Kabul|16200000|0|Kabul (+0)|GMT+04:30|Kabul (+1)|GMT+04:30
+Indian/Cocos|Indian/Cocos|23400000|0|Cocos (+0)|GMT+06:30|Cocos (+1)|GMT+06:30
+Japan|Japan|32400000|0|Tokyo (+0)|GMT+09:00|Tokyo (+1)|GMT+10:00
+Pacific/Tongatapu|Pacific/Tongatapu|46800000|0|Tongatapu (+0)|GMT+13:00|Tongatapu (+1)|GMT+14:00
+America/New_York|America/New_York|-18000000|3600000|New York (+0)|GMT-05:00|New York (+1)|GMT-04:00
+America/Nuuk|America/Nuuk|-7200000|3600000|Nuuk (+0)|GMT-02:00|Nuuk (+1)|GMT-01:00
+W-SU|W-SU|10800000|0|Moscow (+0)|GMT+03:00|Moscow (+1)|GMT+04:00
+America/Merida|America/Merida|-21600000|0|Mérida (+0)|GMT-06:00|Mérida (+1)|GMT-05:00
+EET|EET|7200000|3600000|Athens (+0)|GMT+02:00|Athens (+1)|GMT+03:00
+CAT|Africa/Harare|7200000|0|GMT+02:00|GMT+02:00|GMT+02:00|GMT+02:00
+America/Rosario|America/Rosario|-10800000|0|Cordoba (+0)|GMT-03:00|Cordoba (+1)|GMT-02:00
+Canada/Saskatchewan|Canada/Saskatchewan|-21600000|0|Regina (+0)|GMT-06:00|Regina (+1)|GMT-05:00
+America/St_Kitts|America/St_Kitts|-14400000|0|St. Kitts (+0)|GMT-04:00|St. Kitts (+1)|GMT-03:00
+Arctic/Longyearbyen|Arctic/Longyearbyen|3600000|3600000|Longyearbyen (+0)|GMT+01:00|Longyearbyen (+1)|GMT+02:00
+America/Fort_Nelson|America/Fort_Nelson|-25200000|0|Fort Nelson (+0)|GMT-07:00|Fort Nelson (+1)|GMT-06:00
+America/Caracas|America/Caracas|-14400000|0|Caracas (+0)|GMT-04:00|Caracas (+1)|GMT-04:00
+America/Guadeloupe|America/Guadeloupe|-14400000|0|Guadeloupe (+0)|GMT-04:00|Guadeloupe (+1)|GMT-03:00
+Asia/Hebron|Asia/Hebron|7200000|3600000|Hebron (+0)|GMT+02:00|Hebron (+1)|GMT+03:00
+Indian/Kerguelen|Indian/Kerguelen|18000000|0|Kerguelen (+0)|GMT+05:00|Kerguelen (+1)|GMT+05:00
+Africa/Monrovia|Africa/Monrovia|0|0|Monrovia (+0)|GMT|Monrovia (+1)|GMT
+Asia/Ust-Nera|Asia/Ust-Nera|36000000|0|Ust-Nera (+0)|GMT+10:00|Ust-Nera (+1)|GMT+11:00
+Egypt|Egypt|7200000|3600000|Cairo (+0)|GMT+02:00|Cairo (+1)|GMT+03:00
+America/North_Dakota/New_Salem|America/North_Dakota/New_Salem|-21600000|3600000|New Salem, North Dakota (+0)|GMT-06:00|New Salem, North Dakota (+1)|GMT-05:00
+Asia/Anadyr|Asia/Anadyr|43200000|0|Anadyr (+0)|GMT+12:00|Anadyr (+1)|GMT+13:00
+Australia/Melbourne|Australia/Melbourne|36000000|3600000|Melbourne (+0)|GMT+10:00|Melbourne (+1)|GMT+11:00
+Asia/Irkutsk|Asia/Irkutsk|28800000|0|Irkutsk (+0)|GMT+08:00|Irkutsk (+1)|GMT+09:00
+America/Shiprock|America/Shiprock|-25200000|3600000|Denver (+0)|GMT-07:00|Denver (+1)|GMT-06:00
+America/Winnipeg|America/Winnipeg|-18000000|0|Winnipeg (+0)|GMT-05:00|Winnipeg (+1)|GMT-04:00
+Europe/Vatican|Europe/Vatican|3600000|3600000|Vatican (+0)|GMT+01:00|Vatican (+1)|GMT+02:00
+Asia/Tokyo|Asia/Tokyo|32400000|0|Tokyo (+0)|GMT+09:00|Tokyo (+1)|GMT+10:00
+America/Toronto|America/Toronto|-18000000|3600000|Toronto (+0)|GMT-05:00|Toronto (+1)|GMT-04:00
+Asia/Singapore|Asia/Singapore|28800000|0|Singapore (+0)|GMT+08:00|Singapore (+1)|GMT+08:20
+Australia/Lindeman|Australia/Lindeman|36000000|0|Lindeman (+0)|GMT+10:00|Lindeman (+1)|GMT+11:00
+America/Los_Angeles|America/Los_Angeles|-28800000|3600000|Los Angeles (+0)|GMT-08:00|Los Angeles (+1)|GMT-07:00
+Pacific/Majuro|Pacific/Majuro|43200000|0|Majuro (+0)|GMT+12:00|Majuro (+1)|GMT+12:00
+America/Argentina/Buenos_Aires|America/Argentina/Buenos_Aires|-10800000|0|Buenos Aires (+0)|GMT-03:00|Buenos Aires (+1)|GMT-02:00
+Europe/Nicosia|Europe/Nicosia|7200000|3600000|Nicosia (+0)|GMT+02:00|Nicosia (+1)|GMT+03:00
+Pacific/Guadalcanal|Pacific/Guadalcanal|39600000|0|Guadalcanal (+0)|GMT+11:00|Guadalcanal (+1)|GMT+11:00
+Europe/Athens|Europe/Athens|7200000|3600000|Athens (+0)|GMT+02:00|Athens (+1)|GMT+03:00
+US/Pacific|US/Pacific|-28800000|3600000|Los Angeles (+0)|GMT-08:00|Los Angeles (+1)|GMT-07:00
+Europe/Monaco|Europe/Monaco|3600000|3600000|Monaco (+0)|GMT+01:00|Monaco (+1)|GMT+02:00

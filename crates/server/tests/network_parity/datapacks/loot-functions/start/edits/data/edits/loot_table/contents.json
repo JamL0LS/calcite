@@ -1,0 +1,112 @@
+{
+  "random_sequence": "edits:contents",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:shulker_box",
+          "modifier": [
+            {
+              "type": "minecraft:set_contents",
+              "component": "container",
+              "entries": [
+                { "type": "minecraft:item", "name": "minecraft:stone", "modifier": [ { "type": "minecraft:set_count", "count": 70 } ] },
+                { "type": "minecraft:empty" },
+                { "type": "minecraft:item", "name": "minecraft:stick", "modifier": [ { "type": "minecraft:set_count", "count": 0 } ] },
+                { "type": "minecraft:group", "children": [ { "type": "minecraft:item", "name": "minecraft:apple" }, { "type": "minecraft:item", "name": "minecraft:bread", "weight": 0 } ] }
+              ]
+            },
+            {
+              "type": "minecraft:modify_contents",
+              "component": "minecraft:container",
+              "modifier": [ { "type": "minecraft:set_count", "count": 1, "add": true }, { "type": "minecraft:set_name", "name": "Inner" } ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bundle",
+          "modifier": [
+            {
+              "type": "minecraft:set_contents",
+              "component": "bundle_contents",
+              "entries": [
+                { "type": "minecraft:item", "name": "minecraft:stone", "modifier": [ { "type": "minecraft:set_count", "count": 10 } ] },
+                { "type": "minecraft:item", "name": "minecraft:feather" },
+                { "type": "minecraft:item", "name": "minecraft:stone", "modifier": [ { "type": "minecraft:set_count", "count": 60 } ] },
+                { "type": "minecraft:item", "name": "minecraft:shulker_box" }
+              ]
+            },
+            { "type": "minecraft:modify_contents", "component": "bundle_contents", "modifier": { "type": "minecraft:set_count", "count": 2 } }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:crossbow",
+          "modifier": [
+            { "type": "minecraft:set_contents", "component": "charged_projectiles", "entries": [ { "type": "minecraft:item", "name": "minecraft:arrow" }, { "type": "minecraft:empty" } ] },
+            { "type": "minecraft:modify_contents", "component": "container", "modifier": { "type": "minecraft:set_count", "count": 5 } }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "modifier": [
+            { "type": "minecraft:set_book_cover", "title": "T", "author": "A" },
+            { "type": "minecraft:set_written_book_pages", "pages": [ "a", [ "b", { "text": "c", "bold": true } ], { "raw": "r", "filtered": { "text": "f" } } ], "mode": "append" },
+            { "type": "minecraft:set_written_book_pages", "pages": [ "z" ], "mode": "replace_section", "offset": 1, "size": 1 }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:player_head",
+          "modifier": [
+            { "type": "minecraft:fill_player_head", "entity": "attacker" },
+            { "type": "minecraft:set_name", "name": "Head" },
+            { "type": "minecraft:copy_name", "source": "attacker" },
+            { "type": "minecraft:fill_player_head", "entity": "this" },
+            { "type": "minecraft:set_custom_data", "tag": "{a:1b, list:[1,2], 'q':\"s\"}" },
+            { "type": "minecraft:set_custom_data", "tag": { "b": 2 } }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:stick",
+          "modifier": [
+            { "type": "minecraft:set_name", "name": "Named" },
+            { "type": "minecraft:copy_name", "source": "this" },
+            { "type": "minecraft:copy_components", "source": "tool" },
+            { "type": "minecraft:fill_player_head", "entity": "this" }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "pack": {
+    "description": "Test instances and environments the game-test-runs group runs",
+    "min_format": 121,
+    "max_format": 121
+  }
+}

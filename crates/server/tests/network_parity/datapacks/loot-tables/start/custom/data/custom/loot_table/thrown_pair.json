@@ -1,0 +1,9 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": { "type": "minecraft:enchantment_level", "amount": { "type": "minecraft:lookup", "values": [1.0, 2.0], "fallback": 4.0 } },
+      "entries": [ { "type": "minecraft:item", "name": "minecraft:stick" } ]
+    }
+  ]
+}

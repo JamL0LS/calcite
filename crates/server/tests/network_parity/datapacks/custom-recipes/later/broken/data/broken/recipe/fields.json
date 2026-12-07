@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:smelting",
+  "category": "tools",
+  "ingredient": [],
+  "result": {"count": 3}
+}

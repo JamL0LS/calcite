@@ -1,0 +1,93 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace.dependencies]
+calcite-math = { path = "crates/math" }
+calcite-random = { path = "crates/random" }
+calcite-nbt = { path = "crates/nbt" }
+calcite-snbt = { path = "crates/snbt" }
+calcite-datafix = { path = "crates/datafix" }
+calcite-codec = { path = "crates/codec" }
+calcite-anvil = { path = "crates/anvil" }
+calcite-world = { path = "crates/world" }
+calcite-data = { path = "crates/data" }
+calcite-protocol = { path = "crates/protocol" }
+calcite-items = { path = "crates/items" }
+calcite-java = { path = "crates/java" }
+calcite-brigadier = { path = "crates/brigadier" }
+calcite-bot = { path = "crates/bot" }
+calcite-vanilla = { path = "crates/vanilla" }
+calcite-parity = { path = "crates/parity" }
+calcite-ai = { path = "crates/ai" }
+calcite-pathfinding = { path = "crates/pathfinding" }
+calcite-worldgen = { path = "crates/worldgen" }
+calcite-structures = { path = "crates/structures" }
+calcite-lighting = { path = "crates/lighting" }
+calcite-loot = { path = "crates/loot" }
+calcite-recipes = { path = "crates/recipes" }
+calcite-advancements = { path = "crates/advancements" }
+calcite-physics = { path = "crates/physics" }
+calcite-registries = { path = "crates/registries" }
+calcite-gamefiles = { path = "crates/gamefiles" }
+calcite-byte-compare = { path = "crates/byte-compare" }
+calcite-console = { path = "crates/console" }
+calcite-mark = { path = "crates/mark" }
+core-math = "1.4"
+libm = "0.2.16"
+md-5 = "0.10"
+sha2 = "0.11"
+eframe = { version = "0.37", default-features = false, features = ["glow", "x11", "clipboard"] }
+winit = { version = "0.30.13", default-features = false, features = ["x11"] }
+toml = "0.9"
+serde_json = "1"
+fancy-regex = "0.14"
+flate2 = { version = "1", default-features = false, features = ["zlib-rs"] }
+libdeflater = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "net", "io-util", "time", "macros", "sync", "signal"] }
+serde = { version = "1", features = ["derive"] }
+jiff = { version = "0.2", features = ["tzdb-bundle-always"] }
+backtrace = "0.3"
+getrandom = { version = "0.4", features = ["sys_rng"] }
+socket2 = "0.6"
+mimalloc = { version = "0.1", default-features = false }
+smallvec = "1"
+rustix = { version = "1", default-features = false, features = ["std", "fs", "process"] }
+sysinfo = { version = "0.40", default-features = false, features = ["system"] }
+file-id = "0.2"
+sha1 = "0.11"
+crc32fast = "1"
+aes = "0.8"
+cbc = "0.1"
+hmac = "0.13"
+pbkdf2 = { version = "0.13", default-features = false, features = ["hmac"] }
+httparse = "1"
+cfb8 = "0.8"
+rsa = { version = "0.10", features = ["getrandom", "pkcs1v15"] }
+ureq = { version = "3", default-features = false, features = ["rustls-no-provider", "platform-verifier"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[profile.dev.package.rsa]
+opt-level = 3
+
+[profile.release]
+opt-level = 1
+incremental = true
+
+[profile.dist]
+inherits = "release"
+opt-level = 3
+incremental = false
+lto = "thin"
+strip = "symbols"

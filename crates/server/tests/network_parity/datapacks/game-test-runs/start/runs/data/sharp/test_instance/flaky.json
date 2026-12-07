@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "function": "sharp:nope",
+  "max_ticks": 2,
+  "max_attempts": 3,
+  "required_successes": 2,
+  "structure": "minecraft:empty"
+}

@@ -1,0 +1,23 @@
+[package]
+name = "calcite-items"
+description = "Vanilla item stacks and their data components: read from saved NBT with vanilla's codec rules and written to clients byte for byte"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+calcite-brigadier.workspace = true
+calcite-codec.workspace = true
+calcite-data.workspace = true
+calcite-java.workspace = true
+calcite-nbt.workspace = true
+calcite-protocol.workspace = true
+calcite-random.workspace = true
+calcite-snbt.workspace = true
+
+[dev-dependencies]
+calcite-parity.workspace = true
+calcite-registries.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,1 @@
+{"pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "minecraft:diamond_sword", "modifier": [{"type": "minecraft:set_components", "components": {"minecraft:damage": 5, "!minecraft:max_damage": {}, "minecraft:custom_data": {"n": 1, "f": 1.5}}}]}]}]}

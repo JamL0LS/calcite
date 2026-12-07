@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "minecraft:golden_apple"}], "condition": {"type": "minecraft:match_block", "blocks": "minecraft:barrel", "state": {"open": "false"}, "nbt": "{Items:[{id:\"minecraft:apple\"}]}"}},
+    {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "minecraft:barrel", "modifier": [
+      {"type": "minecraft:copy_custom_data", "source": {"type": "minecraft:context", "target": "block_entity"}, "ops": [
+        {"source": "Items", "target": "stored", "op": "replace"},
+        {"source": "CustomName", "target": "name", "op": "replace"},
+        {"source": "id", "target": "kind", "op": "replace"},
+        {"source": "x", "target": "where.x", "op": "replace"},
+        {"source": "components", "target": "parts", "op": "merge"}
+      ]},
+      {"type": "minecraft:copy_custom_data", "source": "this", "ops": [
+        {"source": "Pos", "target": "breaker", "op": "replace"},
+        {"source": "SelectedItem.id", "target": "tool", "op": "replace"}
+      ]}
+    ]}]}
+  ]
+}

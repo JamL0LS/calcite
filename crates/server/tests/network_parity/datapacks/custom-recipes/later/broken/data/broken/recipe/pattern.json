@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["#X", "##"],
+  "key": {
+    "#": "minecraft:stone",
+    "Y": "minecraft:dirt"
+  },
+  "result": {
+    "id": "minecraft:stone",
+    "count": 100
+  }
+}

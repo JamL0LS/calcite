@@ -1,0 +1,246 @@
+use std::cell::Cell;
+
+use super::Entities;
+use super::cells::Footprint;
+use super::entity::Entity;
+use super::pushing::Bulk;
+use crate::physics::Aabb;
+
+pub const NO_SLOT: u32 = u32::MAX;
+const NO_GROUP: u32 = u32::MAX;
+const UNSURE: Aabb = Aabb { min: [f64::NAN; 3], max: [f64::NAN; 3] };
+const EMPTY: Aabb = Aabb { min: [f64::INFINITY; 3], max: [f64::NEG_INFINITY; 3] };
+
+#[derive(Clone, Copy)]
+pub struct Spot {
+    pub position: [f64; 3],
+    pub carrying: bool,
+}
+
+#[derive(Clone, Copy)]
+enum Reach {
+    Unknown,
+    Gone,
+    Area(Aabb),
+}
+
+#[derive(Default)]
+pub struct Reaches {
+    slots: Vec<Cell<Reach>>,
+    spots: Vec<Cell<Option<(i32, Spot)>>>,
+    bulks: Vec<Cell<Option<(i32, Bulk)>>>,
+    groups: Vec<Cell<u32>>,
+    bounds: Vec<Cell<Aabb>>,
+    footprints: Vec<Cell<Footprint>>,
+    stale: Vec<Cell<bool>>,
+    free: Vec<u32>,
+}
+
+impl Reaches {
+    pub fn claim(&mut self) -> u32 {
+        if let Some(slot) = self.free.pop() {
+            return slot;
+        }
+        self.slots.push(Cell::new(Reach::Unknown));
+        self.spots.push(Cell::new(None));
+        self.bulks.push(Cell::new(None));
+        self.groups.push(Cell::new(NO_GROUP));
+        self.footprints.push(Cell::new(Footprint::NONE));
+        (self.slots.len() - 1) as u32
+    }
+
+    pub fn release(&mut self, slot: u32) {
+        if let Some(cell) = self.slots.get(slot as usize) {
+            cell.set(Reach::Unknown);
+            self.spots[slot as usize].set(None);
+            self.bulks[slot as usize].set(None);
+            self.groups[slot as usize].set(NO_GROUP);
+            self.footprints[slot as usize].set(Footprint::NONE);
+            self.free.push(slot);
+        }
+    }
+
+    pub fn lent<'a>(&self, entity: &'a mut Entity) -> &'a mut Entity {
+        self.forget(entity.slot);
+        entity
+    }
+
+    pub fn settle(&self, entity: &Entity) {
+        self.unlist(entity.slot);
+        if let Some(cell) = self.slots.get(entity.slot as usize) {
+            let reach = if entity.removed { Reach::Gone } else { Reach::Area(entity.bounding_box()) };
+            cell.set(reach);
+            self.widen(entity.slot, reach);
+            if let Reach::Area(area) = reach
+                && !self.footprint(entity.slot).holds(&Footprint::of(&area, entity.section))
+            {
+                self.mark_stale(entity.slot);
+            }
+        }
+    }
+
+    pub fn forget(&self, slot: u32) {
+        self.unlist(slot);
+        self.mark_stale(slot);
+        if let Some(bounds) = self.bounds_of(slot) {
+            bounds.set(UNSURE);
+        }
+    }
+
+    pub fn unlist(&self, slot: u32) {
+        if let Some(cell) = self.slots.get(slot as usize) {
+            cell.set(Reach::Unknown);
+            self.spots[slot as usize].set(None);
+            self.bulks[slot as usize].set(None);
+        }
+    }
+
+    pub fn join(&mut self, slot: u32, (group, fresh): (u32, bool)) {
+        let Some(cell) = self.groups.get(slot as usize) else {
+            return;
+        };
+        cell.set(group);
+        if self.bounds.len() <= group as usize {
+            self.bounds.resize_with(group as usize + 1, || Cell::new(UNSURE));
+        }
+        if self.stale.len() <= group as usize {
+            self.stale.resize_with(group as usize + 1, || Cell::new(true));
+        }
+        match self.slots[slot as usize].get() {
+            reach @ (Reach::Area(_) | Reach::Gone) if !fresh => self.widen(slot, reach),
+            _ => self.bounds[group as usize].set(UNSURE),
+        }
+    }
+
+    fn widen(&self, slot: u32, reach: Reach) {
+        let (Some(cell), Reach::Area(area)) = (self.bounds_of(slot), reach) else {
+            return;
+        };
+        let bounds = cell.get();
+        if !bounds.min[0].is_nan() {
+            cell.set(union(&bounds, &area));
+        }
+    }
+
+    pub(super) fn footprint(&self, slot: u32) -> Footprint {
+        self.footprints.get(slot as usize).map_or(Footprint::NONE, Cell::get)
+    }
+
+    pub(super) fn set_footprint(&self, slot: u32, footprint: Footprint) {
+        if let Some(cell) = self.footprints.get(slot as usize) {
+            cell.set(footprint);
+        }
+    }
+
+    pub(super) fn take_stale(&self, group: u32) -> bool {
+        self.stale.get(group as usize).is_some_and(|flag| flag.replace(false))
+    }
+
+    fn mark_stale(&self, slot: u32) {
+        if let Some(flag) = self.groups.get(slot as usize).and_then(|group| self.stale.get(group.get() as usize)) {
+            flag.set(true);
+        }
+    }
+
+    fn bounds_of(&self, slot: u32) -> Option<&Cell<Aabb>> {
+        self.groups.get(slot as usize).and_then(|group| self.bounds.get(group.get() as usize))
+    }
+}
+
+impl Entities {
+    pub(in crate::game) fn push(&mut self, id: i32, impulse: [f64; 3]) {
+        if let Some(entity) = self.members.get_mut(&id) {
+            entity.push(impulse);
+        }
+    }
+
+    pub(super) fn member_bulk(&self, id: i32) -> Option<(&Entity, Bulk)> {
+        let entity = self.members.get(&id)?;
+        let Some(cell) = self.reaches.bulks.get(entity.slot as usize) else {
+            return Some((entity, Bulk::of(entity)));
+        };
+        if let Some((owner, bulk)) = cell.get()
+            && owner == id
+        {
+            return Some((entity, bulk));
+        }
+        let bulk = Bulk::of(entity);
+        cell.set(Some((id, bulk)));
+        Some((entity, bulk))
+    }
+
+    pub(in crate::game) fn spot_in_slot(&self, id: i32, slot: u32) -> Option<Spot> {
+        let cell = self.reaches.spots.get(slot as usize);
+        if let Some((owner, spot)) = cell.and_then(Cell::get)
+            && owner == id
+        {
+            return Some(spot);
+        }
+        let entity = self.members.get(&id)?;
+        let spot = Spot { position: entity.body.position, carrying: !entity.passengers.is_empty() };
+        if let Some(cell) = cell.filter(|_| entity.slot == slot) {
+            cell.set(Some((id, spot)));
+        }
+        Some(spot)
+    }
+
+    pub(super) fn section_reaches(&self, group: u32, ids: &[i32], slots: &[u32], area: &Aabb) -> bool {
+        let Some(cell) = self.reaches.bounds.get(group as usize) else {
+            return true;
+        };
+        let mut bounds = cell.get();
+        if bounds.min[0].is_nan() {
+            bounds = EMPTY;
+            for (&id, &slot) in ids.iter().zip(slots) {
+                if let Some(reach) = self.reach_of(id, slot) {
+                    bounds = union(&bounds, &reach);
+                }
+            }
+            cell.set(bounds);
+        }
+        bounds.intersects(area)
+    }
+
+    pub(super) fn reach_of(&self, id: i32, slot: u32) -> Option<Aabb> {
+        let cell = self.reaches.slots.get(slot as usize)?;
+        let reach = match cell.get() {
+            Reach::Unknown => {
+                let entity = self.members.get(&id)?;
+                let reach = if entity.removed { Reach::Gone } else { Reach::Area(entity.bounding_box()) };
+                cell.set(reach);
+                reach
+            }
+            known => known,
+        };
+        match reach {
+            Reach::Area(bounds) => Some(bounds),
+            _ => None,
+        }
+    }
+
+    pub(super) fn reaches(&self, id: i32, slot: u32, area: &Aabb) -> bool {
+        let Some(cell) = self.reaches.slots.get(slot as usize) else {
+            return false;
+        };
+        let reach = match cell.get() {
+            Reach::Unknown => {
+                let Some(entity) = self.members.get(&id) else {
+                    return false;
+                };
+                let reach = if entity.removed {
+                    Reach::Gone
+                } else {
+                    Reach::Area(entity.bounding_box())
+                };
+                cell.set(reach);
+                reach
+            }
+            known => known,
+        };
+        matches!(reach, Reach::Area(bounds) if bounds.intersects(area))
+    }
+}
+
+fn union(first: &Aabb, second: &Aabb) -> Aabb {
+    Aabb { min: [0, 1, 2].map(|axis| first.min[axis].min(second.min[axis])), max: [0, 1, 2].map(|axis| first.max[axis].max(second.max[axis])) }
+}

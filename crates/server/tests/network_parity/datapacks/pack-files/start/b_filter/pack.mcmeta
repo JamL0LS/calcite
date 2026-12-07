@@ -1,0 +1,13 @@
+{
+  "pack": {
+    "description": "Filters other packs",
+    "min_format": 121,
+    "max_format": 121
+  },
+  "filter": {
+    "block": [
+      {"namespace": "shar", "path": "function/hid"},
+      {"namespace": "^minecraft$", "path": "^loot_table/blocks/dirt[.]json$"}
+    ]
+  }
+}

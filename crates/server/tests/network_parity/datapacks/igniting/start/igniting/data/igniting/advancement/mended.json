@@ -1,0 +1,18 @@
+{
+  "criteria": {
+    "mended": {
+      "trigger": "minecraft:item_durability_changed",
+      "conditions": {
+        "delta": {
+          "min": 1
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": "minecraft:anvil",
+    "title": "Mended",
+    "description": "Never repairs here",
+    "background": "minecraft:gui/advancements/backgrounds/stone"
+  }
+}

@@ -1,0 +1,13 @@
+[package]
+name = "calcite-codec"
+description = "Decoding NBT with DataFixerUpper's rules: results that keep partial values, and the exact error messages vanilla builds as codecs fail"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+calcite-java.workspace = true
+calcite-nbt.workspace = true
+
+[lints]
+workspace = true

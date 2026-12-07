@@ -1,0 +1,1 @@
+{"type": "minecraft:entity_properties", "entity": "this", "predicate": {"type_specific/player": {"looking_at": {"distance": {"absolute": {"max": 4}}, "nbt": "{Tags:[\"seen\"]}"}}}}
