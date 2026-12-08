@@ -113,7 +113,7 @@ pub(in crate::game) use jfr::JfrRecording;
 pub(in crate::game) use fetch_profile::{fetched_profile_report, profile_tag};
 pub(in crate::game) use execution::{Reentrant, Tracer};
 pub(in crate::game) use message::{CommandError, Message, failure, failure_at};
-pub use source::{CommandSource, FUNCTION_LEVEL, Source, Sources};
+pub use source::{CommandSource, FUNCTION_LEVEL, Origin, Source, Sources};
 pub(in crate::game) use messaging::Delivery;
 pub(in crate::game) use target::{Target, View};
 

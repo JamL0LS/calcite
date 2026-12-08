@@ -169,6 +169,10 @@ pub enum Event {
         found: Option<Profile>,
         expired: bool,
     },
+    ImageMapReady {
+        request: crate::game::ImageMapRequest,
+        result: crate::game::ImageMapResult,
+    },
     TextFiltered {
         ticket: u64,
         texts: Vec<crate::text_filter::FilteredText>,

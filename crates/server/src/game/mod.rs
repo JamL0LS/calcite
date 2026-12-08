@@ -58,6 +58,7 @@ mod dragon_fight;
 mod dragon_respawn;
 mod entity_portals;
 mod commands;
+mod image_maps;
 mod command_blocks;
 mod command_editing;
 mod structure_blocks;
@@ -206,6 +207,7 @@ pub fn generation_hooks() -> crate::world::GenerationHooks {
 pub use spawning::check as check_spawning;
 pub use functions::WORKER_THREAD;
 pub(crate) use problems::Problems;
+pub use image_maps::{ImageMapRequest, ImageMapResult};
 pub use packs::{LOAD_FAILED, LoadedResources, PACKS, Packs, StartupPacks, failure_with, load_startup_registries, load_startup_resources, select_startup_packs};
 pub use player_files::create_player_folder;
 pub use gametest::{HeadlessRun, Reporter};

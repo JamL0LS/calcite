@@ -189,6 +189,7 @@ impl Game {
             Event::ProfileFetched { request, profile } => self.profile_fetched(request, profile),
             Event::ProfileNamed { request, found, expired } => self.profile_named(request, found, expired),
             Event::TextFiltered { ticket, texts } => self.text_filtered(ticket, texts),
+            Event::ImageMapReady { request, result } => self.image_map_ready(request, result),
             Event::Stop => self.stopping = true,
         }
     }
