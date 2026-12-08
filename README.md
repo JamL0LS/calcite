@@ -1,36 +1,49 @@
-Calcite
-===========
+<p align="center">
+  <img src=".github/logo.svg" width="96" height="96" alt="Calcite logo">
+</p>
 
-A Minecraft: Java Edition server built from scratch in Rust. It plays exactly like vanilla, bugs included, and uses a lot less memory.
+<h1 align="center">Calcite</h1>
 
-**Support and Project Discussion:**
-- [Twitter](https://x.com/tinuxcommit) or contact@commonpowered.com
+<p align="center">
+  A Minecraft: Java Edition server written from scratch in Rust.
+</p>
 
-How To (Server Admins)
-------
-Calcite is one file you download and run, just like the vanilla server.
+<p align="center">
+  <a href="https://calcite.commonpowered.com">Website</a> ·
+  <a href="https://calcite.commonpowered.com/downloads.html">Downloads</a> ·
+  <a href="https://calcite.commonpowered.com/docs.html">Docs</a> ·
+  <a href="https://calcite.commonpowered.com/benchmarks.html">Benchmarks</a> ·
+  <a href="https://x.com/tinuxcommit">Twitter</a>
+</p>
 
-Download Calcite from our [downloads page](https://calcite.commonpowered.com/downloads.html), put it in your server folder and start it. Your vanilla world and settings work as they are.
+Calcite runs your world the same way the vanilla server does, down to the bugs that farms and redstone builds rely on, while using much less memory and CPU. Point it at an existing world and it carries on where vanilla left off.
 
-    chmod +x calcite-server
-    ./calcite-server nogui
+## Running
 
-On Windows, open `calcite-server.exe` and the server window appears.
+Grab the latest build from the [downloads page](https://calcite.commonpowered.com/downloads.html). On Linux:
 
-* Setup guide, moving a world and hosting panels: [docs](https://calcite.commonpowered.com/docs.html)
-* How it compares with vanilla, Paper and Fabric: [benchmarks](https://calcite.commonpowered.com/benchmarks.html)
-* What's coming next: [roadmap](https://calcite.commonpowered.com/roadmap.html)
+```sh
+chmod +x calcite-server
+./calcite-server nogui
+```
 
-How To (Compiling From Source)
-------
-To compile Calcite, you need Linux, a recent stable Rust and an internet connection.
+On Windows, open `calcite-server.exe` and the server window comes up. The [docs](https://calcite.commonpowered.com/docs.html) cover moving a world over, settings, hosting panels and updating.
 
-Clone this repo, run `tools/vanilla.sh` to download the vanilla server Calcite is built and tested against, then `cargo build --release -p calcite-server`. You can find the binary in `target/release`. Add `--features gui` to include the server window.
+## Building
 
-How To (Pull Request)
-------
-Calcite doesn't accept pull requests. Bug reports are welcome as issues.
+You need Linux, a recent stable Rust toolchain and an internet connection. The first script downloads the vanilla server that Calcite is built and checked against.
 
-Support Us
-------
-Thank you for considering it! Calcite is made by one person, and you can help on our [support page](https://calcite.commonpowered.com/support.html).
+```sh
+tools/vanilla.sh
+cargo build --release -p calcite-server
+```
+
+The binary lands in `target/release`. Add `--features gui` to include the server window.
+
+## Contributing
+
+Calcite is written by one person and doesn't take pull requests. If something behaves differently from vanilla, please open an issue with the steps to reproduce it.
+
+## Support
+
+If Calcite is useful to you, the [support page](https://calcite.commonpowered.com/support.html) lists ways to help keep it going. For anything else, write to contact@commonpowered.com.
