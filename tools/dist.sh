@@ -63,6 +63,10 @@ fi
 echo "sha256 $(sha256sum "$binary" | cut -d' ' -f1)"
 echo "symbols kept privately in $symbols"
 echo "$names symbols, $leaks strings with $HOME"
+if [[ -f $root/tools/licenses.sh ]] && ! bash "$root/tools/licenses.sh" 2>/dev/null | cmp -s - "$root/site/third-party-licenses.html"; then
+  echo "site/third-party-licenses.html is out of date, so run tools/licenses.sh > site/third-party-licenses.html and commit it" >&2
+  exit 1
+fi
 if (( leaks > 0 || names > 0 )); then
   echo "the binary still carries symbols or local paths" >&2
   exit 1
