@@ -31,6 +31,13 @@ pub fn create_map(store: &mut MapStore, new: NewMap) -> ItemStack {
     stack
 }
 
+pub fn create_picture_map(store: &mut MapStore, colors: &[u8], dimension: &str) -> ItemStack {
+    let mut stack = ItemStack::new(filled_map_item(), 1, Patch::default());
+    let id = store.create(MapData::picture(colors, dimension));
+    stack.set_component(MAP_ID, Value::Int(id));
+    stack
+}
+
 pub fn map_id(stack: &ItemStack) -> Option<i32> {
     match stack.component(MAP_ID) {
         Some(Value::Int(id)) => Some(*id),

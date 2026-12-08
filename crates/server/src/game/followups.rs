@@ -24,13 +24,17 @@ impl Game {
             Followup::Filter { texts, awaited } => self.filter_texts(origin, texts, awaited),
             Followup::Command(command) => {
                 if let Some(source) = self.player_source(origin) {
-                    self.perform_unsigned_player_command(origin, source, &command);
+                    if !self.try_image_map_command(&source, &command) {
+                        self.perform_unsigned_player_command(origin, source, &command);
+                    }
                     self.detect_spam(origin, Spam::Command);
                 }
             }
             Followup::SignedCommand(request) => {
                 if let Some(source) = self.player_source(origin) {
-                    self.perform_signed_player_command(origin, source, &request);
+                    if !self.try_image_map_command(&source, &request.command) {
+                        self.perform_signed_player_command(origin, source, &request);
+                    }
                     self.detect_spam(origin, Spam::Command);
                 }
             }

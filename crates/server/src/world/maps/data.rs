@@ -54,6 +54,13 @@ impl MapData {
         MapData::new([x, z], scale, [tracking_position, unlimited_tracking], false, dimension)
     }
 
+    /// A locked map that shows `colors` (128 x 128 bytes) and never redraws from the world.
+    pub fn picture(colors: &[u8], dimension: &str) -> MapData {
+        let mut map = MapData::new([0, 0], 0, [false, false], true, dimension);
+        map.colors.copy_from_slice(colors);
+        map
+    }
+
     pub fn locked_copy(&self) -> MapData {
         let mut result = MapData::new(
             [self.center_x, self.center_z],
