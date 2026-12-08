@@ -9,8 +9,7 @@ const SIZE: u32 = MAP_SIZE as u32;
 const TRANSPARENT: u8 = 0;
 const OPAQUE_FROM: u8 = 128;
 
-// Base colours of vanilla MapColor, by id. Id 0 is "none" and draws as transparent.
-// shortcut: typed in from vanilla's MapColor; add a parity test against the decompiled source once tools/vanilla.sh can run.
+// Base colours of vanilla MapColor, by id. Id 0 is "none" and draws as transparent. Checked by base_colours_match_vanilla.
 const BASE: [u32; 62] = [
     0x000000, 0x7FB238, 0xF7E9A3, 0xC7C7C7, 0xFF0000, 0xA0A0FF, 0xA7A7A7, 0x007C00, 0xFFFFFF, 0xA4A8B8, 0x976D4D,
     0x707070, 0x4040FF, 0x8F7748, 0xFFFCF5, 0xD87F33, 0xB24CD8, 0x6699D8, 0xE5E533, 0x7FCC19, 0xF27FA5, 0x4C4C4C,
@@ -111,5 +110,18 @@ mod tests {
     fn palette_has_every_shade_of_every_colour() {
         assert_eq!(palette().len(), 61 * 4);
         assert_eq!(nearest(&palette(), [255, 0, 0]).0, 4 << 2 | 2);
+    }
+
+    #[test]
+    fn base_colours_match_vanilla() {
+        let vanilla = calcite_vanilla::Vanilla::locate(std::path::Path::new(env!("CARGO_MANIFEST_DIR")));
+        let source = std::fs::read_to_string(vanilla.resources().join("net/minecraft/world/level/material/MapColor.java"))
+            .expect("the decompiled MapColor is readable");
+        let colours: Vec<u32> = source
+            .lines()
+            .filter_map(|line| line.split_once("new MapColor(")?.1.split_once(')'))
+            .map(|(args, _)| args.split(", ").nth(1).expect("an id and a colour").parse().expect("a decimal colour"))
+            .collect();
+        assert_eq!(colours, BASE);
     }
 }
