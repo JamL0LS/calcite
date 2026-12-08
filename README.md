@@ -47,3 +47,7 @@ Calcite is written by one person and doesn't take pull requests. If something be
 ## Support
 
 If Calcite is useful to you, the [support page](https://calcite.commonpowered.com/support.html) lists ways to help keep it going. For anything else, write to contact@commonpowered.com.
+
+## License
+
+Calcite is licensed under the [GNU Affero General Public License v3.0](LICENSE). Code and data from other projects are credited in [NOTICE](NOTICE). Calcite is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft.
