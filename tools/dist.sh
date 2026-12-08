@@ -4,14 +4,16 @@ set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 target=$root/target/ship
 platform=${1:-linux}
+llvm=$(rustc --print sysroot)/lib/rustlib/x86_64-unknown-linux-gnu/bin
 case "$platform" in
-  linux) builder=zigbuild; triple=(--target x86_64-unknown-linux-gnu.2.17); binary=$target/x86_64-unknown-linux-gnu/dist/calcite-server; binutils=""; extension="" ;;
-  windows) builder=build; triple=(--target x86_64-pc-windows-gnu); binary=$target/x86_64-pc-windows-gnu/dist/calcite-server.exe; binutils=x86_64-w64-mingw32-; extension=.exe ;;
-  *) echo "usage: tools/dist.sh [linux|windows]" >&2; exit 2 ;;
+  linux) builder=zigbuild; triple=(--target x86_64-unknown-linux-gnu.2.17); binary=$target/x86_64-unknown-linux-gnu/dist/calcite-server; binutils=""; extension=""; name=linux-x86_64 ;;
+  linux-arm64) builder=zigbuild; triple=(--target aarch64-unknown-linux-gnu.2.17); binary=$target/aarch64-unknown-linux-gnu/dist/calcite-server; binutils=$llvm/llvm-; extension=""; name=linux-aarch64 ;;
+  windows) builder=build; triple=(--target x86_64-pc-windows-gnu); binary=$target/x86_64-pc-windows-gnu/dist/calcite-server.exe; binutils=x86_64-w64-mingw32-; extension=.exe; name=windows-x86_64 ;;
+  *) echo "usage: tools/dist.sh [linux|linux-arm64|windows]" >&2; exit 2 ;;
 esac
-build=$(date -u +%Y%m%d-%H%M%S)-$platform-x86_64
+build=$(date -u +%Y%m%d-%H%M%S)-$name
 symbols=$root/symbols/calcite-server-$build.debug
-shipped=$target/calcite-server-$platform-x86_64$extension
+shipped=$target/calcite-server-$name$extension
 stats=https://calcite.commonpowered.com/api
 bolt=${CALCITE_BOLT:-$HOME/tools/bolt/usr/lib/llvm-19/bin}
 if [[ $platform == linux && ! -x $bolt/llvm-bolt ]]; then
@@ -57,8 +59,8 @@ leaks=$(strings "$binary" | grep -c -F "$HOME" || true)
 names=$("${binutils}nm" "$binary" 2>/dev/null | wc -l)
 echo "$shipped, build $build"
 echo "size $(stat -c %s "$binary") bytes"
-if [[ $platform == linux ]]; then
-  echo "needs $(objdump -T "$binary" | grep -o 'GLIBC_[0-9.]*' | sort -uV | tail -1)"
+if [[ $platform == linux* ]]; then
+  echo "needs $("${binutils}objdump" -T "$binary" | grep -o 'GLIBC_[0-9.]*' | sort -uV | tail -1)"
 fi
 echo "sha256 $(sha256sum "$binary" | cut -d' ' -f1)"
 echo "symbols kept privately in $symbols"
