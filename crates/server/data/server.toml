@@ -378,8 +378,8 @@ warn = 0xe3a83b
 error = 0xec5f57
 
 [gui.mark]
-# Calcite's logo drawn in code instead of shipped as an image: the same shape as [mark] in
-# site/art/art.toml. A rounded square of side `size` with corner radius `corner` on a `canvas` by
+# Calcite's logo drawn in code instead of shipped as an image: the same shape as the logo on the
+# website. A rounded square of side `size` with corner radius `corner` on a `canvas` by
 # `canvas` grid, turned by `tilt` degrees, in `colour`, with the blocky C's `bars` ([x, y, width,
 # height] on a `grid` by `grid` grid of the square, corner radius `bar-corner`) in `sign`, each
 # pixel averaged from `samples` by `samples` points.

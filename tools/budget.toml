@@ -1,4 +1,4 @@
-# The performance budget, checked by tools/budget.sh after every commit (.githooks/post-commit).
+# The performance budget, checked by tools/budget.sh after every commit.
 # The load is the main thing a server does under pressure: players exploring new land, played the
 # way people play. Fifty survival bots walk out from spawn in the seed-12345 terrain world, so
 # every chunk they reach is generated, loaded, lit and sent, natural spawning fills it and the mobs

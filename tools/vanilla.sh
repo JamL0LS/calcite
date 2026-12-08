@@ -42,6 +42,16 @@ vineflower_sha256=$(config_value vineflower_sha256)
 out="$cache/$version"
 mkdir -p "$out"
 
+case "$(uname -s)" in
+  MINGW* | MSYS* | CYGWIN*) jdk_os=windows; jdk_archive=zip; exe=.exe; separator=";" ;;
+  *) jdk_os=linux; jdk_archive=tar.gz; exe=""; separator=":" ;;
+esac
+
+native() {
+  if [[ $jdk_os == windows ]]; then cygpath -w "$1"; else printf '%s
+' "$1"; fi
+}
+
 manifest=$(curl -fsSL https://piston-meta.mojang.com/mc/game/version_manifest_v2.json)
 version_url=$(jq -er --arg v "$version" '.versions[] | select(.id == $v) | .url' <<<"$manifest")
 version_json=$(curl -fsSL "$version_url")
@@ -57,18 +67,24 @@ fi
 download "$server_url" "$out/server.jar" sha1 "$server_sha1"
 
 jdk="$cache/jdk-$java_major"
-if [[ ! -x "$jdk/bin/java" ]]; then
-  jdk_assets=$(curl -fsSL "https://api.adoptium.net/v3/assets/latest/$java_major/hotspot?architecture=x64&image_type=jdk&os=linux&vendor=eclipse")
+if [[ ! -x "$jdk/bin/java$exe" ]]; then
+  jdk_assets=$(curl -fsSL "https://api.adoptium.net/v3/assets/latest/$java_major/hotspot?architecture=x64&image_type=jdk&os=$jdk_os&vendor=eclipse")
   jdk_url=$(jq -er '.[0].binary.package.link' <<<"$jdk_assets")
   jdk_sha256=$(jq -er '.[0].binary.package.checksum' <<<"$jdk_assets")
-  download "$jdk_url" "$jdk.tar.gz" sha256 "$jdk_sha256"
+  download "$jdk_url" "$jdk.$jdk_archive" sha256 "$jdk_sha256"
   rm -rf "$jdk.part"
   mkdir -p "$jdk.part"
-  tar -xzf "$jdk.tar.gz" -C "$jdk.part" --strip-components=1
-  mv "$jdk.part" "$jdk"
-  rm "$jdk.tar.gz"
+  if [[ $jdk_archive == zip ]]; then
+    unzip -q "$jdk.$jdk_archive" -d "$jdk.part"
+    mv "$jdk.part"/*/ "$jdk"
+    rm -rf "$jdk.part"
+  else
+    tar -xzf "$jdk.$jdk_archive" -C "$jdk.part" --strip-components=1
+    mv "$jdk.part" "$jdk"
+  fi
+  rm "$jdk.$jdk_archive"
 fi
-java="$jdk/bin/java"
+java="$jdk/bin/java$exe"
 
 vineflower="$cache/vineflower-$vineflower_version.jar"
 download "https://repo1.maven.org/maven2/org/vineflower/vineflower/$vineflower_version/vineflower-$vineflower_version.jar" "$vineflower" sha256 "$vineflower_sha256"
@@ -76,18 +92,19 @@ download "https://repo1.maven.org/maven2/org/vineflower/vineflower/$vineflower_v
 bundle="$out/bundle"
 if [[ ! -d "$bundle" ]]; then
   rm -rf "$bundle.part"
-  unzip -q "$out/server.jar" 'META-INF/versions/*' 'META-INF/libraries/*' -d "$bundle.part"
+  mapfile -t entries < <(unzip -Z1 "$out/server.jar" | grep -E '^META-INF/(versions|libraries)/.*[^/]$')
+  unzip -q "$out/server.jar" "${entries[@]}" -d "$bundle.part"
   mv "$bundle.part" "$bundle"
 fi
-server_jar="$bundle/META-INF/versions/$version/server-$version.jar"
-mapfile -t libraries < <(find "$bundle/META-INF/libraries" -name '*.jar' | sort)
+server_jar=$(native "$bundle/META-INF/versions/$version/server-$version.jar")
+mapfile -t libraries < <(find "$bundle/META-INF/libraries" -name '*.jar' | sort | while read -r library; do native "$library"; done)
 
 if [[ ! -d "$out/generated" ]]; then
   echo "Running the vanilla data generator"
   rm -rf "$out/generated.part" "$out/datagen"
   mkdir -p "$out/datagen"
-  classpath=$(IFS=:; echo "$server_jar:${libraries[*]}")
-  (cd "$out/datagen" && "$java" -cp "$classpath" net.minecraft.data.Main --all --output "$out/generated.part")
+  classpath=$(IFS=$separator; echo "$server_jar$separator${libraries[*]}")
+  (cd "$out/datagen" && "$java" -cp "$classpath" net.minecraft.data.Main --all --output "$(native "$out/generated.part")")
   mv "$out/generated.part" "$out/generated"
   rm -rf "$out/datagen"
 fi
@@ -100,7 +117,7 @@ done
 if [[ ! -d "$out/src" ]]; then
   echo "Decompiling server-$version.jar"
   rm -rf "$out/src.part"
-  "$java" -Xmx6g -jar "$vineflower" --log-level=warn --thread-count="$(nproc)" "${externals[@]}" "$server_jar" "$out/src.part"
+  "$java" -Xmx6g -jar "$(native "$vineflower")" --log-level=warn --thread-count="$(nproc)" "${externals[@]}" "$server_jar" "$(native "$out/src.part")"
   mv "$out/src.part" "$out/src"
 fi
 
@@ -108,10 +125,10 @@ for path in com/mojang/authlib com/mojang/brigadier com/mojang/datafixerupper co
   name=${path##*/}
   if [[ ! -d "$out/libs/$name" ]]; then
     echo "Decompiling $name"
-    library=$(find "$bundle/META-INF/libraries/$path" -name '*.jar' | head -1)
+    library=$(native "$(find "$bundle/META-INF/libraries/$path" -name '*.jar' | head -1)")
     rm -rf "$out/libs/$name.part"
     mkdir -p "$out/libs/$name.part"
-    "$java" -Xmx2g -jar "$vineflower" --log-level=warn "${externals[@]}" "$library" "$out/libs/$name.part"
+    "$java" -Xmx2g -jar "$(native "$vineflower")" --log-level=warn "${externals[@]}" "$library" "$(native "$out/libs/$name.part")"
     mv "$out/libs/$name.part" "$out/libs/$name"
   fi
 done
